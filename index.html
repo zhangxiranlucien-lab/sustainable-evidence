@@ -8,15 +8,15 @@
 :root{
   --ink:#151311; --paper:#EFE9D9; --paper2:#FBF6E9; --news:#E3DBC6; --kraft:#C9A76F; --kraft-d:#B08A52;
   --green:#4C8B2B; --green-l:#7CB342; --pink:#E8217E; --red:#C62828; --orange:#F07C00; --denim:#3D5A73; --tape:rgba(240,224,176,.82);
-  --sans:"Arial Black","Impact","Microsoft YaHei","黑体",sans-serif;
-  --serif:"SimSun","Songti SC","Source Han Serif SC",serif;
-  --mono:"Courier New","Consolas",monospace;
+  --sans:"Bahnschrift","Segoe UI Black","Arial Black","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:"Cascadia Mono","Consolas","SF Mono","Courier New",monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  color:var(--ink); font-family:var(--serif); line-height:1.75; font-size:14px;
+  color:var(--ink); font-family:var(--serif); line-height:1.68; font-size:14px; letter-spacing:.008em;
   -webkit-font-smoothing:antialiased;
   background-color:var(--paper);
   background-image:
@@ -642,12 +642,12 @@ footer{position:relative;z-index:1;font-family:var(--mono);font-size:10px;letter
       <div class="road" id="roadBox"></div>
     </div>
 
-    <div class="rep-foot"><span>Prototype 0.2 · 2026</span><span>可持续证据研判</span></div>
+    <div class="rep-foot"><span>Prototype 0.5 · 2026</span><span>可持续证据研判</span></div>
   </section>
 </main>
 
 <footer class="no-print">
-  <span>可持续证据中台 · 原型 v0.3</span>
+  <span>可持续证据中台 · 原型 v0.5</span>
 </footer>
 <a class="totop no-print" href="#top" id="totop">↑ 回到顶部</a>
 
@@ -847,7 +847,7 @@ footer{position:relative;z-index:1;font-family:var(--mono);font-size:10px;letter
     DIMS.forEach(function(d,i){
       var p = pt(i,1.17);
       var anchor = Math.abs(p[0]-cx) < 4 ? "middle" : (p[0] > cx ? "start" : "end");
-      s += '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="'+anchor+'" dominant-baseline="middle" font-size="13" fill="#151311" font-family="Courier New, monospace">'+d.name+'</text>';
+      s += '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="'+anchor+'" dominant-baseline="middle" font-size="13" fill="#151311" font-family="Cascadia Mono, Consolas, monospace">'+d.name+'</text>';
     });
     s += '</svg>';
     return s;
