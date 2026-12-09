@@ -422,12 +422,12 @@ footer{position:relative;z-index:1;font-family:var(--mono);font-size:10px;letter
 
 /* ============ 封面 ============ */
 body.cover-open{overflow:hidden;height:100vh}
-.cover-screen{position:fixed;inset:0;z-index:120;background:var(--paper);overflow:auto;display:flex;align-items:center;justify-content:center;padding:40px 0;
+.cover-screen{position:fixed;inset:0;z-index:120;background:linear-gradient(rgba(239,233,217,.76),rgba(239,233,217,.84)),url("assets/img_d0c2895f.jpg") center/cover no-repeat;overflow:auto;display:flex;align-items:center;justify-content:center;padding:40px 0;
   transition:transform .95s cubic-bezier(.65,0,.25,1),opacity .95s}
 .cover-screen::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(21,19,17,.06) .8px,transparent 1px);background-size:4px 4px;pointer-events:none}
 .cover-screen.exit{transform:translateY(-104%) rotate(-1.3deg);opacity:.92}
 .cs-big{position:absolute;left:-4%;top:6%;z-index:0;font-family:var(--sans);font-size:clamp(64px,9vw,132px);line-height:.9;color:rgba(21,19,17,.05);transform:rotate(-8deg);white-space:nowrap;pointer-events:none}
-.cs-green{position:absolute;right:-8%;top:-10%;width:56%;height:120%;z-index:1;background:var(--green);
+.cs-green{position:absolute;right:-8%;top:-10%;width:56%;height:120%;z-index:1;background:rgba(76,139,43,.92);
   transform:rotate(-3deg);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%,0 20%)}
 .cs-kraft{position:absolute;left:-10%;bottom:-14%;width:46%;height:52%;z-index:1;background:var(--kraft-d);opacity:.85;transform:rotate(4deg);clip-path:polygon(0 0,100% 12%,88% 100%,0 100%)}
 .cs-wrap{position:relative;z-index:2;width:min(1180px,92vw);display:grid;grid-template-columns:1.08fr .92fr;gap:46px;align-items:center}
@@ -435,7 +435,7 @@ body.cover-open{overflow:hidden;height:100vh}
 .cs-title{font-family:var(--sans);font-size:clamp(40px,5.4vw,76px);line-height:.98;letter-spacing:-.02em;margin:20px 0 22px}
 .cs-title .blk{display:inline-block;background:var(--ink);color:#fff;padding:2px 14px;transform:rotate(-1deg);box-shadow:9px 9px 0 var(--pink)}
 .cs-title em{font-style:normal;background:var(--pink);color:#fff;padding:0 12px;box-shadow:7px 7px 0 var(--ink)}
-.cs-sub{max-width:560px;font-size:15px;line-height:1.9;color:#3f3a31;margin:0}
+.cs-sub{max-width:560px;font-size:15px;line-height:1.9;color:#3f3a31;margin:0;background:rgba(251,246,233,.86);padding:12px 14px;border-left:4px solid var(--ink)}
 .cs-actions{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
 .cs-btn{font-family:var(--sans);font-size:16px;letter-spacing:.1em;padding:16px 28px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:7px 7px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .cs-btn:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
@@ -498,7 +498,7 @@ body.entered #btnHome{display:block}
 </style>
 </head>
 <body class="cover-open">
-<div id="cover-screen" class="cover-screen" aria-label="封面">
+<div id="cover-screen" class="cover-screen" aria-label="首页">
   <div class="cs-big" aria-hidden="true">RE-USE · RE-CYCLE · RE-WEAR · RE-PEAT</div>
   <div class="cs-green" aria-hidden="true"></div>
   <div class="cs-kraft" aria-hidden="true"></div>
@@ -530,7 +530,7 @@ body.entered #btnHome{display:block}
         <h2>功能与平台介绍</h2>
         <p>一个把"欧盟法规"翻译成"品牌可执行动作"的自评工具原型。它不替代审计，只帮品牌看清：证据够不够、声明能不能过、故事讲给谁听。</p>
       </div>
-      <button class="about-x" id="btnAboutBack" type="button" aria-label="返回封面">✕</button>
+      <button class="about-x" id="btnAboutBack" type="button" aria-label="返回首页">✕</button>
     </div>
     <div class="about-grid">
       <article class="about-card"><div class="no">01 · 定位</div><h3>出海欧盟的可持续证据中台</h3><p>面向中国时尚品牌的一体化自评平台：把欧盟法规要求、品牌证据与客群需求放进同一张桌子比较，让"可持续"从口号变成<b>可核验的定位依据</b>。</p></article>
@@ -540,12 +540,12 @@ body.entered #btnHome{display:block}
     </div>
     <div class="about-actions">
       <button class="cs-btn primary" id="btnEnter2" type="button">进入平台<span>→</span></button>
-      <button class="cs-btn" id="btnAboutBack2" type="button">返回封面</button>
+      <button class="cs-btn" id="btnAboutBack2" type="button">返回首页</button>
     </div>
     </div>
 </div>
 
-<button id="btnHome" type="button">← 封面</button>
+<button id="btnHome" type="button">← 首页</button>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="bg-photos" aria-hidden="true"><div class="bp bp-a"></div><div class="bp bp-c"></div></div><div class="bg-pat" aria-hidden="true"></div>
