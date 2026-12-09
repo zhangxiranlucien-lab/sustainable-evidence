@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可持续证据中台 · 原型 v0.5</title>
+<style>
+:root{
+  --ink:#151311; --paper:#EFE9D9; --paper2:#FBF6E9; --news:#E3DBC6; --kraft:#C9A76F; --kraft-d:#B08A52;
+  --green:#4C8B2B; --green-l:#7CB342; --pink:#E8217E; --red:#C62828; --orange:#F07C00; --denim:#3D5A73; --tape:rgba(240,224,176,.82);
+  --sans:"Arial Black","Impact","Microsoft YaHei","黑体",sans-serif;
+  --serif:"SimSun","Songti SC","Source Han Serif SC",serif;
+  --mono:"Courier New","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  color:var(--ink); font-family:var(--serif); line-height:1.75; font-size:14px;
+  -webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(21,19,17,.055) .8px, transparent 1px),
+    linear-gradient(180deg, rgba(76,139,43,.055), transparent 380px);
+  background-size:4px 4px, 100% 100%;
+}
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.16; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--pink);z-index:70;transition:width .1s linear}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);background:var(--paper)}
+.paint-green{
+  position:absolute;right:-9%;top:-14%;width:56%;height:130%;background:var(--green);
+  clip-path:polygon(4% 0,100% 0,100% 100%,0 96%,3% 72%,0 48%,4% 26%);
+  transform:rotate(-3deg);opacity:.96;
+}
+.paint-green::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 6px);
+}
+.paint-kraft{
+  position:absolute;left:-6%;bottom:-24%;width:26%;height:64%;background:var(--kraft);
+  clip-path:polygon(0 0,96% 6%,100% 44%,92% 78%,0 100%);
+  transform:rotate(3deg);
+}
+.hero-inner{
+  max-width:1120px;margin:0 auto;padding:52px 28px 34px;position:relative;z-index:2;
+  display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:34px;align-items:start;
+}
+.kicker{
+  display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  background:#fff;border:2px solid var(--ink);padding:4px 10px;transform:rotate(-1.6deg);box-shadow:3px 3px 0 var(--ink);
+}
+.hero h1{
+  font-family:var(--sans);font-size:clamp(42px,6.4vw,86px);line-height:.94;letter-spacing:-.02em;
+  margin:24px 0 18px;text-transform:uppercase;
+}
+.hero h1 .w1{display:inline-block;background:var(--ink);color:var(--paper);padding:2px 14px 6px;transform:rotate(-1.4deg);box-shadow:7px 7px 0 var(--pink)}
+.hero h1 .w2{display:inline-block;margin-top:10px;color:var(--ink);text-shadow:5px 5px 0 rgba(21,19,17,.10)}
+.hero h1 .w2 em{font-style:normal;background:var(--pink);color:#fff;padding:0 14px 4px;display:inline-block;transform:rotate(1deg);box-shadow:5px 5px 0 var(--ink)}
+.marquee{
+  background:var(--ink);color:var(--pink);font-family:var(--sans);font-size:19px;letter-spacing:.10em;
+  padding:7px 0;overflow:hidden;transform:rotate(-1.3deg) scale(1.02);margin:6px 0 20px;white-space:nowrap;
+}
+.marquee .track{display:inline-block;animation:slide 22s linear infinite;will-change:transform}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hero .sub{
+  font-size:14px;max-width:600px;margin:0 0 22px;background:var(--paper2);border:2px solid var(--ink);
+  padding:14px 16px;transform:rotate(-.6deg);box-shadow:5px 5px 0 rgba(21,19,17,.16);
+}
+.swatches{display:flex;gap:12px;transform:rotate(-.4deg);max-width:600px;flex-wrap:wrap}
+.sw{width:112px;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(21,19,17,.24);padding:7px 7px 6px;position:relative}
+.sw::before{content:"";position:absolute;top:-8px;left:50%;width:48px;height:15px;transform:translateX(-50%) rotate(-3deg);background:var(--tape)}
+.sw .f{height:44px;border:1px solid rgba(21,19,17,.25);margin-bottom:7px}
+.sw .n{font-size:12px;font-weight:700;letter-spacing:.06em}
+.sw .e{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#4c463d}
+.f-linen{background:repeating-linear-gradient(0deg,rgba(70,45,20,.28) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(70,45,20,.2) 0 1px,transparent 1px 3px),#C9A76F}
+.f-silk{background:linear-gradient(135deg,#E8217E,#F3A6C8 46%,#A81658)}
+.f-cashmere{background:radial-gradient(120% 110% at 30% 20%,#F6E9C8,#C9A76F 72%)}
+.f-wool{background:repeating-linear-gradient(115deg,rgba(255,255,255,.4) 0 2px,transparent 2px 5px),#4C8B2B}
+.hero-side{position:relative;min-height:330px}
+.st-green{
+  position:absolute;top:6px;right:4px;width:128px;height:128px;border-radius:50%;
+  background:var(--green);color:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(21,19,17,.45);
+  transform:rotate(-8deg);display:grid;place-content:center;text-align:center;font-family:var(--sans);
+  font-size:17px;line-height:1.15;padding:10px;
+}
+.st-green small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;margin-top:4px;opacity:.9}
+.tagsticker{
+  position:absolute;top:150px;right:22px;background:#fff;border:2px solid var(--ink);padding:9px 12px 8px 26px;
+  transform:rotate(6deg);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;box-shadow:4px 4px 0 rgba(21,19,17,.22);
+}
+.tagsticker::before{content:"";position:absolute;left:-16px;top:50%;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.tagsticker::after{content:"";position:absolute;left:-42px;top:50%;width:28px;height:2px;background:var(--ink)}
+.stamp{
+  position:absolute;left:6px;bottom:6px;border:3px dashed var(--red);color:var(--red);padding:6px 10px;
+  transform:rotate(-5deg);font-family:var(--sans);font-size:12px;letter-spacing:.12em;opacity:.9;
+}
+.tape-l{position:absolute;width:120px;height:26px;background:var(--tape);top:120px;left:-24px;transform:rotate(-9deg);border-left:1px dashed rgba(21,19,17,.18);border-right:1px dashed rgba(21,19,17,.18)}
+.hero-foot{
+  position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 28px 18px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#5a5347;
+}
+
+/* ============ SHELL ============ */
+main{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:46px 28px 70px}
+.block{margin-bottom:40px;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.block.in{opacity:1;transform:none}
+.block:nth-of-type(even) .panel{transform:rotate(.45deg)}
+.block:nth-of-type(odd) .panel{transform:rotate(-.4deg)}
+.chap{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.chap .num{
+  font-family:var(--sans);font-size:30px;line-height:1;color:#fff;background:var(--pink);
+  width:62px;height:62px;display:grid;place-items:center;border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);transform:rotate(-3deg);flex:none;
+}
+.block:nth-of-type(even) .chap .num{background:var(--green)}
+.chap h2{font-family:var(--sans);font-size:23px;letter-spacing:.01em;margin:0;text-transform:uppercase}
+.chap .en{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:#5a5347;text-transform:uppercase;margin-top:3px}
+.chap .rule{flex:1;height:3px;background:var(--ink);min-width:30px}
+.chap .tag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;background:#fff;border:2px solid var(--ink);
+  padding:3px 9px;transform:rotate(2deg);box-shadow:3px 3px 0 rgba(21,19,17,.2);
+}
+.panel{
+  position:relative;border:2px solid var(--ink);background:var(--paper2);
+  padding:26px 26px 24px;box-shadow:9px 9px 0 rgba(21,19,17,.16);
+}
+.panel::before{
+  content:"";position:absolute;top:-13px;left:42px;width:120px;height:26px;background:var(--tape);
+  transform:rotate(-3deg);border-left:1px dashed rgba(21,19,17,.16);border-right:1px dashed rgba(21,19,17,.16);
+}
+.panel::after{
+  content:"";position:absolute;top:-11px;right:54px;width:86px;height:24px;background:var(--tape);
+  transform:rotate(4deg);border-left:1px dashed rgba(21,19,17,.16);border-right:1px dashed rgba(21,19,17,.16);
+}
+.hint{font-size:12.5px;color:#4c463d;margin:0 0 18px;max-width:860px;font-family:var(--serif)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+.field label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#3f3a31;margin-bottom:5px}
+.field label .req{color:var(--pink);font-weight:700;margin-left:2px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;font-family:var(--serif);font-size:14px;padding:8px 2px;border:0;border-bottom:2px solid var(--ink);
+  background:transparent;color:var(--ink);border-radius:0;
+}
+input::placeholder,textarea::placeholder{color:#9a917e}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--pink);box-shadow:0 2px 0 var(--pink)}
+select{
+  appearance:none;padding-right:20px;
+  background-image:linear-gradient(45deg,transparent 48%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 52%);
+  background-position:calc(100% - 11px) 55%,calc(100% - 6px) 55%;background-size:6px 6px;background-repeat:no-repeat;
+}
+textarea{border:2px solid var(--ink);padding:12px 14px;background:#fff;min-height:104px;line-height:1.9;box-shadow:inset 0 0 0 3px rgba(21,19,17,.04)}
+textarea:focus{border-color:var(--pink);box-shadow:inset 0 0 0 3px rgba(232,33,126,.10),0 0 0 2px var(--pink)}
+.unit{font-family:var(--mono);font-size:9.5px;color:#5a5347;margin-left:4px}
+.certgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px}
+.chip{
+  font-family:var(--mono);font-size:9px;letter-spacing:.04em;padding:1px 7px;border:1.5px solid var(--ink);
+  color:#3f3a31;background:#fff;white-space:nowrap;display:inline-block;transform:rotate(-1deg);margin-left:6px;
+}
+.chip.ok{background:var(--green);color:#fff;border-color:var(--ink)}
+.chip.bad{background:var(--red);color:#fff;border-color:var(--ink)}
+.chip.part{background:var(--orange);color:#fff}
+.rowline{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 0 0;margin-top:12px;border-top:2px dashed rgba(21,19,17,.28)}
+.rowline label{font-size:13px;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.rowline input[type=checkbox]{accent-color:var(--pink);width:15px;height:15px}
+.filebox{
+  border:2px dashed var(--ink);padding:16px;background:rgba(201,167,111,.16);font-size:12.5px;color:#3f3a31;
+  margin-bottom:18px;position:relative;transform:rotate(-.3deg);
+}
+.filebox input[type=file]{margin-top:8px;font-size:11.5px;max-width:100%}
+ul.filelist{margin:8px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:10.5px;color:#4c463d}
+ul.filelist li{padding:3px 0;border-bottom:1px dotted rgba(21,19,17,.25)}
+.claimpreview{font-size:12px;color:#3f3a31;margin-top:12px;line-height:2.1}
+.claimpreview .g{background:var(--red);color:#fff;padding:0 4px;font-family:var(--mono);font-size:9.5px}
+.claimpreview .s{background:var(--green);color:#fff;padding:0 4px;font-family:var(--mono);font-size:9.5px}
+.custrow{display:grid;grid-template-columns:180px minmax(0,1fr) 42px;gap:14px;align-items:center;padding:12px 0;border-top:2px dashed rgba(21,19,17,.22)}
+.custrow:first-of-type{border-top:0}
+.custrow label{font-size:13.5px;font-weight:700;letter-spacing:.03em}
+input[type=range]{width:100%;accent-color:var(--pink);height:3px}
+output{font-family:var(--sans);font-size:20px;color:var(--pink);text-align:right}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 40px}
+.btn{
+  font-family:var(--sans);font-size:12px;letter-spacing:.10em;text-transform:uppercase;
+  padding:13px 20px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:5px 5px 0 var(--ink);transform:rotate(-.6deg);transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{transform:translate(-1px,-1px) rotate(-.6deg);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.primary{background:var(--pink);color:#fff}
+.btn.ghost{background:var(--kraft)}
+.hidden{display:none}
+.manifesto{position:relative;background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:13px 18px 12px;margin:0 0 44px;transform:rotate(-1.1deg);box-shadow:7px 7px 0 rgba(21,19,17,.16)}
+.manifesto::before{content:"";position:absolute;top:-13px;left:34%;width:120px;height:24px;background:var(--tape);transform:rotate(-2deg);border-left:1px dashed rgba(21,19,17,.16);border-right:1px dashed rgba(21,19,17,.16)}
+.manifesto b{display:block;font-family:var(--sans);font-size:clamp(17px,2.3vw,26px);color:var(--red);letter-spacing:.02em;line-height:1.35}
+.manifesto span{display:block;margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#4c463d;text-transform:uppercase}
+
+/* ============ REPORT ============ */
+#report{margin-top:8px}
+.cover{
+  position:relative;border:3px solid var(--ink);background:var(--kraft);padding:34px 36px 28px;
+  box-shadow:11px 11px 0 rgba(21,19,17,.18);overflow:hidden;
+}
+.cover::before{
+  content:"";position:absolute;right:-8%;top:-20%;width:44%;height:150%;background:var(--green);
+  clip-path:polygon(8% 0,100% 0,100% 100%,0 94%,5% 66%,0 38%);
+  transform:rotate(-4deg);opacity:.92;
+}
+.cover::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:repeating-linear-gradient(0deg,rgba(21,19,17,.07) 0 1px,transparent 1px 5px),
+                   repeating-linear-gradient(90deg,rgba(21,19,17,.05) 0 1px,transparent 1px 5px);
+}
+.cover>*{position:relative;z-index:1}
+.cover-kicker{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:3px 9px;transform:rotate(-1.4deg);margin-bottom:16px;
+}
+.cover h2{font-family:var(--sans);font-size:clamp(26px,3.6vw,44px);line-height:1.08;margin:0 0 10px;max-width:70%;text-shadow:4px 4px 0 rgba(255,255,255,.28)}
+.badge{
+  display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.10em;background:var(--pink);color:#fff;
+  border:2px solid var(--ink);padding:3px 10px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink);
+}
+.cover-grid{display:grid;grid-template-columns:1fr 250px;gap:26px;align-items:end;margin-top:18px}
+.cover-score{font-family:var(--sans);font-size:clamp(70px,9vw,104px);line-height:.9;color:var(--pink);text-shadow:6px 6px 0 var(--ink)}
+.cover-score small{font-family:var(--mono);font-size:15px;color:var(--ink);letter-spacing:.06em;margin-left:8px;text-shadow:none}
+.cover-meta{font-family:var(--mono);font-size:10.5px;color:var(--ink);line-height:1.9;text-align:left;background:rgba(255,255,255,.92);border:2px solid var(--ink);padding:9px 11px;box-shadow:4px 4px 0 rgba(21,19,17,.35);transform:rotate(-.6deg);margin-left:auto;width:max-content;max-width:100%}
+.verdict{
+  position:relative;font-size:13.5px;line-height:1.95;color:var(--ink);background:#fff;border:2px solid var(--ink);
+  padding:16px 18px 16px 20px;margin:30px 0 4px;transform:rotate(-.35deg);box-shadow:5px 5px 0 rgba(21,19,17,.18);
+}
+.verdict::before{content:"研判结论";position:absolute;top:-14px;left:18px;background:var(--pink);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.1em;padding:2px 8px;border:2px solid var(--ink);transform:rotate(-2deg)}
+.scoregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 4px}
+.scorebox{border:2px solid var(--ink);background:#fff;padding:14px 14px 12px;box-shadow:5px 5px 0 rgba(21,19,17,.16);position:relative}
+.scorebox:nth-child(1){transform:rotate(-.8deg)}
+.scorebox:nth-child(2){transform:rotate(.6deg)}
+.scorebox:nth-child(3){transform:rotate(-.5deg)}
+.scorebox:nth-child(4){transform:rotate(.8deg)}
+.scorebox .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#4c463d}
+.scorebox .v{font-family:var(--sans);font-size:34px;line-height:1.1;margin-top:2px}
+.scorebox .m{font-family:var(--mono);font-size:9px;color:#5a5347}
+.scorebox.over .v{color:var(--pink)}
+.rep-sec{margin:34px 0 0}
+.rep-sec h3{
+  display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:5px 12px;margin:0 0 14px;transform:rotate(-1deg);
+  box-shadow:4px 4px 0 rgba(21,19,17,.18);
+}
+.radarwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;border:2px solid var(--ink);background:#fff;padding:14px;box-shadow:6px 6px 0 rgba(21,19,17,.14)}
+.radarwrap>div:first-child{background-image:linear-gradient(rgba(21,19,17,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,19,17,.07) 1px,transparent 1px);background-size:22px 22px}
+.radarwrap svg{width:100%;height:auto;max-height:400px}
+.legend{font-family:var(--mono);font-size:11px;color:#3f3a31;line-height:2.05}
+.legend .sw2{display:inline-block;width:24px;height:0;border-top:3px solid;vertical-align:middle;margin-right:8px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:2px solid var(--ink)}
+table.tbl th{text-align:left;font-family:var(--mono);font-weight:700;color:var(--paper);background:var(--ink);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 9px}
+table.tbl td{border-bottom:1px dotted rgba(21,19,17,.4);padding:8px 9px;vertical-align:top}
+table.tbl tr:nth-child(even) td{background:rgba(201,167,111,.10)}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num{font-family:var(--mono);white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.04em;padding:1px 7px;border:1.5px solid var(--ink);color:var(--ink);background:#fff;white-space:nowrap}
+.pill.ok{background:var(--green);color:#fff}
+.pill.part{background:var(--orange);color:#fff}
+.pill.no{background:var(--red);color:#fff}
+.grade{display:inline-block;width:22px;text-align:center;font-family:var(--sans);font-weight:700;color:#fff;border:1px solid var(--ink)}
+.grade.A{background:var(--green)} .grade.B{background:var(--kraft-d)} .grade.C{background:#8a8271} .grade.D{background:var(--red)}
+ol.prio{margin:8px 0 0;padding:0;list-style:none;counter-reset:p}
+ol.prio li{position:relative;margin-bottom:12px;font-size:13px;line-height:1.8;padding:10px 12px 10px 46px;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(21,19,17,.14)}
+ol.prio li::before{
+  counter-increment:p;content:counter(p);position:absolute;left:10px;top:10px;width:26px;height:26px;
+  background:var(--pink);color:#fff;font-family:var(--sans);display:grid;place-items:center;border:2px solid var(--ink);
+  transform:rotate(-6deg);font-size:12px;
+}
+ol.prio li:nth-child(even)::before{background:var(--green)}
+ol.prio li .why{color:#5a5347;font-family:var(--mono);font-size:10px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.roadcol{border:2px solid var(--ink);background:#fff;padding:14px 16px 16px;box-shadow:6px 6px 0 rgba(21,19,17,.16);position:relative}
+.roadcol:nth-child(1){transform:rotate(-.7deg)} .roadcol:nth-child(2){transform:rotate(.4deg)} .roadcol:nth-child(3){transform:rotate(-.4deg)}
+.roadcol::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(-2deg);background:var(--tape)}
+.roadcol h4{display:inline-block;font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;padding:4px 9px;border:2px solid var(--ink)}
+.roadcol:nth-child(1) h4{background:var(--red);color:#fff}
+.roadcol:nth-child(2) h4{background:var(--orange);color:#fff}
+.roadcol:nth-child(3) h4{background:var(--green);color:#fff}
+.roadcol ul{margin:0;padding-left:16px;font-size:12px;line-height:1.85}
+.roadcol li{margin-bottom:6px}
+.rep-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#4c463d;margin-top:30px;text-transform:uppercase;border-top:3px solid var(--ink);padding-top:14px}
+.rep-foot .bars{flex:1;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 11px,var(--ink) 11px 14px,transparent 14px 17px);opacity:.85}
+footer{position:relative;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#4c463d;margin-top:40px;border-top:3px solid var(--ink);padding:14px 0 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.totop{
+  position:fixed;right:22px;bottom:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink);
+  background:#fff;border:2px solid var(--ink);padding:8px 12px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);z-index:65;
+}
+.totop:hover{background:var(--pink);color:#fff}
+@media (prefers-reduced-motion: reduce){
+  .block{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  .marquee .track{animation:none}
+}
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-side{display:none}
+  .cover h2{max-width:100%}
+  .grid3,.grid2,.certgrid,.radarwrap,.road{grid-template-columns:1fr}
+  .scoregrid{grid-template-columns:1fr 1fr}
+  .cover-grid{grid-template-columns:1fr}
+  .cover-score{font-size:74px}
+  .cover-meta{text-align:left}
+  .custrow{grid-template-columns:1fr 42px}
+  .custrow output{grid-row:1}
+  .actions{gap:12px}
+  .btn{width:calc(50% - 6px);text-align:center}
+}
+@media print{
+  .no-print,.hero,.block,.actions,.totop,.progress,.grain,footer{display:none!important}
+  body{background:#fff;color:#000;font-size:9.5pt;background-image:none}
+  .wrap{max-width:none;padding:0}
+  .cover{background:#fff;border:1px solid #000;box-shadow:none;padding:8mm 0 4mm;border-width:0 0 1px 0}
+  .cover::before,.cover::after{display:none}
+  .cover h2{color:#000;text-shadow:none;max-width:100%}
+  .cover-score{color:#000;text-shadow:none;font-size:64pt}
+  .cover-meta{background:none;border:0;box-shadow:none;transform:none;color:#000}
+  .cover-kicker,.badge{background:none;color:#000;box-shadow:none;border:1px solid #000}
+  #report{margin:0}
+  .verdict{box-shadow:none;transform:none;border-color:#000}
+  .scorebox{box-shadow:none;transform:none;border:1px solid #000}
+  .scorebox .v{color:#000!important}
+  .rep-sec{break-inside:avoid}
+  .rep-sec h3{background:none;color:#000;box-shadow:none;transform:none;border-bottom:1px solid #000}
+  .roadcol{box-shadow:none;transform:none;border:1px solid #000}
+  .roadcol::before{display:none}
+  table.tbl{font-size:8.5pt;border:1px solid #000}
+  table.tbl th{background:#000;color:#fff}
+  .rep-foot{color:#000;border-top:1px solid #000}
+  .rep-foot .bars{display:none}
+  .radarwrap{box-shadow:none;border:1px solid #000}
+  @page{margin:14mm 12mm}
+}
+
+
+/* ===== 拼贴照片与图案层（v0.4） ===== */
+.hero{background:transparent}
+.hero, .wrap, main{position:relative;z-index:1}
+.bg-photos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-photos .bp{position:absolute;background-repeat:no-repeat;background-size:contain;mix-blend-mode:multiply;opacity:.13;filter:saturate(.8) contrast(1.05)}
+.bp-a{background-image:url("assets/img_34ddf6d1.jpg");width:44vw;height:44vw;right:-13vw;top:14vh;transform:rotate(7deg);opacity:.18}
+.bp-b{background-image:url("assets/img_5685b93f.jpg");width:34vw;height:34vw;left:-12vw;top:50vh;transform:rotate(-9deg);opacity:.15}
+.bp-c{background-image:url("assets/img_d0c2895f.jpg");width:40vw;height:40vw;right:-14vw;bottom:-10vh;transform:rotate(4deg);opacity:.13}
+.bg-pat{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.085;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27210%27%3E%3Cg%20font-family%3D%27Arial%27%20font-weight%3D%27900%27%20font-size%3D%2713%27%20fill%3D%27%2523151311%27%20letter-spacing%3D%271.5%27%3E%3Ctext%20x%3D%274%27%20y%3D%2734%27%20transform%3D%27rotate%28-11%20160%20105%29%27%3ERE-USE%20%C2%B7%20RE-CYCLE%3C%2Ftext%3E%3Ctext%20x%3D%27-52%27%20y%3D%27104%27%20transform%3D%27rotate%28-11%20160%20105%29%27%3ERE-WEAR%20%C2%B7%20RE-PEAT%3C%2Ftext%3E%3Ctext%20x%3D%2726%27%20y%3D%27174%27%20transform%3D%27rotate%28-11%20160%20105%29%27%3EQUALITY%2C%20NOT%20QUANTITY%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:320px 210px;
+}
+.hero-side{min-height:410px}
+.hero-side .photo-cut{position:absolute;z-index:1;background-size:cover;background-position:center;border:7px solid #fff;box-shadow:7px 9px 0 rgba(21,19,17,.32);filter:saturate(1.05)}
+.hero-side .photo-cut::before{content:"";position:absolute;top:-15px;left:50%;width:74px;height:20px;background:var(--tape);transform:translateX(-50%) rotate(-4deg);border-left:1px dashed rgba(21,19,17,.15);border-right:1px dashed rgba(21,19,17,.15)}
+.pc1{background-image:url("assets/img_34ddf6d1.jpg");width:178px;height:206px;right:4px;top:24px;transform:rotate(5deg)}
+.pc2{background-image:url("assets/img_5685b93f.jpg");width:136px;height:164px;left:0;top:158px;transform:rotate(-8deg)}
+.st-green{z-index:3;top:-8px;left:2px;right:auto}
+.tagsticker{z-index:3;top:auto;bottom:4px;left:4px;right:auto;transform:rotate(-5deg)}
+.stamp{z-index:3;left:auto;right:0;bottom:2px}
+.manifesto{overflow:visible}
+.manifesto::after{
+  content:"";position:absolute;right:14px;top:-22px;width:128px;height:92px;
+  background:url("assets/img_226130e3.jpg") center/cover;border:5px solid #fff;transform:rotate(6deg);
+  box-shadow:5px 6px 0 rgba(21,19,17,.28);z-index:2;
+}
+.stripband{
+  display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:20px 12px;margin:2px 0 44px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+  background:rgba(201,167,111,.18);transform:rotate(-.5deg);position:relative;
+}
+.stripband .tile{width:132px;height:96px;border:6px solid #fff;box-shadow:5px 6px 0 rgba(21,19,17,.26);background-size:cover;background-position:center;position:relative}
+.stripband .tile:nth-child(1){transform:rotate(-4deg)}
+.stripband .tile:nth-child(2){transform:rotate(2.5deg)}
+.stripband .tile:nth-child(3){transform:rotate(-2deg)}
+.stripband .tile:nth-child(4){transform:rotate(3.5deg)}
+.stripband .tile:nth-child(5){transform:rotate(-3deg)}
+.stripband .ti-tape{position:absolute;top:-12px;left:50%;width:44px;height:16px;background:var(--tape);transform:translateX(-50%) rotate(-3deg)}
+.stripband .caps{width:100%;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:#4c463d;text-transform:uppercase}
+@media (max-width:980px){
+  .manifesto::after{display:none}
+  .stripband .tile{width:104px;height:76px}
+}
+@media print{
+  .bg-photos,.bg-pat,.stripband,.photo-cut,.manifesto::after{display:none!important}
+}
+
+
+/* ===== 模块与商业化（v0.5） ===== */
+.modgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.modcard{background:var(--paper2);border:2px solid var(--ink);box-shadow:6px 7px 0 rgba(21,19,17,.22);padding:13px 14px 12px;transform:rotate(-.4deg);position:relative}
+.modcard:nth-child(2){transform:rotate(.5deg)}
+.modcard:nth-child(3){transform:rotate(-.6deg)}
+.modcard:nth-child(4){transform:rotate(.4deg)}
+.modcard:nth-child(5){transform:rotate(-.3deg)}
+.modcard:nth-child(6){transform:rotate(.6deg)}
+.modcard h4{font-family:var(--sans);font-size:13px;letter-spacing:.04em;margin:0 0 6px;text-shadow:1px 1px 0 rgba(232,33,126,.25)}
+.modbody{font-size:11.5px;line-height:1.65;color:#3a352d}
+.modbody b{font-family:var(--mono);font-weight:700;font-size:9.5px;letter-spacing:.1em}
+.modchip{display:inline-block;font-family:var(--mono);font-size:8.5px;font-weight:700;padding:2px 6px;border:1.5px solid var(--ink);margin-bottom:7px;letter-spacing:.08em}
+.modchip.ok{background:var(--green);color:#fff}
+.modchip.plan{background:var(--pink);color:#fff}
+.verifybar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.verifyout{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#4c463d}
+.btn.small{padding:6px 12px;font-size:11px}
+.btn.small:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.parseout{margin-top:8px;font-size:11.5px;line-height:1.6;color:#3a352d}
+.parseout .parsenums{font-family:var(--mono);font-size:10.5px;color:#8a3a12}
+.genbar{margin-top:10px}
+.claimout{margin-top:10px;border-left:4px solid var(--green);background:rgba(76,139,43,.08);padding:10px 12px;font-size:12px;line-height:1.7;white-space:pre-wrap;border:1.5px solid rgba(21,19,17,.25);border-left-width:4px}
+.claimout.hidden{display:none}
+.loglist{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:10.5px;line-height:1.9}
+.loglist li{border-bottom:1px dashed rgba(21,19,17,.18);padding:2px 0;display:flex;gap:10px}
+.loglist time{color:#8a3a12;min-width:44px}
+.loglist .empty{opacity:.6;border:0}
+@media (max-width:980px){.modgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.modgrid{grid-template-columns:1fr}}
+@media print{.modgrid,.logblock{display:none!important}}
+
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="bg-photos" aria-hidden="true"><div class="bp bp-a"></div><div class="bp bp-b"></div><div class="bp bp-c"></div></div><div class="bg-pat" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+
+
+<header class="hero no-print" id="top">
+  <div class="paint-green" aria-hidden="true"></div>
+  <div class="paint-kraft" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-main">
+      <div class="kicker">Sustainable Evidence Platform · Prototype 0.5</div>
+      <h1><span class="w1">出海欧盟的</span><br><span class="w2"><em>可持续</em>证据中台</span></h1>
+      <div class="marquee" aria-hidden="true"><div class="track">RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ </div></div>
+      <p class="sub">品牌提交 ESG / ESPR 报告、认证编号、原料产地、加工技艺、废水废料数据；系统完成解析归一、核验分级、五维与法规映射，输出一份能直接拿去改的研判报告。</p>
+    </div>
+    <aside class="hero-side" aria-hidden="true"><div class="photo-cut pc1"></div><div class="photo-cut pc2"></div>
+      <div class="tape-l"></div>
+      <div class="st-green">RECYCLED<br>MATERIAL<small>100% 可追溯？</small></div>
+      <div class="tagsticker">QUALITY,<br>NOT QUANTITY.</div>
+      
+    </aside>
+  </div>
+  
+</header>
+
+
+<main class="wrap">
+  <div class="manifesto no-print">
+    <b>可持续不是一种趋势，而是一种责任。</b>
+    <span>SUSTAINABLE FASHION IS NOT A TREND, IT'S A RESPONSIBILITY · 先证证据，再谈立场</span>
+  </div>
+  <form id="wizard" autocomplete="off">
+
+    <section class="block">
+      <div class="chap"><span class="num">01</span><div><h2>主体与范围</h2><span class="en">Identity &amp; Scope</span></div><span class="rule"></span><span class="tag">必填</span></div>
+      <div class="panel">
+        <p class="hint">先锁定"评谁、评哪个范围、评哪一期"，避免口径漂移。</p>
+        <div class="grid3">
+          <div class="field"><label for="brandName">品牌名称<span class="req">*</span></label><input type="text" id="brandName" placeholder="例如：ICICLE 之禾"></div>
+          <div class="field"><label for="brandCat">品类</label><input type="text" id="brandCat" placeholder="女装 / 男装 / 配饰"></div>
+          <div class="field"><label for="sku">SKU / 系列</label><input type="text" id="sku" placeholder="例如：2026 春夏羊毛系列"></div>
+          <div class="field"><label for="factory">主要工厂</label><input type="text" id="factory" placeholder="例如：南通凯捷工厂"></div>
+          <div class="field"><label for="supplier">核心供应商</label><input type="text" id="supplier" placeholder="例如：意大利 Olmar &amp; Mirta"></div>
+          <div class="field"><label for="period">报告期</label><select id="period"><option>2024 年度</option><option>2025 年度</option><option>2026 年度（进行中）</option></select></div>
+          <div class="field"><label for="brandMarket">目标市场</label><input type="text" id="brandMarket" placeholder="法国、意大利、德国"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="chap"><span class="num">02</span><div><h2>证据包</h2><span class="en">Evidence Pack</span></div><span class="rule"></span><span class="tag">文件 · 编号 · 声明</span></div>
+      <div class="panel">
+        <p class="hint">认证编号做格式校验；编号与第三方报告计 A/B 级证据，企业自述计 C 级，存疑计 D 级。</p>
+        <div class="filebox">
+          上传 ESG / ESPR / 检测报告（PDF、图片，可多选）
+          <input type="file" id="files" multiple accept=".pdf,.jpg,.jpeg,.png,.csv,.txt,.tsv">
+          <ul class="filelist" id="fileList"></ul>
+        <div class="parseout" id="parseOut"></div>
+        </div>
+        <div class="certgrid">
+          <div class="field"><label>GOTS 有机纺织认证 <span class="chip" data-fb="gots">未填</span></label><input type="text" id="cGots" placeholder="例如：CU 1042365"></div>
+          <div class="field"><label>GRS / RWS（Textile Exchange）<span class="chip" data-fb="grs">未填</span></label><input type="text" id="cGrs" placeholder="例如：TE-1234567"></div>
+          <div class="field"><label>OEKO-TEX STANDARD 100 <span class="chip" data-fb="oeko">未填</span></label><input type="text" id="cOeko" placeholder="例如：23.0.12345"></div>
+          <div class="field"><label>ZDHC / bluesign <span class="chip" data-fb="zdhc">未填</span></label><input type="text" id="cZdhc" placeholder="例如：ZDHC-2024-00123"></div>
+          <div class="field"><label>EPR 注册号（法国 Refashion）<span class="chip" data-fb="epr">未填</span></label><input type="text" id="cEpr" placeholder="例如：FR123456_01"></div>
+          <div class="field"><label>DPP 字段表 <span class="chip" data-fb="dpp">未填</span></label><input type="text" id="dppNote" placeholder="已起草字段数，例如：12 个字段"></div>
+        </div>
+        <div class="verifybar"><button type="button" class="btn small" id="btnVerify">核验编号（演示）</button><span class="verifyout" id="verifyOut">未核验</span></div>
+        <div class="rowline">
+          <label><input type="checkbox" id="dppDraft"> 已起草数字产品护照（DPP）字段表</label>
+          <label><input type="checkbox" id="testReport"> 有第三方检测报告</label>
+          <label><input type="checkbox" id="endorse"> 有第三方可持续背书</label>
+        </div>
+        <div class="rowline" style="border-top:0;padding-top:0">
+          <label><input type="checkbox" id="dueDiligence"> 已开展供应链强迫劳动尽职调查</label>
+          <span style="font-size:11.5px;color:var(--muted);letter-spacing:.06em">供应商名单</span>
+          <select id="supplierList" style="width:auto;font-size:12.5px;padding:6px 18px 6px 0"><option value="none">不公开</option><option value="partial">部分公开</option><option value="public">公开</option></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="chap"><span class="num">03</span><div><h2>运营数据</h2><span class="en">Operations</span></div><span class="rule"></span><span class="tag">工艺 · 产地 · 水与废料</span></div>
+      <div class="panel">
+        <p class="hint">填"每件的强度指标"而不是总量，不同规模品牌才可比。空格视为未提交，不计入评分但计入缺口。</p>
+        <div class="grid3">
+          <div class="field"><label for="fiber">主要纤维</label><select id="fiber"><option value="">未填</option><option>有机棉</option><option>羊毛</option><option>羊绒</option><option>真丝</option><option>亚麻</option><option>再生涤纶</option><option>再生尼龙</option><option>其他</option></select></div>
+          <div class="field"><label for="origin">原料产地</label><input type="text" id="origin" placeholder="例如：意大利皮埃蒙特 / 中国新疆"></div>
+          <div class="field"><label for="process">加工技艺</label><select id="process"><option value="">未填</option><option>意大利织造</option><option>中国织造</option><option>手工织造</option><option>数码印花</option><option>植物染</option><option>其他</option></select></div>
+          <div class="field"><label for="energyUse">单位能耗<span class="unit">kWh / 件</span></label><input type="number" id="energyUse" min="0" step="0.1" placeholder="例如：8.5"></div>
+          <div class="field"><label for="waterUse">单位水耗<span class="unit">m³ / 件</span></label><input type="number" id="waterUse" min="0" step="0.01" placeholder="例如：0.12"></div>
+          <div class="field"><label for="wastewater">废水处理</label><select id="wastewater"><option value="none">无处理</option><option value="chem">物化处理</option><option value="bio">生化处理</option><option value="out">委托第三方处理</option></select></div>
+          <div class="field"><label for="wwTest">废水检测</label><select id="wwTest"><option value="no">未做</option><option value="self">自检</option><option value="third">第三方检测</option></select></div>
+          <div class="field"><label for="scrap">废料处置</label><select id="scrap"><option value="none">未统计</option><option value="recycle">回收</option><option value="reuse">再利用</option><option value="burn">焚烧</option><option value="landfill">填埋</option></select></div>
+          <div class="field"><label for="unsold">未售库存处置</label><select id="unsold"><option value="none">未统计</option><option value="donate">捐赠</option><option value="recycle">回收</option><option value="resell">再售</option><option value="destroy">销毁</option></select></div>
+        </div>
+        <div class="rowline">
+          <label><input type="checkbox" id="care"> 有护理说明</label>
+          <label><input type="checkbox" id="repair"> 有维修服务</label>
+          <label><input type="checkbox" id="recycle"> 有回收计划</label>
+          <label><input type="checkbox" id="durability"> 有耐久性测试</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="chap"><span class="num">04</span><div><h2>对外声明</h2><span class="en">Claims</span></div><span class="rule"></span><span class="tag">ECGTD 逐条审查</span></div>
+      <div class="panel">
+        <p class="hint">一行一条，直接从官网、吊牌、社媒复制。系统标红"泛化环境声明"（环保/绿色/可持续/碳中和等），标绿"可验证声明"（带数字、认证或来源）。</p>
+        <textarea id="claims" placeholder="例如：
+100% 有机棉，GOTS 认证编号 CU 1042365
+采用意大利传统织造工艺
+可持续时尚，环保面料，地球友好"></textarea>
+        <div class="claimpreview" id="claimPreview">尚未录入声明。</div>
+        <div class="genbar"><button type="button" class="btn small" id="btnClaims">生成合规表述</button></div>
+        <div class="claimout hidden" id="claimOut"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="chap"><span class="num">05</span><div><h2>目标客群画像</h2><span class="en">Customer Profile</span></div><span class="rule"></span><span class="tag">用于"适配"研判</span></div>
+      <div class="panel">
+        <p class="hint">越靠右代表目标客群越在意该项；系统据此计算"客群需求"并与证据强度做匹配。</p>
+        <div class="custrow"><label for="cSens">可持续敏感度</label><input type="range" id="cSens" min="0" max="10" step="1" value="6"><output id="oSens">6</output></div>
+        <div class="custrow"><label for="cPrice">价格容忍度</label><input type="range" id="cPrice" min="0" max="10" step="1" value="6"><output id="oPrice">6</output></div>
+        <div class="custrow"><label for="cLegit">品牌合法性认知</label><input type="range" id="cLegit" min="0" max="10" step="1" value="5"><output id="oLegit">5</output></div>
+      </div>
+    </section>
+
+
+    <section class="block">
+      <div class="chap"><span class="num">06</span><div><h2>平台模块与商业化</h2><span class="en">Modules &amp; Roadmap</span></div><span class="rule"></span><span class="tag">原型 · 规划</span></div>
+      <div class="modgrid">
+        <div class="modcard"><span class="modchip ok">原型已含</span><h4>数据接入与解析</h4><div class="modbody"><b>NOW</b> 文件登记、文本指标识别、证据包结构化<br><b>NEXT</b> PDF/OCR 解析、CSV 批量、ERP/PLM API、分角色表单</div></div>
+        <div class="modcard"><span class="modchip ok">原型已含</span><h4>证据与核验</h4><div class="modbody"><b>NOW</b> 编号格式校验、证据分级 A/B/C/D<br><b>NEXT</b> 官方库联网核验、检测报告回查、专家复核队列、tier1/tier2 证据链</div></div>
+        <div class="modcard"><span class="modchip ok">原型已含</span><h4>法规规则引擎</h4><div class="modbody"><b>NOW</b> 六项义务 + 生效日 + 证据推导<br><b>NEXT</b> 成员国转化规则、DPP 数据模型、订阅更新与版本发布</div></div>
+        <div class="modcard"><span class="modchip ok">原型已含</span><h4>评估模型治理</h4><div class="modbody"><b>NOW</b> 五维评分、证据折扣、L1—L4 成熟度<br><b>NEXT</b> 品类权重模板、专家校准、行业基准、可解释报告</div></div>
+        <div class="modcard"><span class="modchip ok">原型已含</span><h4>报告与协作</h4><div class="modbody"><b>NOW</b> PDF 研判报告、DPP JSON 导出<br><b>NEXT</b> 账号/项目、供应商任务、审批流、白标、多语言</div></div>
+        <div class="modcard"><span class="modchip plan">规划中</span><h4>商业与安全</h4><div class="modbody"><b>NEXT</b> 订阅计费、数据加密与分级、审计日志、DPA、免责条款、SOC2 / ISO27001</div></div>
+      </div>
+    </section>
+
+    <section class="block logblock no-print">
+      <div class="chap"><span class="num">07</span><div><h2>操作记录</h2><span class="en">Audit Trail</span></div><span class="rule"></span><span class="tag">演示</span></div>
+      <div class="panel"><ol class="loglist" id="logList"><li class="empty">尚未操作。</li></ol></div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnRun">生成综合研判</button>
+      <button type="button" class="btn" id="btnDemoA">载入示例 · 之禾</button>
+      <button type="button" class="btn" id="btnDemoB">载入示例 · UMA WANG</button>
+      <button type="button" class="btn ghost" id="btnReset">清空</button>
+      <button type="button" class="btn ghost" id="btnPdf">导出 PDF</button>
+      <button type="button" class="btn ghost" id="btnDpp">导出 DPP（JSON）</button>
+    </div>
+  </form>
+
+  <section id="report" class="hidden">
+    <div class="cover">
+      <div class="cover-kicker">Sustainability Evidence Review · 2026</div>
+      <h2 id="repBrand">—</h2>
+      <div class="badge" id="repMaturity">—</div>
+      <div class="cover-grid">
+        <div class="cover-score"><span id="vAll">0</span><small>/ 100</small></div>
+        <div class="cover-meta" id="repMeta">—</div>
+      </div>
+    </div>
+
+    <p class="verdict" id="verdict">—</p>
+
+    <div class="scoregrid">
+      <div class="scorebox"><div class="k">提交完整度</div><div class="v" id="vCompleteness">0</div><div class="m">已提交 / 应收字段</div></div>
+      <div class="scorebox"><div class="k">合规就绪度</div><div class="v" id="vComp">0</div><div class="m">由证据推导</div></div>
+      <div class="scorebox"><div class="k">定位证据强度</div><div class="v" id="vPos">0</div><div class="m">按等级折扣</div></div>
+      <div class="scorebox"><div class="k">客群适配度</div><div class="v" id="vFit">0</div><div class="m">需求 × 证据</div></div>
+    </div>
+
+    <div class="rep-sec">
+      <h3>五维图谱 · 证据强度 vs 客群需求</h3>
+      <div class="radarwrap">
+        <div id="radarBox"></div>
+        <div class="legend">
+          <div><span class="sw2" style="border-color:#E8217E"></span>证据强度（按等级折扣后的得分）</div>
+          <div><span class="sw2" style="border-color:#4C8B2B;border-top-style:dashed"></span>客群需求（目标客群期待多少）</div>
+          <div style="margin-top:10px">虚线高于实线，是"该补但没补"；实线高于虚线，是"做了但没讲清"。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rep-sec">
+      <h3>证据采纳清单 · A 认证 / B 检测 / C 自述 / D 存疑</h3>
+      <div id="evidenceTable"></div>
+    </div>
+
+    <div class="rep-sec">
+      <h3>运营指标与法规映射</h3>
+      <div id="indicTable"></div>
+    </div>
+
+    <div class="rep-sec">
+      <h3>法规就绪明细</h3>
+      <div id="regTable"></div>
+    </div>
+
+    <div class="rep-sec">
+      <h3>证据缺口与优先级</h3>
+      <div id="gapTable"></div>
+    </div>
+
+    <div class="rep-sec">
+      <h3>优先改进项 · 前 6</h3>
+      <ol class="prio" id="prioList"></ol>
+    </div>
+
+    <div class="rep-sec">
+      <h3>12 个月路线图</h3>
+      <div class="road" id="roadBox"></div>
+    </div>
+
+    <div class="rep-foot"><span>Prototype 0.2 · 2026</span><span>可持续证据研判</span></div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <span>可持续证据中台 · 原型 v0.3</span>
+</footer>
+<a class="totop no-print" href="#top" id="totop">↑ 回到顶部</a>
+
+<script>
+(function(){
+  "use strict";
+
+  var DIMS = [
+    {key:"material",     name:"材料", sub:"成分/产地/认证", w:1.15, expo:1.0},
+    {key:"production",   name:"生产", sub:"工厂/用水/废水", w:1.10, expo:1.0},
+    {key:"use",          name:"使用", sub:"耐穿/维修/回收", w:0.85, expo:0.6},
+    {key:"communication",name:"传播", sub:"声明/数字/背书", w:1.00, expo:0.8},
+    {key:"compliance",   name:"合规", sub:"EPR/DPP/声明", w:1.35, expo:1.2}
+  ];
+
+  var REGS = [
+    {key:"espr",   name:"ESPR (EU) 2024/1781",        sub:"生态设计框架",            when:"框架已生效",                    w:1.0},
+    {key:"dpp",    name:"数字产品护照 DPP",            sub:"产品数字档案",            when:"授权法案预计 2027Q4，约 2029 适用", w:0.8},
+    {key:"ecgtd",  name:"反漂绿 ECGTD (EU) 2024/825",  sub:"泛化声明禁用，举证在商家", when:"2026-09-27 适用",               w:1.0},
+    {key:"epr",    name:"EPR 生产者责任",              sub:"法国 Refashion 注册",     when:"在法销售即适用",                 w:0.9},
+    {key:"destroy",name:"未售纺织品销毁禁令",          sub:"ESPR 第 6 条",            when:"大型企业 2026-07-19",           w:0.9},
+    {key:"labour", name:"强迫劳动条例 (EU) 2024/3015", sub:"供应链尽职调查",          when:"2027-12-14 适用",               w:0.7}
+  ];
+
+  var GRADE = {A:1.0, B:0.85, C:0.55, D:0.2};
+  var GENERIC = ["环保","绿色","可持续","低碳","生态","自然","有机","可降解","零碳","碳中和","地球友好","环境友好","纯天然","健康"];
+
+  var state = {cust:{sens:6, price:6, legit:5}};
+
+  function q(id){ return document.getElementById(id); }
+  function val(id){ var el = q(id); return el ? el.value.trim() : ""; }
+  function num(id){ var v = parseFloat(q(id).value); return isNaN(v) ? 0 : v; }
+  function checked(id){ return q(id).checked; }
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function ymd(){ var d = new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+
+  var gots = /^[A-Z]{2,4}[ -]?\d{4,7}(\/\d{4})?$/i;
+  var te   = /^TE[-\s]?[A-Z0-9]{4,}$/i;
+  var oeko = /^\d{2}\.\d{4}\.\d{3}$/;
+  var zd   = /^[A-Z0-9-]{5,}$/i;
+  var epr  = /^FR\d{6}_\d{2}$/i;
+
+  function claimLines(){
+    return val("claims").split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  function analyzeClaims(){
+    var lines = claimLines();
+    var out = {items:[], genericCount:0, specificCount:0};
+    lines.forEach(function(t){
+      var g = GENERIC.filter(function(w){ return t.indexOf(w) >= 0; });
+      var spec = /\d/.test(t) || /(GOTS|GRS|RWS|OEKO|ZDHC|bluesign|认证|证书|检测|报告|%|kg|吨|kWh|m³)/i.test(t);
+      out.items.push({text:t, generic:g, specific:spec});
+      if(g.length) out.genericCount++;
+      if(spec && !g.length) out.specificCount++;
+    });
+    return out;
+  }
+
+  function evidence(){
+    return {
+      gots: gots.test(val("cGots")), grs: te.test(val("cGrs")), oeko: oeko.test(val("cOeko")),
+      zdhc: zd.test(val("cZdhc")), epr: epr.test(val("cEpr")), dpp: checked("dppDraft"),
+      test: checked("testReport"), endorse: checked("endorse"), due: checked("dueDiligence"),
+      care: checked("care"), repair: checked("repair"), recycle: checked("recycle"), dura: checked("durability"),
+      supplierList: val("supplierList"), wastewater: val("wastewater"), wwTest: val("wwTest"),
+      scrap: val("scrap"), unsold: val("unsold"), fiber: val("fiber"), origin: val("origin"),
+      process: val("process"), dppNote: val("dppNote")
+    };
+  }
+
+  function items(c){
+    var list = [];
+    function add(dim, label, grade, v, on){ if(on) list.push({dim:dim, label:label, grade:grade, v:v}); }
+
+    add("material", "原料产地与纤维成分", "C", 1.0, c.origin && c.fiber);
+    add("material", "GOTS 有机纺织认证", "A", 1.2, c.gots);
+    add("material", "GRS / RWS 认证", "A", 1.0, c.grs);
+    add("material", "OEKO-TEX 生态纺织品认证", "A", 0.6, c.oeko);
+    add("material", "DPP 产品数字档案（草案）", "C", 0.5, c.dpp);
+
+    add("production", "工厂与加工技艺说明", "C", 1.0, val("factory") || val("process"));
+    add("production", "废水处理方式", "C", 0.6, c.wastewater !== "none");
+    add("production", "第三方废水检测", "B", 0.9, c.wwTest === "third");
+    add("production", "供应商名单公开", "C", 0.6, c.supplierList === "public");
+    add("production", "供应链强迫劳动尽职调查", "B", 0.9, c.due);
+
+    add("use", "耐久性测试", "B", 0.9, c.dura);
+    add("use", "维修服务", "C", 0.7, c.repair);
+    add("use", "回收计划", "C", 0.7, c.recycle);
+    add("use", "护理说明", "C", 0.4, c.care);
+
+    var cl = analyzeClaims();
+    cl.items.forEach(function(x){
+      if(x.specific && !x.generic.length) add("communication", "可验证声明：" + x.text.slice(0, 18), "B", 0.5, true);
+    });
+    add("communication", "第三方可持续背书", "B", 0.6, c.endorse);
+    add("communication", "泛化声明（扣分项）", "D", -0.9, cl.genericCount > 0);
+    add("communication", "声明与证据可核验（扣分修正）", "D", -0.4, cl.genericCount === 0 && cl.specificCount === 0 && val("claims") !== "");
+
+    add("compliance", "EPR 注册号", "A", 1.0, c.epr);
+    add("compliance", "DPP 草案", "C", 0.6, c.dpp);
+    add("compliance", "ECGTD 声明审查通过", "A", 0.8, val("claims") !== "" && cl.genericCount === 0);
+    add("compliance", "未售库存处置制度", "B", 0.6, c.unsold && c.unsold !== "none" && c.unsold !== "destroy");
+    add("compliance", "强迫劳动尽调", "B", 0.8, c.due);
+    add("compliance", "第三方检测报告", "B", 0.4, c.test);
+    return list;
+  }
+
+  function dimScores(c){
+    var sums = {material:0, production:0, use:0, communication:0, compliance:0};
+    items(c).forEach(function(it){
+      sums[it.dim] += it.v * (GRADE[it.grade] || 0);
+    });
+    var out = {};
+    DIMS.forEach(function(d){ out[d.key] = Math.max(0, Math.min(3, sums[d.key])); });
+    return out;
+  }
+
+  function regs(c){
+    var cl = analyzeClaims();
+    var r = {};
+    r.espr = "partial"; // 框架已生效，义务分阶段适用，不因"无认证"判为不适用
+    r.dpp = c.dpp ? "partial" : "no";
+    if(val("claims") === "") r.ecgtd = "yes";
+    else if(cl.genericCount === 0) r.ecgtd = "yes";
+    else if(cl.specificCount > 0) r.ecgtd = "partial";
+    else r.ecgtd = "no";
+    r.epr = c.epr ? "yes" : "no";
+    if(c.unsold === "destroy") r.destroy = "no";
+    else if(c.unsold === "none" || c.unsold === "") r.destroy = "partial";
+    else r.destroy = "yes";
+    r.labour = c.due ? "yes" : (c.supplierList === "public" ? "partial" : "no");
+    return r;
+  }
+
+  function regValue(s){ return s === "yes" ? 1 : (s === "partial" ? 0.5 : 0); }
+
+  function need(){
+    var c = state.cust;
+    return {
+      material:     clamp01(0.25 + 0.075*c.sens),
+      production:   clamp01(0.20 + 0.075*c.sens),
+      use:          clamp01(0.15 + 0.055*c.price),
+      communication:clamp01(0.30 + 0.070*c.legit),
+      compliance:   clamp01(0.20 + 0.080*c.legit)
+    };
+  }
+
+  function compute(){
+    var c = evidence();
+    var d = dimScores(c);
+    var r = regs(c);
+    var n = need();
+    var compW = 0, compSum = 0;
+    REGS.forEach(function(rg){ compW += rg.w; compSum += rg.w * regValue(r[rg.key]); });
+    var comp = compW ? compSum / compW * 100 : 0;
+    var posW = 0, posSum = 0;
+    DIMS.forEach(function(dd){ posW += dd.w; posSum += dd.w * (d[dd.key]/3); });
+    var pos = posW ? posSum / posW * 100 : 0;
+    var fitW = 0, fitSum = 0;
+    DIMS.forEach(function(dd){ fitW += n[dd.key]; fitSum += n[dd.key] * (d[dd.key]/3); });
+    var fit = fitW ? fitSum / fitW * 100 : 0;
+    var all = 0.35*comp + 0.35*pos + 0.30*fit;
+    return {c:c, dims:d, regs:r, need:n, comp:comp, pos:pos, fit:fit, all:all};
+  }
+
+  function completeness(c){
+    var fields = [val("brandName"), val("brandCat"), val("sku"), val("brandMarket"), c.fiber, c.origin, c.process,
+      val("energyUse") !== "", val("waterUse") !== "", c.wastewater !== "none", c.unsold !== "none",
+      claimLines().length > 0, (c.gots||c.grs||c.oeko||c.zdhc||c.epr||c.test||c.dpp), q("files").files.length > 0];
+    var filled = fields.filter(Boolean).length;
+    return Math.round(filled / fields.length * 100);
+  }
+
+  function maturity(all){
+    if(all >= 80) return "L4 引领 · 参与规则与标准";
+    if(all >= 62) return "L3 定位化 · 证据支撑叙事";
+    if(all >= 45) return "L2 证据化 · 声明有据可查";
+    return "L1 合规应对 · 被动补文件";
+  }
+
+  function radarSVG(ev, nd){
+    var W = 440, cx = 220, cy = 212, R = 146, n = 5;
+    function pt(i, f){ var a = -Math.PI/2 + i*2*Math.PI/n; return [cx + Math.cos(a)*R*f, cy + Math.sin(a)*R*f]; }
+    function poly(f){ var p=[]; for(var i=0;i<n;i++){ var t=pt(i,f); p.push(t[0].toFixed(1)+","+t[1].toFixed(1)); } return p.join(" "); }
+    var s = '<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五维证据与需求雷达图">';
+    [0.25,0.5,0.75,1].forEach(function(f){ s += '<polygon points="'+poly(f)+'" fill="none" stroke="#C9BFA6" stroke-width="1"/>'; });
+    for(var i=0;i<n;i++){ var p=pt(i,1); s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#DFD6BF"/>'; }
+    function area(vals,color,dash,fill){
+      var p=[]; for(var i=0;i<n;i++){ var t=pt(i,vals[i]); p.push(t[0].toFixed(1)+","+t[1].toFixed(1)); }
+      return '<polygon points="'+p.join(" ")+'" fill="'+fill+'" stroke="'+color+'" stroke-width="2"'+(dash?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>';
+    }
+    s += area(DIMS.map(function(d){ return ev[d.key]/3; }), "#E8217E", false, "rgba(44,110,127,.16)");
+    s += area(DIMS.map(function(d){ return nd[d.key]; }), "#4C8B2B", true, "rgba(63,127,116,.07)");
+    DIMS.forEach(function(d,i){ var p = pt(i, ev[d.key]/3); s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="#E8217E"/>'; });
+    DIMS.forEach(function(d,i){
+      var p = pt(i,1.17);
+      var anchor = Math.abs(p[0]-cx) < 4 ? "middle" : (p[0] > cx ? "start" : "end");
+      s += '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="'+anchor+'" dominant-baseline="middle" font-size="13" fill="#151311" font-family="Courier New, monospace">'+d.name+'</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function pill(s){
+    if(s === "yes") return '<span class="pill ok">已满足</span>';
+    if(s === "partial") return '<span class="pill part">部分</span>';
+    return '<span class="pill no">未满足</span>';
+  }
+
+  function dimAction(k){
+    var m = {
+      material: "补齐材料证据：认证编号（GOTS/GRS/RWS）、纤维成分检测、产地证明",
+      production: "补齐生产证据：工厂名单、废水检测报告、化学品管理（ZDHC）",
+      use: "把耐穿、维修、回收从口号变成可验证的服务与参数",
+      communication: "重写声明：删除泛化词，改为具体数字＋认证＋来源",
+      compliance: "建立合规台账：EPR 注册、DPP 字段、声明审查流程"
+    };
+    return m[k] || "";
+  }
+
+  function regAction(k){
+    var m = {
+      espr: "对照 ESPR 梳理产品设计参数（耐久、再生比例、可回收），形成内部规范",
+      dpp: "按 DPP 字段起草产品数字档案，先做 3 个 SKU 试点",
+      ecgtd: "逐条审查环境声明，删除泛化词，替换为可验证表述并附证据",
+      epr: "完成法国 Refashion 等 EPR 注册与费用申报",
+      destroy: "建立未售库存处置制度（捐赠/回收/再售）并留痕",
+      labour: "开展供应链强迫劳动尽职调查，建立 tier1—tier2 名单与申诉渠道"
+    };
+    return m[k] || "";
+  }
+
+  function render(){
+    var r = compute();
+    var c = r.c;
+    var cl = analyzeClaims();
+    var brand = val("brandName") || "未命名品牌";
+    q("repBrand").textContent = brand + " · 可持续证据研判";
+    q("repMaturity").textContent = maturity(r.all);
+    q("repMeta").innerHTML = (val("brandCat") || "品类未填") + " ｜ " + (val("sku") || "系列未填") + "<br>" +
+      "报告期：" + val("period") + " ｜ 目标市场：" + (val("brandMarket") || "未填") + "<br>研判日期：" + ymd();
+
+    q("vCompleteness").textContent = completeness(c);
+    q("vComp").textContent = Math.round(r.comp);
+    q("vPos").textContent = Math.round(r.pos);
+    q("vFit").textContent = Math.round(r.fit);
+    q("vAll").textContent = Math.round(r.all);
+
+    var weakest = DIMS.slice().sort(function(a,b){ return r.dims[a.key]-r.dims[b.key]; })[0];
+    var missingRegs = REGS.filter(function(rg){ return r.regs[rg.key] !== "yes"; }).map(function(rg){ return rg.name.split(" ")[0]; });
+    q("verdict").textContent = "综合研判 " + Math.round(r.all) + " 分（" + maturity(r.all) + "）。" +
+      "证据最薄弱的是" + weakest.name + "维度（" + r.dims[weakest.key].toFixed(1) + "/3），" +
+      (cl.genericCount ? "对外声明中有 " + cl.genericCount + " 条泛化表述，ECGTD 风险最高，" : "声明层面暂无泛化风险，") +
+      (missingRegs.length ? "尚未就绪的法规包括" + missingRegs.join("、") + "。" : "法规清单已全部覆盖。") +
+      "建议先补" + weakest.name + "端证据，再处理声明与注册类义务。";
+
+    q("radarBox").innerHTML = radarSVG(r.dims, r.need);
+
+    var its = items(c);
+    var evHtml = '<table class="tbl"><thead><tr><th>证据项</th><th>等级</th><th>折扣</th><th>计入维度</th><th>计分</th></tr></thead><tbody>';
+    if(!its.length){
+      evHtml += '<tr><td colspan="5" style="color:#5a5347">暂无采纳证据：先填认证编号或勾选检测/尽调，系统才会计分。</td></tr>';
+    }
+    its.forEach(function(it){
+      var dimName = DIMS.filter(function(d){ return d.key === it.dim; })[0].name;
+      evHtml += '<tr><td>'+it.label+'</td><td><span class="grade '+it.grade+'">'+it.grade+'</span></td>'+
+        '<td class="num">'+GRADE[it.grade].toFixed(2)+'</td><td>'+dimName+'</td>'+
+        '<td class="num">'+(it.v*GRADE[it.grade]).toFixed(2)+'</td></tr>';
+    });
+    var fcount = q("files").files.length;
+    if(fcount) evHtml += '<tr><td>上传文件 '+fcount+' 份（本地登记，未解析）</td><td><span class="grade D">D</span></td><td class="num">0.00</td><td>—</td><td class="num">0.00</td></tr>';
+    evHtml += '</tbody></table>';
+    q("evidenceTable").innerHTML = evHtml;
+
+    var indHtml = '<table class="tbl"><thead><tr><th>指标</th><th>提交值</th><th>对应义务 / 用途</th></tr></thead><tbody>' +
+      '<tr><td>纤维 / 产地</td><td>'+(c.fiber || "—")+' / '+(c.origin || "—")+'</td><td>ESPR 材料参数、DPP 材料字段</td></tr>' +
+      '<tr><td>加工技艺</td><td>'+(c.process || "—")+'</td><td>生产端证据、产地叙事</td></tr>' +
+      '<tr><td>单位能耗 / 水耗</td><td>'+(val("energyUse") || "—")+' kWh/件 / '+(val("waterUse") || "—")+' m³/件</td><td>强度指标，用于同规模比较</td></tr>' +
+      '<tr><td>废水处理 / 检测</td><td>'+(c.wastewater || "—")+' / '+(c.wwTest || "—")+'</td><td>ZDHC、生产端合规</td></tr>' +
+      '<tr><td>废料 / 未售库存</td><td>'+(c.scrap || "—")+' / '+(c.unsold || "—")+'</td><td>销毁禁令（ESPR 第 6 条）、循环设计</td></tr>' +
+      '<tr><td>声明条数</td><td>'+claimLines().length+' 条（泛化 '+cl.genericCount+' 条）</td><td>ECGTD 2026-09-27</td></tr>' +
+      '</tbody></table>';
+    q("indicTable").innerHTML = indHtml;
+
+    var regHtml = '<table class="tbl"><thead><tr><th>法规</th><th>时间节点</th><th>状态</th><th>依据</th></tr></thead><tbody>';
+    REGS.forEach(function(rg){
+      var basis = "";
+      if(rg.key === "epr") basis = c.epr ? "已提交注册号" : "未提交注册号";
+      else if(rg.key === "ecgtd") basis = cl.genericCount ? "声明含泛化词" : "声明未发现泛化词";
+      else if(rg.key === "dpp") basis = c.dpp ? "已起草字段表" : "未起草";
+      else if(rg.key === "destroy") basis = c.unsold === "none" ? "库存处置未统计" : ("处置方式：" + (c.unsold === "destroy" ? "销毁" : c.unsold));
+      else if(rg.key === "labour") basis = c.due ? "已做尽调" : (c.supplierList === "public" ? "名单公开" : "未做尽调");
+      else basis = c.dpp ? "已起草 DPP 字段" : "框架已生效，义务分阶段适用";
+      regHtml += '<tr><td><b>'+rg.name+'</b><br><span style="color:#5a5347;font-size:11px">'+rg.sub+'</span></td>'+
+        '<td style="font-size:11px;color:#5a5347">'+rg.when+'</td><td>'+pill(r.regs[rg.key])+'</td>'+
+        '<td style="font-size:11.5px;color:#5a5347">'+basis+'</td></tr>';
+    });
+    regHtml += '</tbody></table>';
+    q("regTable").innerHTML = regHtml;
+
+    var rows = DIMS.map(function(d){
+      var gap = Math.max(0, r.need[d.key]*3 - r.dims[d.key]);
+      return {d:d, dims:r.dims[d.key], need:r.need[d.key], gap:gap, prio: gap * d.w * (0.6 + d.expo*0.4)};
+    });
+    var gapHtml = '<table class="tbl"><thead><tr><th>维度</th><th>证据得分</th><th>客群需求</th><th>缺口</th><th>优先级</th></tr></thead><tbody>';
+    rows.forEach(function(x){
+      gapHtml += '<tr><td><b>'+x.d.name+'</b></td><td class="num">'+x.dims.toFixed(2)+' / 3</td><td class="num">'+x.need.toFixed(2)+'</td>'+
+        '<td class="num">'+(x.gap > 0 ? x.gap.toFixed(2) : "已覆盖")+'</td><td class="num">'+x.prio.toFixed(2)+'</td></tr>';
+    });
+    gapHtml += '</tbody></table>';
+    q("gapTable").innerHTML = gapHtml;
+
+    var list = [];
+    REGS.forEach(function(rg){
+      var v = regValue(r.regs[rg.key]);
+      if(v >= 1) return;
+      list.push({label:rg.name, why:"法规就绪 " + Math.round(v*100) + "%", prio:(1-v)*rg.w*1.15, action:regAction(rg.key), stage:"0—3 个月"});
+    });
+    rows.forEach(function(x){
+      if(x.gap <= 0.01) return;
+      list.push({label:x.d.name + "维度证据", why:"证据 " + x.dims.toFixed(1) + "/3，需求 " + x.need.toFixed(2), prio:x.prio, action:dimAction(x.d.key), stage: x.dims <= 1 ? "0—3 个月" : "3—6 个月"});
+    });
+    list.sort(function(a,b){ return b.prio - a.prio; });
+    var top = list.slice(0,6);
+    q("prioList").innerHTML = top.length ? top.map(function(it){
+      return '<li><b>'+it.label+'</b> <span class="why">（'+it.why+'；建议 '+it.stage+'）</span><br>'+it.action+'</li>';
+    }).join("") : '<li>暂无缺口：证据与法规均已覆盖，可进入"规则参与"与"外部背书"阶段。</li>';
+
+    var r0 = [], r1 = [], r2 = [];
+    if(cl.genericCount) r0.push("清理泛化声明（"+cl.genericCount+" 条），建立「声明—证据」对照表");
+    if(!c.epr) r0.push("完成法国 Refashion EPR 注册与申报");
+    if(c.unsold === "none" || c.unsold === "destroy") r0.push("建立未售库存处置制度并留痕");
+    var weak = rows.filter(function(x){ return x.dims <= 1; }).map(function(x){ return x.d.name; });
+    if(weak.length) r0.push("为" + weak.join("、") + "补证据文件包（认证编号、检测报告、供应商声明）");
+
+    if(!c.dpp) r1.push("DPP 字段试点：选 3 个 SKU 建数字档案");
+    if(r.dims.production < 2) r1.push("补齐工厂名单与废水第三方检测");
+    if(r.dims.material < 2) r1.push("推进 GOTS/GRS/RWS 认证或补检测报告");
+    if(r.dims.use < 2) r1.push("上线护理说明、维修服务或回收计划");
+
+    r2.push("把证据组织成可验证叙事：去形容词、上数字、标来源");
+    if(!c.due) r2.push("完成供应链强迫劳动尽职调查，建立申诉渠道");
+    r2.push("跟踪 DPP 授权法案与 CSRD 适用范围变化，更新台账");
+
+    function col(title, arr){
+      return '<div class="roadcol"><h4>'+title+'</h4><ul>'+(arr.length?arr.map(function(x){return "<li>"+x+"</li>";}).join(""):"<li>保持现有机制，季度复核</li>")+'</ul></div>';
+    }
+    q("roadBox").innerHTML = col("0—3 个月 · 止血", r0) + col("3—6 个月 · 建证据", r1) + col("6—12 个月 · 成叙事", r2);
+
+    q("report").classList.remove("hidden");
+    q("report").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function updateClaimPreview(){
+    var cl = analyzeClaims();
+    if(!cl.items.length){ q("claimPreview").textContent = "尚未录入声明。"; return; }
+    q("claimPreview").innerHTML = cl.items.map(function(x){
+      var tag = x.generic.length ? '<span class="g">［泛化：'+x.generic.join("、")+'］</span>' : (x.specific ? '<span class="s">［可验证］</span>' : '<span>［待补充证据］</span>');
+      return "· " + tag + " " + x.text;
+    }).join("<br>") + '<br>共 '+cl.items.length+' 条，泛化 '+cl.genericCount+' 条，可验证 '+cl.specificCount+' 条。';
+  }
+
+  function updateCertChips(){
+    var pairs = [["cGots","gots",gots], ["cGrs","grs",te], ["cOeko","oeko",oeko], ["cZdhc","zdhc",zd], ["cEpr","epr",epr]];
+    pairs.forEach(function(p){
+      var chip = document.querySelector('[data-fb="'+p[1]+'"]');
+      var v = val(p[0]);
+      if(!v){ chip.textContent = "未填"; chip.className = "chip"; }
+      else if(p[2].test(v)){ chip.textContent = "格式通过"; chip.className = "chip ok"; }
+      else { chip.textContent = "格式不符"; chip.className = "chip bad"; }
+    });
+    var d = document.querySelector('[data-fb="dpp"]');
+    var note = val("dppNote");
+    if(checked("dppDraft")){ d.textContent = note ? "已填 " + note : "已起草"; d.className = "chip ok"; }
+    else if(note){ d.textContent = "仅备注"; d.className = "chip part"; }
+    else { d.textContent = "未填"; d.className = "chip"; }
+  }
+
+  function bindCust(){
+    ["sens","price","legit"].forEach(function(k){
+      var el = q("c"+k.charAt(0).toUpperCase()+k.slice(1));
+      var out = q("o"+k.charAt(0).toUpperCase()+k.slice(1));
+      el.addEventListener("input", function(){ state.cust[k] = parseInt(el.value,10); out.textContent = el.value; });
+    });
+  }
+
+  function setCust(v){
+    ["sens","price","legit"].forEach(function(k){
+      state.cust[k] = v[k];
+      q("c"+k.charAt(0).toUpperCase()+k.slice(1)).value = v[k];
+      q("o"+k.charAt(0).toUpperCase()+k.slice(1)).textContent = v[k];
+    });
+  }
+
+  function demoA(){
+    q("brandName").value = "ICICLE 之禾";
+    q("brandCat").value = "女装 / 男装";
+    q("sku").value = "2026 春夏羊毛系列";
+    q("factory").value = "南通凯捷工厂";
+    q("supplier").value = "意大利与国内面料供应商";
+    q("brandMarket").value = "法国、意大利、德国";
+    q("cGots").value = "CU 1042365";
+    q("cGrs").value = "TE-1234567";
+    q("cEpr").value = "FR123456_01";
+    q("dppNote").value = "12 个字段";
+    q("dppDraft").checked = true;
+    q("testReport").checked = false;
+    q("endorse").checked = true;
+    q("dueDiligence").checked = true;
+    q("supplierList").value = "partial";
+    q("fiber").value = "羊毛";
+    q("origin").value = "中国新疆 / 意大利";
+    q("process").value = "意大利织造";
+    q("energyUse").value = "8.5";
+    q("waterUse").value = "0.12";
+    q("wastewater").value = "bio";
+    q("wwTest").value = "third";
+    q("scrap").value = "recycle";
+    q("unsold").value = "donate";
+    q("care").checked = true;
+    q("repair").checked = true;
+    q("recycle").checked = true;
+    q("durability").checked = true;
+    q("claims").value = "100% 羊毛，GOTS 认证编号 CU 1042365\n采用意大利传统织造工艺\n自然之道，惜物爱人";
+    setCust({sens:8, price:7, legit:7});
+  }
+
+  function demoB(){
+    q("brandName").value = "UMA WANG";
+    q("brandCat").value = "女装 / 男装";
+    q("sku").value = "2026 秋冬系列";
+    q("factory").value = "意大利 Olmar & Mirta";
+    q("supplier").value = "意大利面料商";
+    q("brandMarket").value = "意大利、法国、英国";
+    q("cGots").value = "";
+    q("cGrs").value = "";
+    q("cEpr").value = "";
+    q("dppNote").value = "";
+    q("dppDraft").checked = false;
+    q("testReport").checked = false;
+    q("endorse").checked = false;
+    q("dueDiligence").checked = false;
+    q("supplierList").value = "none";
+    q("fiber").value = "真丝";
+    q("origin").value = "意大利";
+    q("process").value = "意大利织造";
+    q("energyUse").value = "";
+    q("waterUse").value = "";
+    q("wastewater").value = "out";
+    q("wwTest").value = "no";
+    q("scrap").value = "none";
+    q("unsold").value = "none";
+    q("care").checked = true;
+    q("repair").checked = false;
+    q("recycle").checked = false;
+    q("durability").checked = false;
+    q("claims").value = "天然可降解面料\n静默的可持续";
+    setCust({sens:9, price:8, legit:6});
+  }
+
+  function clearAll(){
+    var ids = ["brandName","brandCat","sku","factory","supplier","brandMarket","cGots","cGrs","cOeko","cZdhc","cEpr","dppNote","energyUse","waterUse","claims"];
+    ids.forEach(function(id){ q(id).value = ""; });
+    ["dppDraft","testReport","endorse","dueDiligence","care","repair","recycle","durability"].forEach(function(id){ q(id).checked = false; });
+    q("supplierList").value = "none";
+    q("fiber").value = ""; q("origin").value = ""; q("process").value = "";
+    q("wastewater").value = "none"; q("wwTest").value = "no"; q("scrap").value = "none"; q("unsold").value = "none";
+    q("files").value = "";
+    q("fileList").innerHTML = "";
+    q("report").classList.add("hidden");
+    q("claimPreview").textContent = "尚未录入声明。";
+    updateCertChips();
+    setCust({sens:6, price:6, legit:5});
+  }
+
+
+  /* ===== 审计日志与模块演示（v0.5） ===== */
+  var auditLog = [];
+  function nowStr(){ var d = new Date(); return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+  function addLog(msg){
+    auditLog.unshift({t:nowStr(), m:msg});
+    if(auditLog.length > 40) auditLog.pop();
+    var el = q("logList"); if(!el) return;
+    el.innerHTML = auditLog.map(function(x){ return "<li><time>"+x.t+"</time><span>"+x.m+"</span></li>"; }).join("");
+  }
+
+  function filePreview(){
+    var fs = q("files").files, names = [];
+    for(var i=0;i<fs.length;i++) names.push(fs[i].name);
+    if(names.length) addLog("登记文件：" + names.join("、"));
+    var po = q("parseOut"); if(!po) return;
+    if(!fs.length){ po.innerHTML = ""; return; }
+    var txt = null;
+    for(var i=0;i<fs.length;i++){ if(/\.(txt|csv|tsv|md)$/i.test(fs[i].name)){ txt = fs[i]; break; } }
+    if(!txt){
+      po.innerHTML = "<p>已登记 " + fs.length + " 个文件；PDF / 图片解析需接入服务端（演示版仅登记）。</p>";
+      return;
+    }
+    var r = new FileReader();
+    r.onload = function(){
+      var s = String(r.result).slice(0, 800);
+      var nums = s.match(/[\d.]+\s*(?:kWh|m³|m3|%|t|吨|升|L)/gi) || [];
+      po.innerHTML = "<p>解析预览（" + txt.name + "）：<br><span class='parsenums'>" +
+        (nums.length ? ("识别到指标：" + nums.slice(0,8).join(" · ")) : "未识别到带单位指标") + "</span></p>";
+      addLog("解析 " + txt.name + "：识别 " + nums.length + " 个指标");
+    };
+    r.readAsText(txt);
+  }
+
+  var CERT_PAT = {gots:/^CU\s*\d{6,}$/i, grs:/^TE-\d{5,}$/i, oeko:/^\d{2}\.\d\.\d{5}$/, zdhc:/^ZDHC-\d{4}-\d{5}$/i, epr:/^FR\d{6}(_\d{2})?$/i};
+  var CERT_IDS = {gots:"cGots", grs:"cGrs", oeko:"cOeko", zdhc:"cZdhc", epr:"cEpr"};
+  function verifyCerts(){
+    var ok = 0, fill = 0;
+    for(var k in CERT_IDS){
+      var v = q(CERT_IDS[k]).value.trim();
+      var chip = document.querySelector('[data-fb="'+k+'"]');
+      if(!v){ if(chip) chip.textContent = "未填"; continue; }
+      fill++;
+      if(CERT_PAT[k].test(v)){ ok++; if(chip) chip.textContent = "格式有效"; }
+      else { if(chip) chip.textContent = "格式不符"; }
+    }
+    q("verifyOut").textContent = fill ? ("已核验 " + ok + "/" + fill + " 个编号 · 演示模式，未联网核对官方库") : "未填写编号";
+    addLog("核验编号：" + ok + "/" + fill + " 通过格式校验");
+  }
+
+  function genClaims(){
+    var lines = claimLines(), el = q("claimOut"), out = [];
+    var fiber = q("fiber").value.trim() || "纤维名称";
+    var cert = q("cGots").value.trim() || q("cGrs").value.trim() || q("cOeko").value.trim();
+    var gen = /环保|绿色|可持续|低碳|生态|自然|有机|可降解|零碳|碳中和|地球友好|环境友好|纯天然/;
+    lines.forEach(function(t){
+      if(gen.test(t)){
+        out.push("原：「" + t + "」\n→ 改为可核查表述，例如：本系列使用 100% " + fiber +
+          (cert ? ("，认证编号 " + cert) : "（附认证 / 检测编号）") + "；或删除该句。");
+      } else if(/\d/.test(t)){
+        out.push("原：「" + t + "」\n→ 已具体，补上认证编号、检测报告链接与出具机构，便于第三方核验。");
+      } else {
+        out.push("原：「" + t + "」\n→ 补充数量、产地或认证编号后再发布。");
+      }
+    });
+    if(!lines.length){ el.textContent = "暂无可改写的声明。"; }
+    else { el.textContent = out.join("\n\n"); }
+    el.classList.remove("hidden");
+    addLog("生成合规表述 " + lines.length + " 条");
+  }
+
+  function exportDpp(){
+    var d = {
+      product: {brand: val("brandName"), category: val("brandCat"), sku: val("sku"), market: val("brandMarket"), period: q("period").value},
+      origin: {fiber: q("fiber").value, origin: q("origin").value, process: q("process").value},
+      evidence: {gots: q("cGots").value, grs: q("cGrs").value, oeko: q("cOeko").value, zdhc: q("cZdhc").value, epr: q("cEpr").value,
+        dppDraft: q("dppDraft").checked, testReport: q("testReport").checked, endorse: q("endorse").checked, dueDiligence: q("dueDiligence").checked},
+      operations: {energyUse: q("energyUse").value, waterUse: q("waterUse").value, wastewater: q("wastewater").value, wwTest: q("wwTest").value,
+        scrap: q("scrap").value, unsold: q("unsold").value, care: q("care").checked, repair: q("repair").checked, recycle: q("recycle").checked, durability: q("durability").checked},
+      claims: claimLines(),
+      generatedAt: new Date().toISOString()
+    };
+    var nm = "DPP_" + (val("brandName") || "brand").replace(/\s+/g, "_") + ".json";
+    var blob = new Blob([JSON.stringify(d, null, 2)], {type:"application/json;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = nm; a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    addLog("导出 DPP JSON：" + nm);
+  }
+
+  function initExtra(){
+    q("files").addEventListener("change", filePreview);
+    q("btnVerify").addEventListener("click", verifyCerts);
+    q("btnClaims").addEventListener("click", genClaims);
+    q("btnDpp").addEventListener("click", exportDpp);
+    q("btnRun").addEventListener("click", function(){ addLog("生成综合研判"); });
+    q("btnDemoA").addEventListener("click", function(){ addLog("载入示例：ICICLE 之禾"); });
+    q("btnDemoB").addEventListener("click", function(){ addLog("载入示例：UMA WANG"); });
+    q("btnReset").addEventListener("click", function(){ addLog("清空表单"); q("claimOut").classList.add("hidden"); });
+    q("btnPdf").addEventListener("click", function(){ addLog("尝试导出 PDF"); });
+    addLog("页面加载 · 演示模式（本地运行，不上传数据）");
+  }
+
+  function initProgress(){
+    var bar = q("progress");
+    window.addEventListener("scroll", function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + "%";
+    }, {passive:true});
+  }
+
+  function initReveal(){
+    if(!("IntersectionObserver" in window)){ 
+      Array.prototype.forEach.call(document.querySelectorAll(".block"), function(el){ el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.08});
+    Array.prototype.forEach.call(document.querySelectorAll(".block"), function(el){ io.observe(el); });
+  }
+
+  function init(){
+    bindCust();
+    ["cGots","cGrs","cOeko","cZdhc","cEpr","dppNote"].forEach(function(id){ q(id).addEventListener("input", updateCertChips); });
+    q("dppDraft").addEventListener("change", updateCertChips);
+    q("claims").addEventListener("input", updateClaimPreview);
+    q("files").addEventListener("change", function(){
+      var fs = q("files").files, out = [];
+      for(var i=0;i<fs.length;i++) out.push("<li>"+fs[i].name+" · "+(fs[i].size/1024).toFixed(0)+" KB</li>");
+      q("fileList").innerHTML = out.join("");
+    });
+    q("btnRun").addEventListener("click", render);
+    q("btnDemoA").addEventListener("click", function(){ demoA(); updateCertChips(); updateClaimPreview(); render(); });
+    q("btnDemoB").addEventListener("click", function(){ demoB(); updateCertChips(); updateClaimPreview(); render(); });
+    q("btnReset").addEventListener("click", clearAll);
+    q("btnPdf").addEventListener("click", function(){
+      if(q("report").classList.contains("hidden")){ alert("请先生成综合研判，再导出 PDF。"); return; }
+      window.print();
+    });
+    initProgress(); initReveal(); initExtra();
+    updateCertChips(); updateClaimPreview();
+    var p = new URLSearchParams(location.search).get("demo");
+    if(p === "icicle" || p === "a"){ demoA(); updateCertChips(); updateClaimPreview(); render(); }
+    if(p === "uma" || p === "b"){ demoB(); updateCertChips(); updateClaimPreview(); render(); }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
