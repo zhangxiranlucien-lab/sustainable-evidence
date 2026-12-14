@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>可持续证据中台 · 原型 v0.5</title>
+<title>欧盟标准 · 可持续评估平台</title>
 <style>
 :root{
   --ink:#151311; --paper:#EFE9D9; --paper2:#FBF6E9; --news:#E3DBC6; --kraft:#C9A76F; --kraft-d:#B08A52;
@@ -233,7 +233,7 @@ output{font-family:var(--sans);font-size:20px;color:var(--pink);text-align:right
   position:relative;font-size:13.5px;line-height:1.95;color:var(--ink);background:#fff;border:2px solid var(--ink);
   padding:16px 18px 16px 20px;margin:30px 0 4px;transform:rotate(-.35deg);box-shadow:5px 5px 0 rgba(21,19,17,.18);
 }
-.verdict::before{content:"研判结论";position:absolute;top:-14px;left:18px;background:var(--pink);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.1em;padding:2px 8px;border:2px solid var(--ink);transform:rotate(-2deg)}
+.verdict::before{content:"评估结论";position:absolute;top:-14px;left:18px;background:var(--pink);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.1em;padding:2px 8px;border:2px solid var(--ink);transform:rotate(-2deg)}
 .scoregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 4px}
 .scorebox{border:2px solid var(--ink);background:#fff;padding:14px 14px 12px;box-shadow:5px 5px 0 rgba(21,19,17,.16);position:relative}
 .scorebox:nth-child(1){transform:rotate(-.8deg)}
@@ -297,7 +297,6 @@ footer{position:relative;z-index:1;font-family:var(--mono);font-size:10px;letter
 @media (prefers-reduced-motion: reduce){
   .block{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
-  .marquee .track{animation:none}
 }
 @media (max-width:980px){
   .hero-inner{grid-template-columns:1fr}
@@ -495,6 +494,19 @@ body.entered #btnHome{display:block}
   body.entered .hero,body.entered .wrap{animation:none!important}
 }
 
+
+/* ===== 模型评分区（v0.6） ===== */
+.modelnote{font-family:var(--mono);font-size:10px;color:#5a5347;margin:10px 0 0;line-height:1.8}
+.modelcard{background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(21,19,17,.14);padding:14px 16px;font-size:12.5px;line-height:1.85}
+.modelcard p{margin:6px 0}
+.formula{display:inline-block;background:var(--ink);color:var(--paper);padding:2px 8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
+.modelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.modelcard .tbl{font-size:11.5px;box-shadow:none;border-width:1px}
+.modelcard .tbl th,.modelcard .tbl td{padding:5px 7px}
+.modelcard .num{text-align:right;font-family:var(--mono)}
+.modelcard .mono{font-family:var(--mono);font-size:10px;color:#5a5347;letter-spacing:.08em;margin:8px 0 4px}
+.grade.P{background:#6b6558}
+@media(max-width:820px){.modelgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="cover-open">
@@ -504,9 +516,9 @@ body.entered #btnHome{display:block}
   <div class="cs-kraft" aria-hidden="true"></div>
   <div class="cs-wrap">
     <div class="cs-left">
-      <div class="cs-kicker">Sustainable Evidence Platform · 2026</div>
-      <h1 class="cs-title"><span class="blk">出海欧盟的</span><br><span class="blk"><em>可持续</em>证据中台</span></h1>
-      <p class="cs-sub">品牌提交 ESG / ESPR 报告、认证编号、原料产地、加工技艺、废水废料数据；系统完成解析归一、核验分级、五维与法规映射，输出一份能直接拿去改的研判报告。</p>
+      <div class="cs-kicker">欧盟标准 · 可持续评估平台</div>
+      <h1 class="cs-title"><span class="blk">欧盟标准 ·</span><br><span class="blk"><em>可持续</em>评估平台</span></h1>
+      <p class="cs-sub">上传环保报告、认证证书、原料产地、加工工艺、废水和废料数据，系统自动整理、检查分级，对照欧盟法规打分，生成一份可以直接照着改的评估报告。</p>
       <div class="cs-actions">
         <button class="cs-btn primary" id="btnEnter" type="button">进入平台<span>→</span></button>
         <button class="cs-btn" id="btnAbout" type="button">功能介绍与平台介绍</button>
@@ -526,17 +538,17 @@ body.entered #btnHome{display:block}
   <div class="about-wrap">
     <div class="about-top">
       <div>
-        <div class="cs-kicker">About the Platform</div>
+        <div class="cs-kicker">平台介绍</div>
         <h2>功能与平台介绍</h2>
-        <p>一个把"欧盟法规"翻译成"品牌可执行动作"的自评工具原型。它不替代审计，只帮品牌看清：证据够不够、声明能不能过、故事讲给谁听。</p>
+        <p>一个帮助中国时尚品牌自查欧盟法规要求的小工具。它不能代替正式审计，只帮你看清三件事：证据够不够、宣传语能不能用、故事讲给谁听。</p>
       </div>
       <button class="about-x" id="btnAboutBack" type="button" aria-label="返回首页">✕</button>
     </div>
     <div class="about-grid">
-      <article class="about-card"><div class="no">01 · 定位</div><h3>出海欧盟的可持续证据中台</h3><p>面向中国时尚品牌的一体化自评平台：把欧盟法规要求、品牌证据与客群需求放进同一张桌子比较，让"可持续"从口号变成<b>可核验的定位依据</b>。</p></article>
-      <article class="about-card"><div class="no">02 · 使用</div><h3>提交 → 归一分级 → 研判</h3><p>品牌按材料、生产、使用、传播、合规五维提交报告、认证编号、产地与工艺、能耗废水数据；系统自动归一分级、对照六项法规，生成<b>分数与证据缺口</b>。</p></article>
-      <article class="about-card"><div class="no">03 · 判断</div><h3>只看证据，不下结论</h3><p>认证与第三方报告权重最高、自述最低；声明逐条检测泛化词与可验证性。平台回答三个问题：<b>证据够不够、声明能不能过、故事讲给谁听</b>。</p></article>
-      <article class="about-card"><div class="no">04 · 交付</div><h3>报告、路线图与证据清单</h3><p>一份可直接用于内部讨论的研判报告、一张 12 个月改进路线图、一份可导出 PDF / DPP JSON 的证据清单；<b>L1—L4</b> 定位品牌所处阶段。</p></article>
+      <article class="about-card"><div class="no">01 · 定位</div><h3>欧盟标准 · 可持续评估平台</h3><p>给中国时尚品牌用的自查平台。把欧盟法规、品牌证据和顾客需求放在一起比较，让"可持续"从口号变成<b>看得见的证据</b>。</p></article>
+      <article class="about-card"><div class="no">02 · 使用</div><h3>填写 → 整理分级 → 看报告</h3><p>按材料、生产、使用、传播、合规五个方面填写信息，上传报告、证书编号、产地工艺、能耗废水数据；系统自动整理分级、对照六项法规，生成<b>分数和证据缺口</b>。</p></article>
+      <article class="about-card"><div class="no">03 · 判断</div><h3>只看证据，不下结论</h3><p>证书和第三方报告最可信，企业自述最低；每条宣传语都会检查有没有空泛词、能不能验证。平台回答三个问题：<b>证据够不够、宣传语能不能用、故事讲给谁听</b>。</p></article>
+      <article class="about-card"><div class="no">04 · 交付</div><h3>报告、路线图与证据清单</h3><p>一份可直接用于讨论的评估报告、一张 12 个月改进路线图、一份可导出 PDF / 数据文件（JSON）的证据清单；把品牌分为<b>1—4 级</b>。</p></article>
     </div>
     <div class="about-actions">
       <button class="cs-btn primary" id="btnEnter2" type="button">进入平台<span>→</span></button>
@@ -558,10 +570,10 @@ body.entered #btnHome{display:block}
   <div class="paint-kraft" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-main">
-      <div class="kicker">Sustainable Evidence Platform · Prototype 0.5</div>
-      <h1><span class="w1">出海欧盟的</span><br><span class="w2"><em>可持续</em>证据中台</span></h1>
+      <div class="kicker">欧盟标准 · 可持续评估平台</div>
+      <h1><span class="w1">欧盟标准 ·</span><br><span class="w2"><em>可持续</em>评估平台</span></h1>
       <div class="marquee" aria-hidden="true"><div class="track">RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ </div></div>
-      <p class="sub">品牌提交 ESG / ESPR 报告、认证编号、原料产地、加工技艺、废水废料数据；系统完成解析归一、核验分级、五维与法规映射，输出一份能直接拿去改的研判报告。</p>
+      <p class="sub">上传环保报告、认证证书、原料产地、加工工艺、废水和废料数据，系统自动整理、检查分级，对照欧盟法规打分，生成一份可以直接照着改的评估报告。</p>
     </div>
     <aside class="hero-side" aria-hidden="true"><div class="photo-cut pc1"><img src="assets/img_d0c2895f.jpg" alt="可持续时尚拼贴"></div>
       <div class="tape-l"></div>
@@ -577,18 +589,18 @@ body.entered #btnHome{display:block}
 <main class="wrap">
   <div class="manifesto no-print">
     <b>可持续不是一种趋势，而是一种责任。</b>
-    <span>SUSTAINABLE FASHION IS NOT A TREND, IT'S A RESPONSIBILITY · 先证证据，再谈立场</span>
+    <span>先有证据，再谈立场</span>
   </div>
   <form id="wizard" autocomplete="off">
 
     <section class="block">
-      <div class="chap"><span class="num">01</span><div><h2>主体与范围</h2><span class="en">Identity &amp; Scope</span></div><span class="rule"></span><span class="tag">必填</span></div>
+      <div class="chap"><span class="num">01</span><div><h2>主体与范围</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">必填</span></div>
       <div class="panel">
-        <p class="hint">先锁定"评谁、评哪个范围、评哪一期"，避免口径漂移。</p>
+        <p class="hint">先确定评哪个品牌、哪类产品、哪一年，避免前后不一致。</p>
         <div class="grid3">
           <div class="field"><label for="brandName">品牌名称<span class="req">*</span></label><input type="text" id="brandName" placeholder="例如：ICICLE 之禾"></div>
-          <div class="field"><label for="brandCat">品类</label><input type="text" id="brandCat" placeholder="女装 / 男装 / 配饰"></div>
-          <div class="field"><label for="sku">SKU / 系列</label><input type="text" id="sku" placeholder="例如：2026 春夏羊毛系列"></div>
+          <div class="field"><label for="brandCat">产品类型</label><input type="text" id="brandCat" placeholder="女装 / 男装 / 配饰"></div>
+          <div class="field"><label for="sku">款号 / 系列</label><input type="text" id="sku" placeholder="例如：2026 春夏羊毛系列"></div>
           <div class="field"><label for="factory">主要工厂</label><input type="text" id="factory" placeholder="例如：南通凯捷工厂"></div>
           <div class="field"><label for="supplier">核心供应商</label><input type="text" id="supplier" placeholder="例如：意大利 Olmar &amp; Mirta"></div>
           <div class="field"><label for="period">报告期</label><select id="period"><option>2024 年度</option><option>2025 年度</option><option>2026 年度（进行中）</option></select></div>
@@ -598,31 +610,31 @@ body.entered #btnHome{display:block}
     </section>
 
     <section class="block">
-      <div class="chap"><span class="num">02</span><div><h2>证据包</h2><span class="en">Evidence Pack</span></div><span class="rule"></span><span class="tag">文件 · 编号 · 声明</span></div>
+      <div class="chap"><span class="num">02</span><div><h2>证据材料</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">文件 · 编号 · 宣传语</span></div>
       <div class="panel">
-        <p class="hint">认证编号做格式校验；编号与第三方报告计 A/B 级证据，企业自述计 C 级，存疑计 D 级。</p>
+        <p class="hint">系统会检查认证编号格式：证书和第三方检测报告最可信，企业自己写的材料次之，没有证据或可疑的不算分。</p>
         <div class="filebox">
-          上传 ESG / ESPR / 检测报告（PDF、图片，可多选）
+          上传环保 / 生态设计 / 检测报告（PDF、图片，可多选）
           <input type="file" id="files" multiple accept=".pdf,.jpg,.jpeg,.png,.csv,.txt,.tsv">
           <ul class="filelist" id="fileList"></ul>
         <div class="parseout" id="parseOut"></div>
         </div>
         <div class="certgrid">
-          <div class="field"><label>GOTS 有机纺织认证 <span class="chip" data-fb="gots">未填</span></label><input type="text" id="cGots" placeholder="例如：CU 1042365"></div>
-          <div class="field"><label>GRS / RWS（Textile Exchange）<span class="chip" data-fb="grs">未填</span></label><input type="text" id="cGrs" placeholder="例如：TE-1234567"></div>
-          <div class="field"><label>OEKO-TEX STANDARD 100 <span class="chip" data-fb="oeko">未填</span></label><input type="text" id="cOeko" placeholder="例如：23.0.12345"></div>
-          <div class="field"><label>ZDHC / bluesign <span class="chip" data-fb="zdhc">未填</span></label><input type="text" id="cZdhc" placeholder="例如：ZDHC-2024-00123"></div>
-          <div class="field"><label>EPR 注册号（法国 Refashion）<span class="chip" data-fb="epr">未填</span></label><input type="text" id="cEpr" placeholder="例如：FR123456_01"></div>
-          <div class="field"><label>DPP 字段表 <span class="chip" data-fb="dpp">未填</span></label><input type="text" id="dppNote" placeholder="已起草字段数，例如：12 个字段"></div>
+          <div class="field"><label>GOTS 有机认证 <span class="chip" data-fb="gots">未填</span></label><input type="text" id="cGots" placeholder="例如：CU 1042365"></div>
+          <div class="field"><label>GRS / RWS 再生与羊毛认证 <span class="chip" data-fb="grs">未填</span></label><input type="text" id="cGrs" placeholder="例如：TE-1234567"></div>
+          <div class="field"><label>OEKO-TEX 生态安全认证 <span class="chip" data-fb="oeko">未填</span></label><input type="text" id="cOeko" placeholder="例如：23.0.12345"></div>
+          <div class="field"><label>ZDHC / bluesign 环保认证 <span class="chip" data-fb="zdhc">未填</span></label><input type="text" id="cZdhc" placeholder="例如：ZDHC-2024-00123"></div>
+          <div class="field"><label>生产者注册号（法国 Refashion）<span class="chip" data-fb="epr">未填</span></label><input type="text" id="cEpr" placeholder="例如：FR123456_01"></div>
+          <div class="field"><label>产品档案字段表 <span class="chip" data-fb="dpp">未填</span></label><input type="text" id="dppNote" placeholder="已起草字段数，例如：12 个字段"></div>
         </div>
-        <div class="verifybar"><button type="button" class="btn small" id="btnVerify">核验编号（演示）</button><span class="verifyout" id="verifyOut">未核验</span></div>
+        <div class="verifybar"><button type="button" class="btn small" id="btnVerify">检查编号（演示）</button><span class="verifyout" id="verifyOut">未检查</span></div>
         <div class="rowline">
-          <label><input type="checkbox" id="dppDraft"> 已起草数字产品护照（DPP）字段表</label>
+          <label><input type="checkbox" id="dppDraft"> 已起草产品数字档案（DPP）字段表</label>
           <label><input type="checkbox" id="testReport"> 有第三方检测报告</label>
           <label><input type="checkbox" id="endorse"> 有第三方可持续背书</label>
         </div>
         <div class="rowline" style="border-top:0;padding-top:0">
-          <label><input type="checkbox" id="dueDiligence"> 已开展供应链强迫劳动尽职调查</label>
+          <label><input type="checkbox" id="dueDiligence"> 已开展供应链强迫劳动检查</label>
           <span style="font-size:11.5px;color:var(--muted);letter-spacing:.06em">供应商名单</span>
           <select id="supplierList" style="width:auto;font-size:12.5px;padding:6px 18px 6px 0"><option value="none">不公开</option><option value="partial">部分公开</option><option value="public">公开</option></select>
         </div>
@@ -630,9 +642,9 @@ body.entered #btnHome{display:block}
     </section>
 
     <section class="block">
-      <div class="chap"><span class="num">03</span><div><h2>运营数据</h2><span class="en">Operations</span></div><span class="rule"></span><span class="tag">工艺 · 产地 · 水与废料</span></div>
+      <div class="chap"><span class="num">03</span><div><h2>生产与运营数据</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">工艺 · 产地 · 水与废料</span></div>
       <div class="panel">
-        <p class="hint">填"每件的强度指标"而不是总量，不同规模品牌才可比。空格视为未提交，不计入评分但计入缺口。</p>
+        <p class="hint">填每件产品的能耗和用水，不填总数，不同大小的品牌也能比较。没填的项目不计分，但会列为缺口。</p>
         <div class="grid3">
           <div class="field"><label for="fiber">主要纤维</label><select id="fiber"><option value="">未填</option><option>有机棉</option><option>羊毛</option><option>羊绒</option><option>真丝</option><option>亚麻</option><option>再生涤纶</option><option>再生尼龙</option><option>其他</option></select></div>
           <div class="field"><label for="origin">原料产地</label><input type="text" id="origin" placeholder="例如：意大利皮埃蒙特 / 中国新疆"></div>
@@ -654,60 +666,62 @@ body.entered #btnHome{display:block}
     </section>
 
     <section class="block">
-      <div class="chap"><span class="num">04</span><div><h2>对外声明</h2><span class="en">Claims</span></div><span class="rule"></span><span class="tag">ECGTD 逐条审查</span></div>
+      <div class="chap"><span class="num">04</span><div><h2>对外宣传语</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">按欧盟规则逐条检查</span></div>
       <div class="panel">
-        <p class="hint">一行一条，直接从官网、吊牌、社媒复制。系统标红"泛化环境声明"（环保/绿色/可持续/碳中和等），标绿"可验证声明"（带数字、认证或来源）。</p>
+        <p class="hint">一行一条，从官网、吊牌或社媒复制进来。系统会标出空泛的环保说法（如环保、绿色、可持续、碳中和），有数字、证书或来源的会标为可验证。</p>
         <textarea id="claims" placeholder="例如：
 100% 有机棉，GOTS 认证编号 CU 1042365
 采用意大利传统织造工艺
 可持续时尚，环保面料，地球友好"></textarea>
-        <div class="claimpreview" id="claimPreview">尚未录入声明。</div>
-        <div class="genbar"><button type="button" class="btn small" id="btnClaims">生成合规表述</button></div>
+        <div class="claimpreview" id="claimPreview">还没有填写宣传语。</div>
+        <div class="genbar"><button type="button" class="btn small" id="btnClaims">改写宣传语</button></div>
         <div class="claimout hidden" id="claimOut"></div>
       </div>
     </section>
 
     <section class="block">
-      <div class="chap"><span class="num">05</span><div><h2>目标客群画像</h2><span class="en">Customer Profile</span></div><span class="rule"></span><span class="tag">用于"适配"研判</span></div>
+      <div class="chap"><span class="num">05</span><div><h2>目标顾客画像</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">用于匹配评估</span></div>
       <div class="panel">
-        <p class="hint">越靠右代表目标客群越在意该项；系统据此计算"客群需求"并与证据强度做匹配。</p>
-        <div class="custrow"><label for="cSens">可持续敏感度</label><input type="range" id="cSens" min="0" max="10" step="1" value="6"><output id="oSens">6</output></div>
-        <div class="custrow"><label for="cPrice">价格容忍度</label><input type="range" id="cPrice" min="0" max="10" step="1" value="6"><output id="oPrice">6</output></div>
-        <div class="custrow"><label for="cLegit">品牌合法性认知</label><input type="range" id="cLegit" min="0" max="10" step="1" value="5"><output id="oLegit">5</output></div>
+        <p class="hint">越靠右表示目标顾客越在意这一项；系统据此算出顾客需求，并和证据得分做比较。</p>
+        <div class="custrow"><label for="cSens">在意可持续的程度</label><input type="range" id="cSens" min="0" max="10" step="1" value="6"><output id="oSens">6</output></div>
+        <div class="custrow"><label for="cPrice">能接受的价格</label><input type="range" id="cPrice" min="0" max="10" step="1" value="6"><output id="oPrice">6</output></div>
+        <div class="custrow"><label for="cLegit">对品牌的信任度</label><input type="range" id="cLegit" min="0" max="10" step="1" value="5"><output id="oLegit">5</output></div>
       </div>
     </section>
 
 
     <section class="block">
-      <div class="chap"><span class="num">06</span><div><h2>平台模块与商业化</h2><span class="en">Modules &amp; Roadmap</span></div><span class="rule"></span><span class="tag">原型 · 规划</span></div>
+      <div class="chap"><span class="num">06</span><div><h2>平台功能与后续规划</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">现在与下一步</span></div>
       <div class="modgrid">
-        <div class="modcard"><span class="modchip ok">原型已含</span><h4>数据接入与解析</h4><div class="modbody"><b>NOW</b> 文件登记、文本指标识别、证据包结构化<br><b>NEXT</b> PDF/OCR 解析、CSV 批量、ERP/PLM API、分角色表单</div></div>
-        <div class="modcard"><span class="modchip ok">原型已含</span><h4>证据与核验</h4><div class="modbody"><b>NOW</b> 编号格式校验、证据分级 A/B/C/D<br><b>NEXT</b> 官方库联网核验、检测报告回查、专家复核队列、tier1/tier2 证据链</div></div>
-        <div class="modcard"><span class="modchip ok">原型已含</span><h4>法规规则引擎</h4><div class="modbody"><b>NOW</b> 六项义务 + 生效日 + 证据推导<br><b>NEXT</b> 成员国转化规则、DPP 数据模型、订阅更新与版本发布</div></div>
-        <div class="modcard"><span class="modchip ok">原型已含</span><h4>评估模型治理</h4><div class="modbody"><b>NOW</b> 五维评分、证据折扣、L1—L4 成熟度<br><b>NEXT</b> 品类权重模板、专家校准、行业基准、可解释报告</div></div>
-        <div class="modcard"><span class="modchip ok">原型已含</span><h4>报告与协作</h4><div class="modbody"><b>NOW</b> PDF 研判报告、DPP JSON 导出<br><b>NEXT</b> 账号/项目、供应商任务、审批流、白标、多语言</div></div>
-        <div class="modcard"><span class="modchip plan">规划中</span><h4>商业与安全</h4><div class="modbody"><b>NEXT</b> 订阅计费、数据加密与分级、审计日志、DPA、免责条款、SOC2 / ISO27001</div></div>
+        <div class="modcard"><span class="modchip ok">已实现</span><h4>资料上传与整理</h4><div class="modbody"><b>现在</b> 上传文件、自动识别指标、整理证据材料<br><b>下一步</b> 识别 PDF/图片、批量导入表格、对接 ERP/PLM、按角色填写</div></div>
+        <div class="modcard"><span class="modchip ok">已实现</span><h4>证据与检查</h4><div class="modbody"><b>现在</b> 检查编号格式、证据分级 A/B/C/D<br><b>下一步</b> 联网核对官方数据库、回查检测报告、专家复核、供应链逐级取证</div></div>
+        <div class="modcard"><span class="modchip ok">已实现</span><h4>法规对照</h4><div class="modbody"><b>现在</b> 六项法规、生效时间、自动推导<br><b>下一步</b> 各国落地规则、产品档案字段、订阅更新与版本发布</div></div>
+        <div class="modcard"><span class="modchip ok">已实现</span><h4>评分与校准</h4><div class="modbody"><b>现在</b> 五项评分、证据折算、1—4 级成熟度<br><b>下一步</b> 分品类权重模板、专家校准、行业基准、可解释报告</div></div>
+        <div class="modcard"><span class="modchip ok">已实现</span><h4>报告与协作</h4><div class="modbody"><b>现在</b> PDF 评估报告、产品档案 JSON 导出<br><b>下一步</b> 账号与项目、供应商任务、审批流程、品牌定制、多语言</div></div>
+        <div class="modcard"><span class="modchip plan">计划中</span><h4>收费与安全</h4><div class="modbody"><b>下一步</b> 订阅收费、数据加密与分级、操作日志、数据协议、免责条款、安全认证</div></div>
       </div>
     </section>
 
     <section class="block logblock no-print">
-      <div class="chap"><span class="num">07</span><div><h2>操作记录</h2><span class="en">Audit Trail</span></div><span class="rule"></span><span class="tag">演示</span></div>
+      <div class="chap"><span class="num">07</span><div><h2>操作记录</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">演示</span></div>
       <div class="panel"><ol class="loglist" id="logList"><li class="empty">尚未操作。</li></ol></div>
     </section>
 
     <div class="actions">
-      <button type="button" class="btn primary" id="btnRun">生成综合研判</button>
-      <button type="button" class="btn" id="btnDemoA">载入示例 · 之禾</button>
-      <button type="button" class="btn" id="btnDemoB">载入示例 · UMA WANG</button>
+      <button type="button" class="btn primary" id="btnRun">生成评估报告</button>
+      <button type="button" class="btn" id="btnDemoA">演示样例（虚构）· 之禾</button>
+      <button type="button" class="btn" id="btnDemoB">演示样例（虚构）· UMA WANG</button>
       <button type="button" class="btn ghost" id="btnReset">清空</button>
       <button type="button" class="btn ghost" id="btnPdf">导出 PDF</button>
-      <button type="button" class="btn ghost" id="btnDpp">导出 DPP（JSON）</button>
+      <button type="button" class="btn ghost" id="btnDpp">导出数据文件（JSON）</button>
     </div>
   </form>
 
+  <div class="demo-warn hidden" id="demoWarn" style="background:#FFF3F8;border:1px dashed #E8217E;color:#9C164F;font-weight:700;padding:10px 14px;margin:14px 0;font-size:14px;line-height:1.6">演示样例中的品牌信息仅部分来自公开资料，认证编号、能耗水耗、宣传语与分数等均为虚构占位，仅用于展示操作流程，不代表任何品牌的真实数据或评估结论。</div>
+
   <section id="report" class="hidden">
     <div class="cover">
-      <div class="cover-kicker">Sustainability Evidence Review · 2026</div>
+      <div class="cover-kicker">可持续评估平台 · 2026</div>
       <h2 id="repBrand">—</h2>
       <div class="badge" id="repMaturity">—</div>
       <div class="cover-grid">
@@ -719,46 +733,52 @@ body.entered #btnHome{display:block}
     <p class="verdict" id="verdict">—</p>
 
     <div class="scoregrid">
-      <div class="scorebox"><div class="k">提交完整度</div><div class="v" id="vCompleteness">0</div><div class="m">已提交 / 应收字段</div></div>
-      <div class="scorebox"><div class="k">合规就绪度</div><div class="v" id="vComp">0</div><div class="m">由证据推导</div></div>
-      <div class="scorebox"><div class="k">定位证据强度</div><div class="v" id="vPos">0</div><div class="m">按等级折扣</div></div>
-      <div class="scorebox"><div class="k">客群适配度</div><div class="v" id="vFit">0</div><div class="m">需求 × 证据</div></div>
+      <div class="scorebox"><div class="k">法规准备度</div><div class="v" id="vComp">0</div><div class="m">六项法规加权得分</div></div>
+      <div class="scorebox"><div class="k">定位证据得分</div><div class="v" id="vPos">0</div><div class="m">五个方面加权 · 按可信度折算</div></div>
+      <div class="scorebox"><div class="k">顾客匹配度</div><div class="v" id="vFit">0</div><div class="m">按顾客在意程度加权</div></div>
+      <div class="scorebox"><div class="k">综合得分</div><div class="v" id="vSph">0</div><div class="m">0.35 法规 + 0.35 定位 + 0.30 顾客</div></div>
+    </div>
+    <p class="modelnote">资料完整度（辅助项）：<span id="vCompleteness">0</span>% · 模型：可持续定位评估模型 · 结果仅用于教学演示，不能代替正式合规认证</p>
+
+    <div class="rep-sec">
+      <h3>评分说明 · 可持续定位评估模型</h3>
+      <div class="modelcard" id="modelSpec"></div>
     </div>
 
     <div class="rep-sec">
-      <h3>五维图谱 · 证据强度 vs 客群需求</h3>
+      <h3>五项证据与顾客需求对比</h3>
       <div class="radarwrap">
         <div id="radarBox"></div>
         <div class="legend">
-          <div><span class="sw2" style="border-color:#E8217E"></span>证据强度（按等级折扣后的得分）</div>
-          <div><span class="sw2" style="border-color:#4C8B2B;border-top-style:dashed"></span>客群需求（目标客群期待多少）</div>
-          <div style="margin-top:10px">虚线高于实线，是"该补但没补"；实线高于虚线，是"做了但没讲清"。</div>
+          <div><span class="sw2" style="border-color:#E8217E"></span>证据得分（按可信度折算）</div>
+          <div><span class="sw2" style="border-color:#4C8B2B;border-top-style:dashed"></span>顾客需求（目标顾客的在意程度）</div>
+          <div style="margin-top:10px">虚线比实线高：这方面该补证据；实线比虚线高：做了但没说清楚。</div>
         </div>
       </div>
     </div>
 
     <div class="rep-sec">
-      <h3>证据采纳清单 · A 认证 / B 检测 / C 自述 / D 存疑</h3>
+      <h3>证据清单 · A 证书 / B 检测 / C 自述 / D 存疑 / P 扣分</h3>
       <div id="evidenceTable"></div>
     </div>
 
     <div class="rep-sec">
-      <h3>运营指标与法规映射</h3>
+      <h3>生产数据与法规对照</h3>
       <div id="indicTable"></div>
     </div>
 
     <div class="rep-sec">
-      <h3>法规就绪明细</h3>
+      <h3>法规准备情况</h3>
       <div id="regTable"></div>
     </div>
 
     <div class="rep-sec">
-      <h3>证据缺口与优先级</h3>
+      <h3>待补证据与改进顺序</h3>
       <div id="gapTable"></div>
     </div>
 
     <div class="rep-sec">
-      <h3>优先改进项 · 前 6</h3>
+      <h3>优先改进项（前 6 项）</h3>
       <ol class="prio" id="prioList"></ol>
     </div>
 
@@ -767,12 +787,12 @@ body.entered #btnHome{display:block}
       <div class="road" id="roadBox"></div>
     </div>
 
-    <div class="rep-foot"><span>Prototype 0.5 · 2026</span><span>可持续证据研判</span></div>
+    <div class="rep-foot"><span>欧盟标准 · 可持续评估平台</span><span>可持续定位评估</span></div>
   </section>
 </main>
 
 <footer class="no-print">
-  <span>可持续证据中台 · 原型 v0.5</span>
+  <span>欧盟标准 · 可持续评估平台</span>
 </footer>
 <a class="totop no-print" href="#top" id="totop">↑ 回到顶部</a>
 
@@ -781,26 +801,29 @@ body.entered #btnHome{display:block}
   "use strict";
 
   var DIMS = [
-    {key:"material",     name:"材料", sub:"成分/产地/认证", w:1.15, expo:1.0},
+    {key:"material",     name:"材料", sub:"成分 / 产地 / 证书", w:1.15, expo:1.0},
     {key:"production",   name:"生产", sub:"工厂/用水/废水", w:1.10, expo:1.0},
     {key:"use",          name:"使用", sub:"耐穿/维修/回收", w:0.85, expo:0.6},
-    {key:"communication",name:"传播", sub:"声明/数字/背书", w:1.00, expo:0.8},
-    {key:"compliance",   name:"合规", sub:"EPR/DPP/声明", w:1.35, expo:1.2}
+    {key:"communication",name:"传播", sub:"宣传语 / 数字 / 背书", w:1.00, expo:0.8},
+    {key:"compliance",   name:"合规", sub:"注册 / 产品档案 / 宣传语", w:1.35, expo:1.2}
   ];
 
   var REGS = [
-    {key:"espr",   name:"ESPR (EU) 2024/1781",        sub:"生态设计框架",            when:"框架已生效",                    w:1.0},
-    {key:"dpp",    name:"数字产品护照 DPP",            sub:"产品数字档案",            when:"授权法案预计 2027Q4，约 2029 适用", w:0.8},
-    {key:"ecgtd",  name:"反漂绿 ECGTD (EU) 2024/825",  sub:"泛化声明禁用，举证在商家", when:"2026-09-27 适用",               w:1.0},
-    {key:"epr",    name:"EPR 生产者责任",              sub:"法国 Refashion 注册",     when:"在法销售即适用",                 w:0.9},
-    {key:"destroy",name:"未售纺织品销毁禁令",          sub:"ESPR 第 6 条",            when:"大型企业 2026-07-19",           w:0.9},
-    {key:"labour", name:"强迫劳动条例 (EU) 2024/3015", sub:"供应链尽职调查",          when:"2027-12-14 适用",               w:0.7}
+    {key:"espr",   name:"欧盟生态设计法规（ESPR）",    sub:"产品全生命周期要求",        when:"已生效，分阶段执行",             w:1.0},
+    {key:"dpp",    name:"产品数字档案（DPP）",          sub:"产品信息电子档案",          when:"预计 2027Q4 立法，约 2029 适用", w:0.8},
+    {key:"ecgtd",  name:"欧盟反漂绿规则（ECGTD）",      sub:"禁止空泛环保说法，商家负责举证", when:"2026-09-27 起适用",              w:1.0},
+    {key:"epr",    name:"生产者回收责任（EPR）",        sub:"法国 Refashion 注册",       when:"在法国销售即适用",               w:0.9},
+    {key:"destroy",name:"未售纺织品销毁禁令",          sub:"生态设计法规第 6 条",        when:"大型企业 2026-07-19",           w:0.9},
+    {key:"labour", name:"欧盟强迫劳动条例",            sub:"供应链劳动检查",            when:"2027-12-14 起适用",             w:0.7}
   ];
 
-  var GRADE = {A:1.0, B:0.85, C:0.55, D:0.2};
+  var GRADE = {A:1.0, B:0.85, C:0.55, D:0.20, P:1.0};
+  var GRADE_DESC = {A:"证书或第三方认证", B:"检测报告或第三方核对", C:"企业自述或内部材料", D:"可疑证据（少算分）", P:"扣分（空泛或无证据说法）"};
+  var SPH_W = {cri:0.35, pei:0.35, cfi:0.30};
   var GENERIC = ["环保","绿色","可持续","低碳","生态","自然","有机","可降解","零碳","碳中和","地球友好","环境友好","纯天然","健康"];
 
-  var state = {cust:{sens:6, price:6, legit:5}};
+  var state = {cust:{sens:6, price:6, legit:5}, demo:false};
+  var lastPdf = null;
 
   function q(id){ return document.getElementById(id); }
   function val(id){ var el = q(id); return el ? el.value.trim() : ""; }
@@ -849,35 +872,35 @@ body.entered #btnHome{display:block}
     function add(dim, label, grade, v, on){ if(on) list.push({dim:dim, label:label, grade:grade, v:v}); }
 
     add("material", "原料产地与纤维成分", "C", 1.0, c.origin && c.fiber);
-    add("material", "GOTS 有机纺织认证", "A", 1.2, c.gots);
+    add("material", "GOTS 有机认证", "A", 1.2, c.gots);
     add("material", "GRS / RWS 认证", "A", 1.0, c.grs);
-    add("material", "OEKO-TEX 生态纺织品认证", "A", 0.6, c.oeko);
-    add("material", "DPP 产品数字档案（草案）", "C", 0.5, c.dpp);
+    add("material", "OEKO-TEX 生态认证", "A", 0.6, c.oeko);
+    add("material", "产品数字档案（草案）", "C", 0.5, c.dpp);
 
-    add("production", "工厂与加工技艺说明", "C", 1.0, val("factory") || val("process"));
+    add("production", "工厂与工艺说明", "C", 1.0, val("factory") || val("process"));
     add("production", "废水处理方式", "C", 0.6, c.wastewater !== "none");
-    add("production", "第三方废水检测", "B", 0.9, c.wwTest === "third");
+    add("production", "废水第三方检测", "B", 0.9, c.wwTest === "third");
     add("production", "供应商名单公开", "C", 0.6, c.supplierList === "public");
-    add("production", "供应链强迫劳动尽职调查", "B", 0.9, c.due);
+    add("production", "供应链强迫劳动检查", "B", 0.9, c.due);
 
-    add("use", "耐久性测试", "B", 0.9, c.dura);
+    add("use", "耐穿测试", "B", 0.9, c.dura);
     add("use", "维修服务", "C", 0.7, c.repair);
     add("use", "回收计划", "C", 0.7, c.recycle);
     add("use", "护理说明", "C", 0.4, c.care);
 
     var cl = analyzeClaims();
     cl.items.forEach(function(x){
-      if(x.specific && !x.generic.length) add("communication", "可验证声明：" + x.text.slice(0, 18), "B", 0.5, true);
+      if(x.specific && !x.generic.length) add("communication", "可验证说法：" + x.text.slice(0, 18), "B", 0.5, true);
     });
     add("communication", "第三方可持续背书", "B", 0.6, c.endorse);
-    add("communication", "泛化声明（扣分项）", "D", -0.9, cl.genericCount > 0);
-    add("communication", "声明与证据可核验（扣分修正）", "D", -0.4, cl.genericCount === 0 && cl.specificCount === 0 && val("claims") !== "");
+    add("communication", "空泛说法（扣分）", "P", -0.9, cl.genericCount > 0);
+    add("communication", "没有证据的说法（扣分）", "P", -0.4, cl.genericCount === 0 && cl.specificCount === 0 && val("claims") !== "");
 
     add("compliance", "EPR 注册号", "A", 1.0, c.epr);
     add("compliance", "DPP 草案", "C", 0.6, c.dpp);
-    add("compliance", "ECGTD 声明审查通过", "A", 0.8, val("claims") !== "" && cl.genericCount === 0);
+    add("compliance", "反漂绿检查通过", "A", 0.8, val("claims") !== "" && cl.genericCount === 0);
     add("compliance", "未售库存处置制度", "B", 0.6, c.unsold && c.unsold !== "none" && c.unsold !== "destroy");
-    add("compliance", "强迫劳动尽调", "B", 0.8, c.due);
+    add("compliance", "强迫劳动检查", "B", 0.8, c.due);
     add("compliance", "第三方检测报告", "B", 0.4, c.test);
     return list;
   }
@@ -927,17 +950,17 @@ body.entered #btnHome{display:block}
     var d = dimScores(c);
     var r = regs(c);
     var n = need();
-    var compW = 0, compSum = 0;
-    REGS.forEach(function(rg){ compW += rg.w; compSum += rg.w * regValue(r[rg.key]); });
-    var comp = compW ? compSum / compW * 100 : 0;
-    var posW = 0, posSum = 0;
-    DIMS.forEach(function(dd){ posW += dd.w; posSum += dd.w * (d[dd.key]/3); });
-    var pos = posW ? posSum / posW * 100 : 0;
-    var fitW = 0, fitSum = 0;
-    DIMS.forEach(function(dd){ fitW += n[dd.key]; fitSum += n[dd.key] * (d[dd.key]/3); });
-    var fit = fitW ? fitSum / fitW * 100 : 0;
-    var all = 0.35*comp + 0.35*pos + 0.30*fit;
-    return {c:c, dims:d, regs:r, need:n, comp:comp, pos:pos, fit:fit, all:all};
+    var criW = 0, criSum = 0;
+    REGS.forEach(function(rg){ criW += rg.w; criSum += rg.w * regValue(r[rg.key]); });
+    var cri = criW ? criSum / criW * 100 : 0;
+    var peiW = 0, peiSum = 0;
+    DIMS.forEach(function(dd){ peiW += dd.w; peiSum += dd.w * (d[dd.key]/3); });
+    var pei = peiW ? peiSum / peiW * 100 : 0;
+    var cfiW = 0, cfiSum = 0;
+    DIMS.forEach(function(dd){ cfiW += n[dd.key]; cfiSum += n[dd.key] * (d[dd.key]/3); });
+    var cfi = cfiW ? cfiSum / cfiW * 100 : 0;
+    var sph = SPH_W.cri*cri + SPH_W.pei*pei + SPH_W.cfi*cfi;
+    return {c:c, dims:d, regs:r, need:n, cri:cri, pei:pei, cfi:cfi, sph:sph, comp:cri, pos:pei, fit:cfi, all:sph};
   }
 
   function completeness(c){
@@ -949,17 +972,17 @@ body.entered #btnHome{display:block}
   }
 
   function maturity(all){
-    if(all >= 80) return "L4 引领 · 参与规则与标准";
-    if(all >= 62) return "L3 定位化 · 证据支撑叙事";
-    if(all >= 45) return "L2 证据化 · 声明有据可查";
-    return "L1 合规应对 · 被动补文件";
+    if(all >= 80) return "第 4 级 · 引领者（参与规则与标准）";
+    if(all >= 62) return "第 3 级 · 定位化（证据支撑品牌故事）";
+    if(all >= 45) return "第 2 级 · 证据化（说法有据可查）";
+    return "第 1 级 · 合规应对（被动补文件）";
   }
 
   function radarSVG(ev, nd){
     var W = 440, cx = 220, cy = 212, R = 146, n = 5;
     function pt(i, f){ var a = -Math.PI/2 + i*2*Math.PI/n; return [cx + Math.cos(a)*R*f, cy + Math.sin(a)*R*f]; }
     function poly(f){ var p=[]; for(var i=0;i<n;i++){ var t=pt(i,f); p.push(t[0].toFixed(1)+","+t[1].toFixed(1)); } return p.join(" "); }
-    var s = '<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五维证据与需求雷达图">';
+    var s = '<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五项证据与需求雷达图">';
     [0.25,0.5,0.75,1].forEach(function(f){ s += '<polygon points="'+poly(f)+'" fill="none" stroke="#C9BFA6" stroke-width="1"/>'; });
     for(var i=0;i<n;i++){ var p=pt(i,1); s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#DFD6BF"/>'; }
     function area(vals,color,dash,fill){
@@ -986,25 +1009,156 @@ body.entered #btnHome{display:block}
 
   function dimAction(k){
     var m = {
-      material: "补齐材料证据：认证编号（GOTS/GRS/RWS）、纤维成分检测、产地证明",
-      production: "补齐生产证据：工厂名单、废水检测报告、化学品管理（ZDHC）",
-      use: "把耐穿、维修、回收从口号变成可验证的服务与参数",
-      communication: "重写声明：删除泛化词，改为具体数字＋认证＋来源",
-      compliance: "建立合规台账：EPR 注册、DPP 字段、声明审查流程"
+      material: "补材料证据：有机/再生认证编号、成分检测、产地证明",
+      production: "补生产证据：工厂名单、废水检测报告、化学品管理",
+      use: "把耐穿、维修、回收变成看得见的服务或数据",
+      communication: "改写宣传语：去掉空泛词，换成具体数字、证书或来源",
+      compliance: "建一份合规清单：生产者注册、产品档案、宣传语检查"
     };
     return m[k] || "";
   }
 
   function regAction(k){
     var m = {
-      espr: "对照 ESPR 梳理产品设计参数（耐久、再生比例、可回收），形成内部规范",
-      dpp: "按 DPP 字段起草产品数字档案，先做 3 个 SKU 试点",
-      ecgtd: "逐条审查环境声明，删除泛化词，替换为可验证表述并附证据",
-      epr: "完成法国 Refashion 等 EPR 注册与费用申报",
-      destroy: "建立未售库存处置制度（捐赠/回收/再售）并留痕",
-      labour: "开展供应链强迫劳动尽职调查，建立 tier1—tier2 名单与申诉渠道"
+      espr: "按欧盟生态设计法规，检查产品的耐穿、再生比例、可回收等设计参数",
+      dpp: "先为 3 款产品建立产品数字档案",
+      ecgtd: "逐条检查环保宣传语，删掉空泛词，改成有证据的说法",
+      epr: "完成法国等市场的生产者回收注册与申报",
+      destroy: "建立未售库存处理办法（捐赠、回收、再售）并存档",
+      labour: "检查供应链强迫劳动风险，列出一、二级供应商名单和投诉渠道"
     };
     return m[k] || "";
+  }
+
+  function modelSpec(){
+    var dimRows = DIMS.map(function(d){ return '<tr><td><b>'+d.name+'</b></td><td class="num">'+d.w.toFixed(2)+'</td><td class="num">'+d.expo.toFixed(2)+'</td></tr>'; }).join("");
+    var regRows = REGS.map(function(rg){ return '<tr><td><b>'+rg.name+'</b></td><td class="num">'+rg.w.toFixed(2)+'</td><td>'+rg.when+'</td></tr>'; }).join("");
+    var gradeRows = Object.keys(GRADE).map(function(k){ return '<tr><td><span class="grade '+k+'">'+k+'</span></td><td class="num">'+GRADE[k].toFixed(2)+'</td><td>'+GRADE_DESC[k]+'</td></tr>'; }).join("");
+    return '<p><b>这套评分看三件事</b>：① 欧盟六项法规准备得怎么样；② 材料、生产、使用、传播、合规五个方面的证据够不够；③ 品牌讲的内容是否匹配目标顾客的需求。</p>'+
+      '<p><b>证据怎么算分</b>：证书和第三方检测报告最可信，企业自述次之，没有证据或可疑的不算；空泛且没有证据的宣传语会扣分。</p>'+
+      '<p><b>结果怎么读</b>：满分 100。80 分以上为第 4 级“引领者”，62 分以上为第 3 级“定位化”，45 分以上为第 2 级“证据化”，低于 45 分为第 1 级“合规应对”。资料完整度只作辅助，不计入总分。</p>'+
+      '<div class="modelgrid">'+
+        '<div><p class="mono">五个方面的权重（越大越重要）</p><table class="tbl"><thead><tr><th>方面</th><th>权重</th><th>重要度</th></tr></thead><tbody>'+dimRows+'</tbody></table></div>'+
+        '<div><p class="mono">六项法规的权重</p><table class="tbl"><thead><tr><th>法规</th><th>权重</th><th>适用时间</th></tr></thead><tbody>'+regRows+'</tbody></table></div>'+
+        '<div><p class="mono">证据可信度</p><table class="tbl"><thead><tr><th>等级</th><th>系数</th><th>含义</th></tr></thead><tbody>'+gradeRows+'</tbody></table></div>'+
+        '<div><p class="mono">说明</p><p>以上权重是作者先设定的初值，之后会请 3—5 位服装、外贸、合规与学界专家校准。本页面只做自我检查，不能代替官方合规认证。</p></div>'+
+      '</div>';
+  }
+
+  function escPdf(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function pdfDocument(d){
+    var stMap = {yes:"已满足", partial:"部分准备", no:"未准备"};
+    var dimRows = d.dims.map(function(x){
+      return '<div class="dimrow"><div class="dname">'+escPdf(x.name)+'</div>'+
+        '<div class="dbars"><div class="btrack"><i class="ev" style="width:'+x.ev+'%"></i></div>'+
+        '<div class="btrack"><i class="need" style="width:'+x.need+'%"></i></div></div>'+
+        '<div class="dvals"><b>'+x.ev+'</b><span>'+x.need+'</span></div></div>';
+    }).join("");
+    var regRows = d.regs.map(function(x){
+      return '<tr><td>'+escPdf(x.name)+'</td><td class="mut">'+escPdf(x.when)+'</td><td><span class="pill '+x.status+'">'+(stMap[x.status]||x.status)+'</span></td></tr>';
+    }).join("");
+    var prioRows = d.top.length ? d.top.map(function(it, i){
+      return '<li><span class="pno">0'+(i+1)+'</span><div><b>'+escPdf(it.label)+'</b>'+
+        '<p>'+escPdf(it.action)+'</p><span class="stage">建议时间：'+escPdf(it.stage)+'</span></div></li>';
+    }).join("") : '<li><span class="pno">✓</span><div><b>目前没有明显缺口</b><p>证据和法规都已覆盖，可以进入参与规则制定和外部背书阶段。</p></div></li>';
+    function roadCol(title, arr){
+      return '<div class="rcol"><h4>'+title+'</h4><ul>'+(arr.length?arr.map(function(x){return '<li>'+escPdf(x)+'</li>';}).join(""):'<li>保持现有做法，每季度复查</li>')+'</ul></div>';
+    }
+    function subCard(k, v){
+      return '<div class="sub"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="bar"><i style="width:'+v+'%"></i></div></div>';
+    }
+    var verdict = '综合得分 <b>'+d.score+'</b> 分，处于 <b>'+escPdf(d.grade)+'</b>。证据最薄弱的是 <b>'+escPdf(d.weak)+'</b>'+
+      (d.generic ? '；对外宣传语中有 '+d.generic+' 条空泛说法' : '')+
+      (d.missing.length ? '；还没准备好的法规：'+escPdf(d.missing.join("、")) : '；六项法规均已覆盖')+'。';
+    var css = '@page{size:A4;margin:0}'+
+      '*{box-sizing:border-box}'+
+      'html,body{margin:0;padding:0}'+
+      'body{background:#fff;color:#16130F;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;font-size:10.5pt;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      '.page{width:210mm;min-height:297mm;padding:15mm 14mm 13mm;background:#F8F5EE;display:flex;flex-direction:column;position:relative;page-break-after:always;overflow:hidden}'+
+      '.page:last-child{page-break-after:auto}'+
+      '.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;letter-spacing:.12em;color:#5E574B}'+
+      '.top .mast{font-weight:700;color:#16130F;letter-spacing:.08em}'+
+      '.top .tag{border:1px solid #16130F;padding:1.5mm 3mm;background:#fff}'+
+      '.rule{height:1.4px;background:#16130F;margin:3mm 0 8mm}'+
+      '.hero .kicker{font-size:8.5pt;letter-spacing:.3em;color:#8A5220}'+
+      '.hero h1{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:27pt;font-weight:900;margin:1mm 0 1.5mm}'+
+      '.hero .meta{font-size:9.5pt;color:#4A453C;line-height:1.8}'+
+      '.scorecard{display:flex;gap:7mm;align-items:stretch;margin:7mm 0 5mm}'+
+      '.scoremain{flex:0 0 62mm;background:#F8F5EE;color:#16130F;border:1px solid #16130F;padding:6mm 6mm 5mm}'+
+      '.scoremain .snum{font-family:Georgia,"Times New Roman",serif;font-size:52pt;line-height:1;font-weight:700}'+
+      '.scoremain .snum small{font-size:13pt;font-weight:400;margin-left:1.5mm;opacity:.75}'+
+      '.scoremain .grade{display:inline-block;margin-top:3mm;background:#E8217E;color:#fff;font-size:9pt;padding:1.2mm 3mm;letter-spacing:.05em}'+
+      '.scoremain .glabel{margin-top:3.5mm;font-size:8.5pt;letter-spacing:.25em;opacity:.7}'+
+      '.subs{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:2.4mm}'+
+      '.sub{border:1px solid #16130F;background:#fff;padding:2.6mm 4mm}'+
+      '.sub .k{font-size:8.5pt;color:#5E574B;letter-spacing:.08em}'+
+      '.sub .v{font-family:Georgia,serif;font-size:19pt;font-weight:700;line-height:1.1}'+
+      '.sub .bar{height:2mm;background:#EBE4D4;margin-top:1.4mm}'+
+      '.sub .bar i{display:block;height:100%;background:#3F7F52}'+
+      '.verdict{border-left:3px solid #E8217E;background:#fff;padding:4mm 4.5mm;font-size:10pt;line-height:1.7;margin-bottom:5mm}'+
+      '.sec{display:flex;align-items:baseline;gap:3mm;margin:0 0 3mm}'+
+      '.sec .no{font-family:Georgia,serif;font-size:11pt;color:#E8217E;font-weight:700}'+
+      '.sec h2{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;font-size:15pt;margin:0;font-weight:700}'+
+      '.sec .line{flex:1;height:1px;background:#16130F;opacity:.35}'+
+      '.prio{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2.2mm}'+
+      '.prio li{display:flex;gap:3.5mm;background:#fff;border:1px solid #16130F;padding:2.6mm 4mm;align-items:flex-start}'+
+      '.prio .pno{font-family:Georgia,serif;font-size:16pt;font-weight:700;color:#C9A76F;line-height:1}'+
+      '.prio b{font-size:11pt}'+
+      '.prio p{margin:.5mm 0;color:#3E392F;font-size:9.6pt}'+
+      '.prio .stage{font-size:8pt;letter-spacing:.06em;color:#8A5220}'+
+      '.foot{margin-top:auto;padding-top:4mm;font-size:7.6pt;color:#7A7366;line-height:1.6;border-top:1px solid rgba(22,19,15,.3)}'+
+      '.pghead{display:flex;justify-content:space-between;font-size:8pt;color:#5E574B;letter-spacing:.08em;margin-bottom:6mm}'+
+      '.pghead .b{color:#16130F;font-weight:700}'+
+      '.dimrow{display:grid;grid-template-columns:16mm 1fr 22mm;gap:4mm;align-items:center;margin-bottom:2.6mm}'+
+      '.dname{font-size:10pt;font-weight:700}'+
+      '.dbars{display:flex;flex-direction:column;gap:1.4mm}'+
+      '.btrack{height:2.6mm;background:#EBE4D4;position:relative}'+
+      '.btrack i{display:block;height:100%}'+
+      '.btrack .ev{background:#E8217E}'+
+      '.btrack .need{background:rgba(63,127,82,.12);border:1px dashed #3F7F52}'+
+      '.dvals{display:flex;justify-content:space-between;font-family:Georgia,serif;font-size:11pt}'+
+      '.dvals b{color:#E8217E}.dvals span{color:#3F7F52}'+
+      '.legend{font-size:8pt;color:#6B6459;margin:-1mm 0 5mm}'+
+      'table{width:100%;border-collapse:collapse;font-size:9.6pt;background:#fff}'+
+      'th{background:#16130F;color:#F8F5EE;text-align:left;padding:2.2mm 3mm;font-weight:600;letter-spacing:.05em}'+
+      'td{padding:2.3mm 3mm;border-bottom:1px solid #E2DAC8;vertical-align:middle}'+
+      '.mut{color:#5E574B;font-size:8.8pt}'+
+      '.pill{display:inline-block;font-size:8.2pt;padding:.6mm 2.4mm;border:1px solid #16130F}'+
+      '.pill.yes{background:#3F7F52;color:#fff;border-color:#3F7F52}'+
+      '.pill.partial{background:#C9A76F;color:#16130F}'+
+      '.pill.no{background:#fff;color:#A3205A;border-color:#A3205A}'+
+      '.road{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:1mm}'+
+      '.rcol{background:#fff;border:1px solid #16130F;padding:3.4mm}'+
+      '.rcol h4{font-size:9.6pt;margin:0 0 2.5mm;padding-bottom:1.5mm;border-bottom:1px solid #16130F}'+
+      '.rcol ul{margin:0;padding-left:4.2mm;font-size:9.2pt;line-height:1.65}'+
+      '.rcol li{margin-bottom:1.6mm}'+
+      '@media print{.page{break-after:page}.page:last-child{break-after:auto}}';
+    var p1 = '<div class="page">'+
+      '<div class="top"><span class="mast">欧盟标准 · 可持续评估平台</span><span class="tag">'+(d.demo?"演示样例 · 虚构数据":"可持续定位评估报告")+'</span></div>'+
+      '<div class="rule"></div>'+
+      '<div class="hero"><div class="kicker">评估对象</div><h1>'+escPdf(d.brand)+'</h1>'+
+      '<div class="meta">'+escPdf(d.cat)+' · '+escPdf(d.sku)+'<br>报告期：'+escPdf(d.period)+' · 目标市场：'+escPdf(d.market)+' · 评估日期：'+escPdf(d.date)+'</div></div>'+
+      '<div class="scorecard"><div class="scoremain"><div class="snum">'+d.score+'<small>/ 100</small></div>'+
+      '<div class="grade">'+escPdf(d.grade.replace(/（[^）]*）/g,"").trim())+'</div><div class="glabel">综合得分</div></div>'+
+      '<div class="subs">'+subCard("法规准备度", d.cri)+subCard("定位证据得分", d.pei)+subCard("顾客匹配度", d.cfi)+'</div></div>'+
+      '<div class="verdict">'+verdict+'</div>'+
+      '<div class="sec"><span class="no">01</span><h2>优先改进的三件事</h2><span class="line"></span></div>'+
+      '<ol class="prio">'+prioRows+'</ol>'+
+      '<div class="foot">本报告由原型工具即时生成，数据来自填写内容与公开信息，仅用于教学演示与自我检查，不构成法律意见或合规认证。审核签字：________　日期：________</div></div>';
+    var p2 = '<div class="page">'+
+      '<div class="pghead"><span class="b">'+escPdf(d.brand)+' · 可持续定位评估</span><span>欧盟标准 · 可持续评估平台</span></div>'+
+      '<div class="sec"><span class="no">02</span><h2>五个方面：证据与顾客需求</h2><span class="line"></span></div>'+
+      '<div class="legend">粉色实条＝证据得分；绿色虚线＝顾客在意程度（满分均为 100）。</div>'+
+      '<div>'+dimRows+'</div>'+
+      '<div class="sec" style="margin-top:6mm"><span class="no">03</span><h2>法规准备情况</h2><span class="line"></span></div>'+
+      '<table><thead><tr><th>法规</th><th>适用时间</th><th>状态</th></tr></thead><tbody>'+regRows+'</tbody></table>'+
+      '<div class="sec" style="margin-top:7mm"><span class="no">04</span><h2>12 个月改进路线图</h2><span class="line"></span></div>'+
+      '<div class="road">'+roadCol("0—3 个月 · 先补急项", d.road.a)+roadCol("3—6 个月 · 补证据", d.road.b)+roadCol("6—12 个月 · 讲好故事", d.road.c)+'</div>'+
+      '<div class="foot">证据等级：A 证书 / B 检测 / C 自述 / D 存疑 / P 扣分。评分仅为自我检查参考，不代替正式合规认证。</div></div>';
+    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>评估报告 · '+escPdf(d.brand)+'</title><style>'+css+'</style></head><body>'+p1+p2+'</body></html>';
   }
 
   function render(){
@@ -1012,31 +1166,33 @@ body.entered #btnHome{display:block}
     var c = r.c;
     var cl = analyzeClaims();
     var brand = val("brandName") || "未命名品牌";
-    q("repBrand").textContent = brand + " · 可持续证据研判";
+    q("repBrand").textContent = brand + " · 可持续定位评估";
     q("repMaturity").textContent = maturity(r.all);
     q("repMeta").innerHTML = (val("brandCat") || "品类未填") + " ｜ " + (val("sku") || "系列未填") + "<br>" +
-      "报告期：" + val("period") + " ｜ 目标市场：" + (val("brandMarket") || "未填") + "<br>研判日期：" + ymd();
+      "报告期：" + val("period") + " ｜ 目标市场：" + (val("brandMarket") || "未填") + "<br>评估日期：" + ymd();
 
     q("vCompleteness").textContent = completeness(c);
-    q("vComp").textContent = Math.round(r.comp);
-    q("vPos").textContent = Math.round(r.pos);
-    q("vFit").textContent = Math.round(r.fit);
-    q("vAll").textContent = Math.round(r.all);
+    q("vComp").textContent = Math.round(r.cri);
+    q("vPos").textContent = Math.round(r.pei);
+    q("vFit").textContent = Math.round(r.cfi);
+    q("vSph").textContent = Math.round(r.sph);
+    q("vAll").textContent = Math.round(r.sph);
 
     var weakest = DIMS.slice().sort(function(a,b){ return r.dims[a.key]-r.dims[b.key]; })[0];
     var missingRegs = REGS.filter(function(rg){ return r.regs[rg.key] !== "yes"; }).map(function(rg){ return rg.name.split(" ")[0]; });
-    q("verdict").textContent = "综合研判 " + Math.round(r.all) + " 分（" + maturity(r.all) + "）。" +
-      "证据最薄弱的是" + weakest.name + "维度（" + r.dims[weakest.key].toFixed(1) + "/3），" +
-      (cl.genericCount ? "对外声明中有 " + cl.genericCount + " 条泛化表述，ECGTD 风险最高，" : "声明层面暂无泛化风险，") +
-      (missingRegs.length ? "尚未就绪的法规包括" + missingRegs.join("、") + "。" : "法规清单已全部覆盖。") +
-      "建议先补" + weakest.name + "端证据，再处理声明与注册类义务。";
+    q("verdict").textContent = "综合得分 " + Math.round(r.sph) + " 分（" + maturity(r.sph) + "）：法规准备 " + Math.round(r.cri) + "，定位证据 " + Math.round(r.pei) + "，顾客匹配 " + Math.round(r.cfi) + "。" +
+      "证据最薄弱的是" + weakest.name + "（" + r.dims[weakest.key].toFixed(2) + "/3），" +
+      (cl.genericCount ? "对外宣传语中有 " + cl.genericCount + " 条空泛说法，被处罚风险最高，" : "宣传语暂未发现空泛说法，") +
+      (missingRegs.length ? "还没准备好的法规有：" + missingRegs.join("、") + "。" : "六项法规都已覆盖。") +
+      "建议先补" + weakest.name + "方面的证据，再处理宣传语和注册类事项。";
 
+    q("modelSpec").innerHTML = modelSpec();
     q("radarBox").innerHTML = radarSVG(r.dims, r.need);
 
     var its = items(c);
-    var evHtml = '<table class="tbl"><thead><tr><th>证据项</th><th>等级</th><th>折扣</th><th>计入维度</th><th>计分</th></tr></thead><tbody>';
+    var evHtml = '<table class="tbl"><thead><tr><th>证据</th><th>等级</th><th>折算</th><th>计入方面</th><th>得分</th></tr></thead><tbody>';
     if(!its.length){
-      evHtml += '<tr><td colspan="5" style="color:#5a5347">暂无采纳证据：先填认证编号或勾选检测/尽调，系统才会计分。</td></tr>';
+      evHtml += '<tr><td colspan="5" style="color:#5a5347">还没有可计分的证据：先填证书编号，或勾选检测、检查等项目。</td></tr>';
     }
     its.forEach(function(it){
       var dimName = DIMS.filter(function(d){ return d.key === it.dim; })[0].name;
@@ -1045,29 +1201,29 @@ body.entered #btnHome{display:block}
         '<td class="num">'+(it.v*GRADE[it.grade]).toFixed(2)+'</td></tr>';
     });
     var fcount = q("files").files.length;
-    if(fcount) evHtml += '<tr><td>上传文件 '+fcount+' 份（本地登记，未解析）</td><td><span class="grade D">D</span></td><td class="num">0.00</td><td>—</td><td class="num">0.00</td></tr>';
+    if(fcount) evHtml += '<tr><td>上传文件 '+fcount+' 份（只登记，未读取内容）</td><td><span class="grade D">D</span></td><td class="num">0.00</td><td>—</td><td class="num">0.00</td></tr>';
     evHtml += '</tbody></table>';
     q("evidenceTable").innerHTML = evHtml;
 
-    var indHtml = '<table class="tbl"><thead><tr><th>指标</th><th>提交值</th><th>对应义务 / 用途</th></tr></thead><tbody>' +
-      '<tr><td>纤维 / 产地</td><td>'+(c.fiber || "—")+' / '+(c.origin || "—")+'</td><td>ESPR 材料参数、DPP 材料字段</td></tr>' +
-      '<tr><td>加工技艺</td><td>'+(c.process || "—")+'</td><td>生产端证据、产地叙事</td></tr>' +
-      '<tr><td>单位能耗 / 水耗</td><td>'+(val("energyUse") || "—")+' kWh/件 / '+(val("waterUse") || "—")+' m³/件</td><td>强度指标，用于同规模比较</td></tr>' +
-      '<tr><td>废水处理 / 检测</td><td>'+(c.wastewater || "—")+' / '+(c.wwTest || "—")+'</td><td>ZDHC、生产端合规</td></tr>' +
-      '<tr><td>废料 / 未售库存</td><td>'+(c.scrap || "—")+' / '+(c.unsold || "—")+'</td><td>销毁禁令（ESPR 第 6 条）、循环设计</td></tr>' +
-      '<tr><td>声明条数</td><td>'+claimLines().length+' 条（泛化 '+cl.genericCount+' 条）</td><td>ECGTD 2026-09-27</td></tr>' +
+    var indHtml = '<table class="tbl"><thead><tr><th>项目</th><th>已填内容</th><th>用途或对应法规</th></tr></thead><tbody>' +
+      '<tr><td>纤维 / 产地</td><td>'+(c.fiber || "—")+' / '+(c.origin || "—")+'</td><td>生态设计法规的材料信息、产品档案字段</td></tr>' +
+      '<tr><td>加工技艺</td><td>'+(c.process || "—")+'</td><td>证明生产过程、产地故事</td></tr>' +
+      '<tr><td>单位能耗 / 水耗</td><td>'+(val("energyUse") || "—")+' kWh/件 / '+(val("waterUse") || "—")+' m³/件</td><td>每件产品的用量，方便不同规模品牌比较</td></tr>' +
+      '<tr><td>废水处理 / 检测</td><td>'+(c.wastewater || "—")+' / '+(c.wwTest || "—")+'</td><td>化学品管理、生产环节要求</td></tr>' +
+      '<tr><td>废料 / 未售库存</td><td>'+(c.scrap || "—")+' / '+(c.unsold || "—")+'</td><td>未售库存销毁禁令（生态设计法规第 6 条）、循环设计</td></tr>' +
+      '<tr><td>宣传语条数</td><td>'+claimLines().length+' 条（空泛 '+cl.genericCount+' 条）</td><td>反漂绿规则 2026-09-27 起适用</td></tr>' +
       '</tbody></table>';
     q("indicTable").innerHTML = indHtml;
 
-    var regHtml = '<table class="tbl"><thead><tr><th>法规</th><th>时间节点</th><th>状态</th><th>依据</th></tr></thead><tbody>';
+    var regHtml = '<table class="tbl"><thead><tr><th>法规</th><th>适用时间</th><th>状态</th><th>判断依据</th></tr></thead><tbody>';
     REGS.forEach(function(rg){
       var basis = "";
       if(rg.key === "epr") basis = c.epr ? "已提交注册号" : "未提交注册号";
-      else if(rg.key === "ecgtd") basis = cl.genericCount ? "声明含泛化词" : "声明未发现泛化词";
+      else if(rg.key === "ecgtd") basis = cl.genericCount ? "宣传语含空泛词" : "宣传语未发现空泛词";
       else if(rg.key === "dpp") basis = c.dpp ? "已起草字段表" : "未起草";
       else if(rg.key === "destroy") basis = c.unsold === "none" ? "库存处置未统计" : ("处置方式：" + (c.unsold === "destroy" ? "销毁" : c.unsold));
-      else if(rg.key === "labour") basis = c.due ? "已做尽调" : (c.supplierList === "public" ? "名单公开" : "未做尽调");
-      else basis = c.dpp ? "已起草 DPP 字段" : "框架已生效，义务分阶段适用";
+      else if(rg.key === "labour") basis = c.due ? "已做检查" : (c.supplierList === "public" ? "名单公开" : "未做检查");
+      else basis = c.dpp ? "已起草产品档案字段" : "法规已生效，要求分阶段执行";
       regHtml += '<tr><td><b>'+rg.name+'</b><br><span style="color:#5a5347;font-size:11px">'+rg.sub+'</span></td>'+
         '<td style="font-size:11px;color:#5a5347">'+rg.when+'</td><td>'+pill(r.regs[rg.key])+'</td>'+
         '<td style="font-size:11.5px;color:#5a5347">'+basis+'</td></tr>';
@@ -1075,14 +1231,16 @@ body.entered #btnHome{display:block}
     regHtml += '</tbody></table>';
     q("regTable").innerHTML = regHtml;
 
-    var rows = DIMS.map(function(d){
-      var gap = Math.max(0, r.need[d.key]*3 - r.dims[d.key]);
-      return {d:d, dims:r.dims[d.key], need:r.need[d.key], gap:gap, prio: gap * d.w * (0.6 + d.expo*0.4)};
+    var rows = DIMS.map(function(dm){
+      var supply = r.dims[dm.key]/3;
+      var n = r.need[dm.key];
+      var gap = n > 0 ? Math.max(0, 1 - supply/n) : 0;
+      return {d:dm, dims:r.dims[dm.key], need:n, gap:gap, prio:100*gap*dm.w*(0.6+dm.expo*0.4)};
     });
-    var gapHtml = '<table class="tbl"><thead><tr><th>维度</th><th>证据得分</th><th>客群需求</th><th>缺口</th><th>优先级</th></tr></thead><tbody>';
+    var gapHtml = '<table class="tbl"><thead><tr><th>方面</th><th>证据分</th><th>需求</th><th>差距</th><th>优先级</th></tr></thead><tbody>';
     rows.forEach(function(x){
-      gapHtml += '<tr><td><b>'+x.d.name+'</b></td><td class="num">'+x.dims.toFixed(2)+' / 3</td><td class="num">'+x.need.toFixed(2)+'</td>'+
-        '<td class="num">'+(x.gap > 0 ? x.gap.toFixed(2) : "已覆盖")+'</td><td class="num">'+x.prio.toFixed(2)+'</td></tr>';
+      gapHtml += '<tr><td><b>'+x.d.name+'</b></td><td class="num">'+(x.dims/3).toFixed(2)+'</td><td class="num">'+x.need.toFixed(2)+'</td>'+
+        '<td class="num">'+x.gap.toFixed(2)+'</td><td class="num">'+x.prio.toFixed(1)+'</td></tr>';
     });
     gapHtml += '</tbody></table>';
     q("gapTable").innerHTML = gapHtml;
@@ -1091,38 +1249,46 @@ body.entered #btnHome{display:block}
     REGS.forEach(function(rg){
       var v = regValue(r.regs[rg.key]);
       if(v >= 1) return;
-      list.push({label:rg.name, why:"法规就绪 " + Math.round(v*100) + "%", prio:(1-v)*rg.w*1.15, action:regAction(rg.key), stage:"0—3 个月"});
+      list.push({label:rg.name, why:"法规准备 " + Math.round(v*100) + "%", prio:100*(1-v)*rg.w, action:regAction(rg.key), stage:"0—3 个月"});
     });
     rows.forEach(function(x){
       if(x.gap <= 0.01) return;
-      list.push({label:x.d.name + "维度证据", why:"证据 " + x.dims.toFixed(1) + "/3，需求 " + x.need.toFixed(2), prio:x.prio, action:dimAction(x.d.key), stage: x.dims <= 1 ? "0—3 个月" : "3—6 个月"});
+      list.push({label:x.d.name + "方面证据", why:"证据分 " + (x.dims/3).toFixed(2) + "，需求 " + x.need.toFixed(2) + "，差距 " + x.gap.toFixed(2), prio:x.prio, action:dimAction(x.d.key), stage: x.dims <= 1 ? "0—3 个月" : "3—6 个月"});
     });
     list.sort(function(a,b){ return b.prio - a.prio; });
     var top = list.slice(0,6);
     q("prioList").innerHTML = top.length ? top.map(function(it){
       return '<li><b>'+it.label+'</b> <span class="why">（'+it.why+'；建议 '+it.stage+'）</span><br>'+it.action+'</li>';
-    }).join("") : '<li>暂无缺口：证据与法规均已覆盖，可进入"规则参与"与"外部背书"阶段。</li>';
+    }).join("") : '<li>目前没有明显缺口：证据和法规都已覆盖，可以进入参与规则制定和外部背书阶段。</li>';
 
     var r0 = [], r1 = [], r2 = [];
-    if(cl.genericCount) r0.push("清理泛化声明（"+cl.genericCount+" 条），建立「声明—证据」对照表");
-    if(!c.epr) r0.push("完成法国 Refashion EPR 注册与申报");
-    if(c.unsold === "none" || c.unsold === "destroy") r0.push("建立未售库存处置制度并留痕");
+    if(cl.genericCount) r0.push("清理空泛宣传语（"+cl.genericCount+" 条），逐条对应证据");
+    if(!c.epr) r0.push("完成生产者回收注册与申报");
+    if(c.unsold === "none" || c.unsold === "destroy") r0.push("建立未售库存处理办法并存档");
     var weak = rows.filter(function(x){ return x.dims <= 1; }).map(function(x){ return x.d.name; });
-    if(weak.length) r0.push("为" + weak.join("、") + "补证据文件包（认证编号、检测报告、供应商声明）");
+    if(weak.length) r0.push("为" + weak.join("、") + "补证据材料（证书编号、检测报告、供应商说明）");
 
-    if(!c.dpp) r1.push("DPP 字段试点：选 3 个 SKU 建数字档案");
-    if(r.dims.production < 2) r1.push("补齐工厂名单与废水第三方检测");
-    if(r.dims.material < 2) r1.push("推进 GOTS/GRS/RWS 认证或补检测报告");
+    if(!c.dpp) r1.push("为 3 款产品建立产品数字档案");
+    if(r.dims.production < 2) r1.push("补上工厂名单和废水第三方检测");
+    if(r.dims.material < 2) r1.push("申请有机/再生认证或补检测报告");
     if(r.dims.use < 2) r1.push("上线护理说明、维修服务或回收计划");
 
-    r2.push("把证据组织成可验证叙事：去形容词、上数字、标来源");
-    if(!c.due) r2.push("完成供应链强迫劳动尽职调查，建立申诉渠道");
-    r2.push("跟踪 DPP 授权法案与 CSRD 适用范围变化，更新台账");
+    r2.push("把证据整理成品牌故事：少用形容词、多写数字、标明来源");
+    if(!c.due) r2.push("检查供应链强迫劳动风险，建立投诉渠道");
+    r2.push("关注产品档案和可持续发展披露要求的变化，及时更新记录");
 
     function col(title, arr){
-      return '<div class="roadcol"><h4>'+title+'</h4><ul>'+(arr.length?arr.map(function(x){return "<li>"+x+"</li>";}).join(""):"<li>保持现有机制，季度复核</li>")+'</ul></div>';
+      return '<div class="roadcol"><h4>'+title+'</h4><ul>'+(arr.length?arr.map(function(x){return "<li>"+x+"</li>";}).join(""):"<li>保持现有做法，每季度复查</li>")+'</ul></div>';
     }
-    q("roadBox").innerHTML = col("0—3 个月 · 止血", r0) + col("3—6 个月 · 建证据", r1) + col("6—12 个月 · 成叙事", r2);
+    q("roadBox").innerHTML = col("0—3 个月 · 先补急项", r0) + col("3—6 个月 · 补证据", r1) + col("6—12 个月 · 讲好故事", r2);
+
+    lastPdf = {demo:state.demo, brand:brand, cat:val("brandCat")||"未填", sku:val("sku")||"未填", period:val("period")||"未填", market:val("brandMarket")||"未填", date:ymd(),
+      score:Math.round(r.sph), grade:maturity(r.sph), cri:Math.round(r.cri), pei:Math.round(r.pei), cfi:Math.round(r.cfi),
+      weak:weakest.name, generic:cl.genericCount, missing:missingRegs,
+      dims:rows.map(function(x){ return {name:x.d.name, ev:Math.round(x.dims/3*100), need:Math.round(x.need*100)}; }),
+      regs:REGS.map(function(rg){ return {name:rg.name, when:rg.when, status:r.regs[rg.key]}; }),
+      top:top.slice(0,3).map(function(it){ return {label:it.label, action:it.action, stage:it.stage}; }),
+      road:{a:r0, b:r1, c:r2}};
 
     q("report").classList.remove("hidden");
     q("report").scrollIntoView({behavior:"smooth", block:"start"});
@@ -1130,11 +1296,11 @@ body.entered #btnHome{display:block}
 
   function updateClaimPreview(){
     var cl = analyzeClaims();
-    if(!cl.items.length){ q("claimPreview").textContent = "尚未录入声明。"; return; }
+    if(!cl.items.length){ q("claimPreview").textContent = "还没有填写宣传语。"; return; }
     q("claimPreview").innerHTML = cl.items.map(function(x){
-      var tag = x.generic.length ? '<span class="g">［泛化：'+x.generic.join("、")+'］</span>' : (x.specific ? '<span class="s">［可验证］</span>' : '<span>［待补充证据］</span>');
+      var tag = x.generic.length ? '<span class="g">［空泛：'+x.generic.join("、")+'］</span>' : (x.specific ? '<span class="s">［可验证］</span>' : '<span>［缺证据］</span>');
       return "· " + tag + " " + x.text;
-    }).join("<br>") + '<br>共 '+cl.items.length+' 条，泛化 '+cl.genericCount+' 条，可验证 '+cl.specificCount+' 条。';
+    }).join("<br>") + '<br>共 '+cl.items.length+' 条，空泛 '+cl.genericCount+' 条，可验证 '+cl.specificCount+' 条。';
   }
 
   function updateCertChips(){
@@ -1143,8 +1309,8 @@ body.entered #btnHome{display:block}
       var chip = document.querySelector('[data-fb="'+p[1]+'"]');
       var v = val(p[0]);
       if(!v){ chip.textContent = "未填"; chip.className = "chip"; }
-      else if(p[2].test(v)){ chip.textContent = "格式通过"; chip.className = "chip ok"; }
-      else { chip.textContent = "格式不符"; chip.className = "chip bad"; }
+      else if(p[2].test(v)){ chip.textContent = "格式正确"; chip.className = "chip ok"; }
+      else { chip.textContent = "格式不对"; chip.className = "chip bad"; }
     });
     var d = document.querySelector('[data-fb="dpp"]');
     var note = val("dppNote");
@@ -1170,16 +1336,18 @@ body.entered #btnHome{display:block}
   }
 
   function demoA(){
+    state.demo = true;
+    if(q("demoWarn")) q("demoWarn").classList.remove("hidden");
     q("brandName").value = "ICICLE 之禾";
     q("brandCat").value = "女装 / 男装";
     q("sku").value = "2026 春夏羊毛系列";
     q("factory").value = "南通凯捷工厂";
     q("supplier").value = "意大利与国内面料供应商";
     q("brandMarket").value = "法国、意大利、德国";
-    q("cGots").value = "CU 1042365";
-    q("cGrs").value = "TE-1234567";
-    q("cEpr").value = "FR123456_01";
-    q("dppNote").value = "12 个字段";
+    q("cGots").value = "示例-0001";
+    q("cGrs").value = "示例-0002";
+    q("cEpr").value = "示例-0003";
+    q("dppNote").value = "12 个字段（示例）";
     q("dppDraft").checked = true;
     q("testReport").checked = false;
     q("endorse").checked = true;
@@ -1198,11 +1366,13 @@ body.entered #btnHome{display:block}
     q("repair").checked = true;
     q("recycle").checked = true;
     q("durability").checked = true;
-    q("claims").value = "100% 羊毛，GOTS 认证编号 CU 1042365\n采用意大利传统织造工艺\n自然之道，惜物爱人";
+    q("claims").value = "100% 羊毛，GOTS 认证编号 示例-0001（示例）\n采用意大利传统织造工艺（示例）\n自然之道，惜物爱人";
     setCust({sens:8, price:7, legit:7});
   }
 
   function demoB(){
+    state.demo = true;
+    if(q("demoWarn")) q("demoWarn").classList.remove("hidden");
     q("brandName").value = "UMA WANG";
     q("brandCat").value = "女装 / 男装";
     q("sku").value = "2026 秋冬系列";
@@ -1245,9 +1415,11 @@ body.entered #btnHome{display:block}
     q("files").value = "";
     q("fileList").innerHTML = "";
     q("report").classList.add("hidden");
-    q("claimPreview").textContent = "尚未录入声明。";
+    q("claimPreview").textContent = "还没有填写宣传语。";
     updateCertChips();
     setCust({sens:6, price:6, legit:5});
+    state.demo = false;
+    if(q("demoWarn")) q("demoWarn").classList.add("hidden");
   }
 
 
@@ -1270,16 +1442,16 @@ body.entered #btnHome{display:block}
     var txt = null;
     for(var i=0;i<fs.length;i++){ if(/\.(txt|csv|tsv|md)$/i.test(fs[i].name)){ txt = fs[i]; break; } }
     if(!txt){
-      po.innerHTML = "<p>已登记 " + fs.length + " 个文件；PDF / 图片解析需接入服务端（演示版仅登记）。</p>";
+      po.innerHTML = "<p>已登记 " + fs.length + " 个文件；PDF / 图片识别需要联网服务（演示版只登记文件）。</p>";
       return;
     }
     var r = new FileReader();
     r.onload = function(){
       var s = String(r.result).slice(0, 800);
       var nums = s.match(/[\d.]+\s*(?:kWh|m³|m3|%|t|吨|升|L)/gi) || [];
-      po.innerHTML = "<p>解析预览（" + txt.name + "）：<br><span class='parsenums'>" +
-        (nums.length ? ("识别到指标：" + nums.slice(0,8).join(" · ")) : "未识别到带单位指标") + "</span></p>";
-      addLog("解析 " + txt.name + "：识别 " + nums.length + " 个指标");
+      po.innerHTML = "<p>内容预览（" + txt.name + "）：<br><span class='parsenums'>" +
+        (nums.length ? ("识别到指标：" + nums.slice(0,8).join(" · ")) : "没识别到带单位的数字") + "</span></p>";
+      addLog("读取 " + txt.name + "：识别 " + nums.length + " 个数字");
     };
     r.readAsText(txt);
   }
@@ -1293,11 +1465,11 @@ body.entered #btnHome{display:block}
       var chip = document.querySelector('[data-fb="'+k+'"]');
       if(!v){ if(chip) chip.textContent = "未填"; continue; }
       fill++;
-      if(CERT_PAT[k].test(v)){ ok++; if(chip) chip.textContent = "格式有效"; }
-      else { if(chip) chip.textContent = "格式不符"; }
+      if(CERT_PAT[k].test(v)){ ok++; if(chip) chip.textContent = "格式正确"; }
+      else { if(chip) chip.textContent = "格式不对"; }
     }
-    q("verifyOut").textContent = fill ? ("已核验 " + ok + "/" + fill + " 个编号 · 演示模式，未联网核对官方库") : "未填写编号";
-    addLog("核验编号：" + ok + "/" + fill + " 通过格式校验");
+    q("verifyOut").textContent = fill ? ("已检查 " + ok + "/" + fill + " 个编号（仅检查格式，未联网核对）") : "还没填编号";
+    addLog("检查编号：" + ok + "/" + fill + " 通过格式检查");
   }
 
   function genClaims(){
@@ -1307,18 +1479,18 @@ body.entered #btnHome{display:block}
     var gen = /环保|绿色|可持续|低碳|生态|自然|有机|可降解|零碳|碳中和|地球友好|环境友好|纯天然/;
     lines.forEach(function(t){
       if(gen.test(t)){
-        out.push("原：「" + t + "」\n→ 改为可核查表述，例如：本系列使用 100% " + fiber +
+        out.push("原：「" + t + "」\n→ 建议改写为有证据的说法，例如：本系列使用 100% " + fiber +
           (cert ? ("，认证编号 " + cert) : "（附认证 / 检测编号）") + "；或删除该句。");
       } else if(/\d/.test(t)){
-        out.push("原：「" + t + "」\n→ 已具体，补上认证编号、检测报告链接与出具机构，便于第三方核验。");
+        out.push("原：「" + t + "」\n→ 已经有具体数字，补上认证编号、检测报告链接和出具机构，方便核对。");
       } else {
         out.push("原：「" + t + "」\n→ 补充数量、产地或认证编号后再发布。");
       }
     });
-    if(!lines.length){ el.textContent = "暂无可改写的声明。"; }
+    if(!lines.length){ el.textContent = "没有可改写的宣传语。"; }
     else { el.textContent = out.join("\n\n"); }
     el.classList.remove("hidden");
-    addLog("生成合规表述 " + lines.length + " 条");
+    addLog("改写宣传语 " + lines.length + " 条");
   }
 
   function exportDpp(){
@@ -1338,7 +1510,7 @@ body.entered #btnHome{display:block}
     a.href = URL.createObjectURL(blob); a.download = nm; a.style.display = "none";
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    addLog("导出 DPP JSON：" + nm);
+    addLog("导出产品档案 JSON：" + nm);
   }
 
   function initExtra(){
@@ -1346,12 +1518,12 @@ body.entered #btnHome{display:block}
     q("btnVerify").addEventListener("click", verifyCerts);
     q("btnClaims").addEventListener("click", genClaims);
     q("btnDpp").addEventListener("click", exportDpp);
-    q("btnRun").addEventListener("click", function(){ addLog("生成综合研判"); });
-    q("btnDemoA").addEventListener("click", function(){ addLog("载入示例：ICICLE 之禾"); });
-    q("btnDemoB").addEventListener("click", function(){ addLog("载入示例：UMA WANG"); });
+    q("btnRun").addEventListener("click", function(){ addLog("生成评估报告"); });
+    q("btnDemoA").addEventListener("click", function(){ addLog("载入演示样例（虚构数据）：ICICLE 之禾"); });
+    q("btnDemoB").addEventListener("click", function(){ addLog("载入演示样例（虚构数据）：UMA WANG"); });
     q("btnReset").addEventListener("click", function(){ addLog("清空表单"); q("claimOut").classList.add("hidden"); });
     q("btnPdf").addEventListener("click", function(){ addLog("尝试导出 PDF"); });
-    addLog("页面加载 · 演示模式（本地运行，不上传数据）");
+    addLog("页面已打开（演示模式，数据只在本机）");
   }
 
   function initProgress(){
@@ -1389,9 +1561,14 @@ body.entered #btnHome{display:block}
     q("btnDemoB").addEventListener("click", function(){ demoB(); updateCertChips(); updateClaimPreview(); render(); });
     q("btnReset").addEventListener("click", clearAll);
     q("btnPdf").addEventListener("click", function(){
-      if(q("report").classList.contains("hidden")){ alert("请先生成综合研判，再导出 PDF。"); return; }
-      window.print();
+      if(q("report").classList.contains("hidden")){ alert("请先生成综合评估，再导出 PDF。"); return; }
+      if(!lastPdf){ render(); if(!lastPdf) return; }
+      var w = window.open("", "_blank");
+      if(!w){ alert("浏览器阻止了新窗口，请允许弹窗后重试。"); return; }
+      w.document.open(); w.document.write(pdfDocument(lastPdf)); w.document.close();
+      setTimeout(function(){ try{ w.focus(); w.print(); }catch(e){} }, 600);
     });
+    window.__exportPdfHtml = function(){ return lastPdf ? pdfDocument(lastPdf) : ""; };
     initProgress(); initReveal(); initExtra();
     updateCertChips(); updateClaimPreview();
     var p = new URLSearchParams(location.search).get("demo");
