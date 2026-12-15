@@ -507,9 +507,156 @@ body.entered #btnHome{display:block}
 .modelcard .mono{font-family:var(--mono);font-size:10px;color:#5a5347;letter-spacing:.08em;margin:8px 0 4px}
 .grade.P{background:#6b6558}
 @media(max-width:820px){.modelgrid{grid-template-columns:1fr}}
+
+
+/* AUTH_CSS_START */
+/* ============ AUTH (login gate) ============ */
+[hidden]{display:none!important}
+body.auth-pending{overflow:hidden}
+.auth-screen{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:26px 18px;background:var(--paper);overflow:auto}
+.auth-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(21,19,17,.055) .8px,transparent 1px);background-size:4px 4px;pointer-events:none}
+body.auth-ok .auth-screen{display:none}
+.auth-card{position:relative;width:min(940px,100%);display:grid;grid-template-columns:.92fr 1.08fr;background:var(--paper2);border:3px solid var(--ink);box-shadow:12px 12px 0 rgba(21,19,17,.9)}
+.auth-side{position:relative;overflow:hidden;background:var(--green);color:#fff;padding:42px 34px 70px;border-right:3px solid var(--ink)}
+.auth-side::before{content:"";position:absolute;inset:0;opacity:.45;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 6px);pointer-events:none}
+.auth-kicker{position:relative;display:inline-block;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:5px 10px;margin-bottom:26px}
+.auth-title{position:relative;font-family:var(--sans);font-weight:900;font-size:38px;line-height:1.12;margin:0 0 18px;color:#fff}
+.auth-title .blk{display:inline-block;background:var(--ink);color:#fff;padding:2px 10px;box-shadow:5px 5px 0 var(--pink)}
+.auth-title em{color:var(--pink);font-style:normal}
+.auth-desc{position:relative;font-size:14px;line-height:1.85;margin:0;max-width:300px;color:#fff}
+.auth-side .cs-tag2{position:relative;display:inline-block;margin-top:28px;background:var(--paper2);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:8px 12px;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(21,19,17,.85);transform:rotate(-1.6deg)}
+.auth-marquee{position:absolute;left:-10%;right:-10%;bottom:18px;background:var(--ink);color:var(--pink);font-family:var(--mono);font-size:12px;letter-spacing:.12em;padding:8px 0;white-space:nowrap;transform:rotate(-2.4deg);overflow:hidden}
+.auth-marquee span{display:inline-block;animation:authSlide 18s linear infinite;padding-left:100%}
+@keyframes authSlide{to{transform:translateX(-100%)}}
+.auth-main{padding:34px 36px 28px;min-width:0}
+.auth-head{margin-bottom:18px}
+.auth-kicker2{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#5a4c38;margin-bottom:6px}
+.auth-h2{font-family:var(--sans);font-weight:900;font-size:28px;line-height:1.1;margin:0 0 4px;color:var(--ink)}
+.auth-sub{font-size:12.5px;line-height:1.65;color:#5a4c38;margin:0}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tab{flex:1;border:2px solid var(--ink);background:var(--paper2);padding:9px 8px;font:700 13px var(--sans);cursor:pointer;color:var(--ink)}
+.auth-tab.active{background:var(--ink);color:#fff}
+.auth-panel{display:flex;flex-direction:column;gap:8px}
+.auth-label{font-size:12px;font-weight:700;letter-spacing:.05em;color:#3c352b}
+.auth-input{width:100%;font:15px var(--serif);padding:10px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);outline:none;border-radius:0}
+.auth-input::placeholder{color:#9b8f7c}
+.auth-input:focus{box-shadow:4px 4px 0 var(--pink)}
+.auth-field{display:flex;flex-direction:column;gap:8px}
+.auth-code-row{display:flex;gap:8px;align-items:flex-end}
+.auth-code-row>div{flex:1;display:flex;flex-direction:column;gap:8px}
+.auth-btn{border:2px solid var(--ink);background:var(--paper2);font:700 14px var(--sans);padding:11px 14px;cursor:pointer;color:var(--ink);box-shadow:4px 4px 0 var(--ink);text-align:center;margin-top:6px;white-space:nowrap}
+.auth-btn.primary{background:var(--pink);color:#fff}
+.auth-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.auth-btn[disabled]{opacity:.45;cursor:not-allowed}
+.auth-links{display:flex;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+.auth-links button{border:none;background:none;padding:0;font:12px var(--serif);color:#4a4134;text-decoration:underline;cursor:pointer}
+.auth-or{display:flex;align-items:center;gap:12px;margin:20px 0 12px;color:#6a5f4d;font-size:12px}
+.auth-or::before,.auth-or::after{content:"";height:1px;flex:1;background:rgba(21,19,17,.25)}
+.auth-oauth{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);background:#fff;padding:10px 12px;font:700 13px var(--sans);cursor:pointer;color:var(--ink);margin-bottom:10px}
+.auth-oauth:hover{background:#F4EEDC}
+.auth-oauth .ic{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:700 13px Arial,sans-serif;flex:none}
+.auth-oauth.google .ic{background:#4285F4}
+.auth-oauth.wechat .ic{background:#07C160;font-size:12px}
+.auth-oauth .prov-tag{margin-left:2px;font:10px var(--mono);border:1px solid currentColor;padding:1px 5px;opacity:.8}
+.auth-msg{min-height:20px;font-size:12.5px;line-height:1.65;margin:10px 0 0;color:#5a4c38;word-break:break-word}
+.auth-msg.ok{color:#2e5c1c}
+.auth-msg.err{color:#B3261E}
+.auth-note{font-size:11px;line-height:1.7;color:#7a6d59;margin:10px 0 0}
+.auth-hint{font-size:12.5px;line-height:1.7;color:#5a4c38;margin:0 0 4px}
+.acct-chip{position:fixed;top:14px;right:16px;z-index:140;display:none;align-items:center;gap:8px;background:var(--paper2);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(21,19,17,.85);padding:5px 8px 5px 10px;font:11px var(--mono);color:var(--ink);max-width:calc(100vw - 40px)}
+body.auth-ok .acct-chip{display:flex}
+.acct-chip .who{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-chip button{border:1px solid var(--ink);background:var(--ink);color:#fff;font:11px var(--sans);padding:3px 8px;cursor:pointer;flex:none}
+@media (max-width:760px){
+  .auth-screen{padding:14px 10px;align-items:flex-start}
+  .auth-card{grid-template-columns:1fr;box-shadow:7px 7px 0 rgba(21,19,17,.9)}
+  .auth-side{padding:24px 22px 58px;border-right:none;border-bottom:3px solid var(--ink)}
+  .auth-title{font-size:26px}
+  .auth-desc{max-width:100%;font-size:13px}
+  .auth-main{padding:22px 18px 20px}
+  .acct-chip{top:10px;right:10px}
+}
+@media print{.auth-screen,.acct-chip{display:none!important}}
+
+/* AUTH_CSS_END */
 </style>
 </head>
-<body class="cover-open">
+<body class="auth-pending cover-open">
+<!-- AUTH_UI_START -->
+<div id="auth-screen" class="auth-screen" role="dialog" aria-modal="true" aria-label="登录与注册">
+  <div class="auth-card">
+    <div class="auth-side">
+      <div class="auth-kicker">SUSTAINABLE EVIDENCE PLATFORM · 2026</div>
+      <h1 class="auth-title"><span class="blk">欧盟标准 ·</span><br><span class="blk"><em>可持续</em>评估平台</span></h1>
+      <p class="auth-desc">登录后进入评估平台；评估在本页填写与计算，完成后可导出 PDF / JSON 留存。</p>
+      <span class="cs-tag2">QUALITY, NOT QUANTITY.</span>
+      <div class="auth-marquee" aria-hidden="true"><span>RE-USE × RE-CYCLE × RE-WEAR × RE-PEAT × RE-USE × RE-CYCLE × RE-WEAR × RE-PEAT × </span></div>
+    </div>
+    <div class="auth-main">
+      <div class="auth-head">
+        <div class="auth-kicker2">ACCOUNT · 账号</div>
+        <h2 class="auth-h2" id="authTitle">登录</h2>
+        <p class="auth-sub" id="authSubtitle">使用邮箱、手机号或第三方账号进入平台。</p>
+      </div>
+      <div class="auth-tabs" id="authTabs">
+        <button class="auth-tab active" data-panel="email" type="button">邮箱登录</button>
+        <button class="auth-tab" data-panel="phone" type="button">手机号登录</button>
+      </div>
+      <form id="authEmailForm" class="auth-panel" autocomplete="on" novalidate>
+        <label class="auth-label" for="authEmail">邮箱</label>
+        <input class="auth-input" id="authEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        <label class="auth-label" for="authPassword">密码</label>
+        <input class="auth-input" id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="至少 6 位" required>
+        <div id="authPw2Wrap" class="auth-field" hidden>
+          <label class="auth-label" for="authPassword2">确认密码</label>
+          <input class="auth-input" id="authPassword2" type="password" autocomplete="new-password" placeholder="再输入一次密码">
+        </div>
+        <button class="auth-btn primary" id="authEmailSubmit" type="submit">登录</button>
+        <div class="auth-links">
+          <button type="button" id="authModeBtn">没有账号？注册新账号</button>
+          <button type="button" id="authForgotBtn">忘记密码？</button>
+        </div>
+      </form>
+      <form id="authRecoveryForm" class="auth-panel" hidden>
+        <p class="auth-hint">邮箱里的重置链接已确认。请在这里设置一个新密码。</p>
+        <label class="auth-label" for="authNewPw">新密码</label>
+        <input class="auth-input" id="authNewPw" type="password" autocomplete="new-password" placeholder="至少 6 位">
+        <label class="auth-label" for="authNewPw2">确认新密码</label>
+        <input class="auth-input" id="authNewPw2" type="password" autocomplete="new-password" placeholder="再输入一次">
+        <button class="auth-btn primary" id="authRecoverySubmit" type="submit">保存新密码</button>
+      </form>
+      <form id="authPhoneForm" class="auth-panel" hidden novalidate>
+        <div class="auth-field">
+          <label class="auth-label" for="authPhone">手机号（含国家区号）</label>
+          <input class="auth-input" id="authPhone" type="tel" inputmode="tel" placeholder="+86 138 0000 0000" autocomplete="tel">
+        </div>
+        <div class="auth-field auth-code-row">
+          <div>
+            <label class="auth-label" for="authCode">验证码</label>
+            <input class="auth-input" id="authCode" inputmode="numeric" placeholder="6 位验证码" autocomplete="one-time-code">
+          </div>
+          <button class="auth-btn" id="authSendCode" type="button">获取验证码</button>
+        </div>
+        <button class="auth-btn primary" id="authPhoneSubmit" type="submit">登录 / 注册</button>
+        <p class="auth-hint" id="authPhoneHint"></p>
+      </form>
+      <div class="auth-or"><span>或</span></div>
+      <button class="auth-oauth google" id="authGoogle" type="button"><span class="ic">G</span><span>使用 Google 登录</span><span class="prov-tag" id="authGoogleTag" hidden>待开通</span></button>
+      <button class="auth-oauth wechat" id="authWechat" type="button"><span class="ic">微</span><span>微信扫码登录</span><span class="prov-tag" id="authWechatTag" hidden>待开通</span></button>
+      <p class="auth-msg" id="authMsg" role="status" aria-live="polite"></p>
+      <p class="auth-note">登录即表示你同意本平台的使用说明。本工具用于演示与自检，不构成法律或合规认证意见。</p>
+    </div>
+  </div>
+</div>
+<!-- AUTH_UI_END -->
+<!-- ACCT_CHIP_START -->
+<div class="acct-chip" id="acctChip" aria-label="账号">
+  <span class="who" id="acctWho">未登录</span>
+  <button type="button" id="acctLogout">退出</button>
+</div>
+<!-- ACCT_CHIP_END -->
+
+
 <div id="cover-screen" class="cover-screen" aria-label="首页">
   <div class="cs-big" aria-hidden="true">RE-USE · RE-CYCLE · RE-WEAR · RE-PEAT</div>
   <div class="cs-green" aria-hidden="true"></div>
@@ -1640,5 +1787,463 @@ body.entered #btnHome{display:block}
 })();
 </script>
 <style>@media (max-width:980px){.cover-screen{padding:16px}.cs-wrap{width:100%;padding:0 18px}.cs-kicker{margin-bottom:20px}.cs-title{font-size:clamp(30px,7.2vw,58px);margin-top:4px}.cs-sub{font-size:14.5px;max-width:100%}.cs-actions{gap:12px}.cs-btn{flex:1 1 100%;justify-content:center}.cs-green,.cs-kraft{display:none}.cs-wrap,.cs-title,.cs-sub{max-width:100%;min-width:0}.cs-title{font-size:clamp(27px,6.8vw,44px);white-space:normal}.cs-title span{white-space:normal}.cs-sub{overflow-wrap:break-word}.cs-wrap{box-sizing:border-box}}</style>
+<script id="auth-script">
+(function () {
+  var SUPABASE_URL = "https://ksiuglmlwkeoazqkntye.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_cFwhdu4TOEI93mjSaO1xrg_KCHQ2vwQ";
+  var SESSION_KEY = "se_auth_v1";
+  var WECHAT_ENABLED = false;
+  var WECHAT_FUNCTION = "wechat-login";
+
+  var state = {
+    session: null,
+    user: null,
+    settings: null,
+    mode: "signin",
+    provider: { google: false, phone: false },
+    recovery: false
+  };
+  var codeTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function authUrl(p) { return SUPABASE_URL + "/auth/v1" + p; }
+  function nowSec() { return Math.floor(Date.now() / 1000); }
+
+  function headers(token, withJson) {
+    var h = { "apikey": SUPABASE_KEY, "Accept": "application/json" };
+    if (withJson) h["Content-Type"] = "application/json";
+    if (token) h["Authorization"] = "Bearer " + token;
+    return h;
+  }
+
+  function parseErr(d, status) {
+    if (!d) return "请求失败（" + status + "）";
+    var m = d.error_description || d.msg || d.message || d.error || "";
+    if (/Invalid login credentials/i.test(m)) return "邮箱或密码不正确";
+    if (/Email not confirmed/i.test(m)) return "请先到邮箱点击确认链接";
+    if (/User already registered/i.test(m)) return "这个邮箱已经注册过了，直接登录即可";
+    if (/Password should be at least 6/i.test(m)) return "密码至少需要 6 位";
+    if (/Unable to validate email/i.test(m)) return "邮箱格式不正确";
+    if (/Unsupported provider/i.test(m)) return "该登录方式还没有在 Supabase 里开通";
+    if (/Email rate limit/i.test(m)) return "邮件发送太频繁，请稍后再试";
+    if (/security purposes|rate limit/i.test(m)) return "操作太频繁，请稍后再试";
+    if (/Phone provider|SMS|sms/i.test(m)) return "手机号登录还没有配置短信服务（" + m + "）";
+    return m || ("请求失败（" + status + "）");
+  }
+
+  async function authFetch(path, opts) {
+    opts = opts || {};
+    var res;
+    try {
+      res = await fetch(authUrl(path), {
+        method: opts.method || "GET",
+        headers: headers(opts.token, opts.body !== undefined),
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
+      });
+    } catch (e) {
+      var ne = new Error("网络连接失败，请检查网络后重试");
+      ne.network = true;
+      throw ne;
+    }
+    var text = await res.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!res.ok) {
+      var err = new Error(parseErr(data, res.status));
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function makeSession(d) {
+    return {
+      access_token: d.access_token,
+      refresh_token: d.refresh_token,
+      expires_at: d.expires_at || (nowSec() + (parseInt(d.expires_in || "3600", 10))),
+      user: d.user || null
+    };
+  }
+  function persistSession(s) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function loadStored() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      return (s && s.access_token) ? s : null;
+    } catch (e) { return null; }
+  }
+  function clearStored() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
+  function setMsg(t, k) {
+    var el = $("authMsg");
+    if (!el) return;
+    el.textContent = t || "";
+    el.className = "auth-msg" + (k ? " " + k : "");
+  }
+  function showAuth() {
+    document.body.classList.add("auth-pending");
+    document.body.classList.remove("auth-ok");
+  }
+  function hideAuth() {
+    document.body.classList.remove("auth-pending");
+    document.body.classList.add("auth-ok");
+  }
+  function setAccountUI(user) {
+    var who = $("acctWho");
+    if (!who) return;
+    var name = user && (user.email || user.phone ||
+      (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)));
+    who.textContent = name || "已登录";
+  }
+  function redirectBase() { return location.origin + location.pathname; }
+
+  function applySettings(settings) {
+    state.provider.google = !!(settings && settings.external && settings.external.google);
+    state.provider.phone = !!(settings && settings.external && settings.external.phone);
+    var gTag = $("authGoogleTag");
+    if (gTag) gTag.hidden = state.provider.google;
+    var wTag = $("authWechatTag");
+    if (wTag) wTag.hidden = WECHAT_ENABLED;
+    var hint = $("authPhoneHint");
+    if (hint) hint.textContent = state.provider.phone
+      ? "验证码会发送到你的手机，未注册的号码会自动创建账号。"
+      : "手机号登录还没开通：需先在 Supabase 开启 Phone 并配置短信服务商（阿里云/腾讯云/Twilio）。";
+  }
+  async function loadSettings() {
+    try {
+      var r = await fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { "apikey": SUPABASE_KEY, "Accept": "application/json" } });
+      if (r.ok) {
+        state.settings = await r.json();
+        applySettings(state.settings);
+      }
+    } catch (e) {}
+  }
+
+  async function refreshSession(s) {
+    var data = await authFetch("/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: s.refresh_token } });
+    var ns = makeSession(data);
+    if (data.user) ns.user = data.user;
+    return ns;
+  }
+
+  function handleRedirect() {
+    var raw = "";
+    if (location.hash && location.hash.length > 1) raw = location.hash.slice(1);
+    else if (location.search && location.search.length > 1) raw = location.search.slice(1);
+    if (!raw) return null;
+    var p = new URLSearchParams(raw);
+    if (p.get("error") || p.get("error_description")) {
+      var msg = p.get("error_description") || p.get("error");
+      history.replaceState(null, "", location.pathname);
+      setMsg("第三方登录失败：" + msg, "err");
+      return { error: true };
+    }
+    if (p.get("access_token")) {
+      var type = p.get("type");
+      var s = {
+        access_token: p.get("access_token"),
+        refresh_token: p.get("refresh_token"),
+        expires_at: nowSec() + parseInt(p.get("expires_in") || "3600", 10),
+        user: null
+      };
+      history.replaceState(null, "", location.pathname + (location.search || ""));
+      return { session: s, type: type };
+    }
+    return null;
+  }
+
+  async function finishLogin(session, user) {
+    if (!session || !session.access_token) throw new Error("登录失败：没有返回登录凭证");
+    var s = makeSession(session);
+    if (user) s.user = user;
+    if (!s.user) {
+      try { s.user = await authFetch("/user", { token: s.access_token }); } catch (e) {}
+    }
+    persistSession(s);
+    state.session = s;
+    state.user = s.user || null;
+    hideAuth();
+    setAccountUI(state.user);
+    setMsg("");
+  }
+
+  function enterRecovery() {
+    state.recovery = true;
+    if ($("authTabs")) $("authTabs").hidden = true;
+    if ($("authEmailForm")) $("authEmailForm").hidden = true;
+    if ($("authPhoneForm")) $("authPhoneForm").hidden = true;
+    if ($("authRecoveryForm")) $("authRecoveryForm").hidden = false;
+    var or = document.querySelector(".auth-or");
+    if (or) or.hidden = true;
+    if ($("authGoogle")) $("authGoogle").hidden = true;
+    if ($("authWechat")) $("authWechat").hidden = true;
+    if ($("authTitle")) $("authTitle").textContent = "设置新密码";
+    if ($("authSubtitle")) $("authSubtitle").textContent = "输入新密码后即可继续使用平台。";
+  }
+
+  function setMode(signup) {
+    state.mode = signup ? "signup" : "signin";
+    var t = $("authTitle"), sub = $("authSubtitle"), btn = $("authEmailSubmit"), modeBtn = $("authModeBtn"), pw2 = $("authPw2Wrap"), pw = $("authPassword");
+    if (signup) {
+      if (t) t.textContent = "注册账号";
+      if (sub) sub.textContent = "注册后会发送一封确认邮件，点击邮件里的链接即可激活。";
+      if (btn) btn.textContent = "注册";
+      if (modeBtn) modeBtn.textContent = "已有账号？直接登录";
+      if (pw2) pw2.hidden = false;
+      if (pw) pw.setAttribute("autocomplete", "new-password");
+    } else {
+      if (t) t.textContent = "登录";
+      if (sub) sub.textContent = "使用邮箱、手机号或第三方账号进入平台。";
+      if (btn) btn.textContent = "登录";
+      if (modeBtn) modeBtn.textContent = "没有账号？注册新账号";
+      if (pw2) pw2.hidden = true;
+      if (pw) pw.setAttribute("autocomplete", "current-password");
+    }
+    setMsg("");
+  }
+
+  function switchPanel(name) {
+    var tabs = document.querySelectorAll(".auth-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle("active", tabs[i].getAttribute("data-panel") === name);
+    }
+    if ($("authEmailForm")) $("authEmailForm").hidden = name !== "email";
+    if ($("authPhoneForm")) $("authPhoneForm").hidden = name !== "phone";
+    if ($("authRecoveryForm")) $("authRecoveryForm").hidden = true;
+    setMsg("");
+  }
+
+  function normalizePhone(v) {
+    v = (v || "").replace(/[\s\-()]/g, "");
+    if (/^1\d{10}$/.test(v)) v = "+86" + v;
+    return v;
+  }
+
+  function startCodeCountdown() {
+    var btn = $("authSendCode");
+    if (!btn) return;
+    var n = 60;
+    btn.disabled = true;
+    btn.textContent = n + "s";
+    clearInterval(codeTimer);
+    codeTimer = setInterval(function () {
+      n--;
+      if (n <= 0) {
+        clearInterval(codeTimer);
+        btn.disabled = false;
+        btn.textContent = "获取验证码";
+      } else {
+        btn.textContent = n + "s";
+      }
+    }, 1000);
+  }
+
+  async function boot() {
+    if (location.protocol === "file:") {
+      setMsg("当前以本地文件打开：邮箱/密码可以登录；Google、微信等跳转登录需要使用线上网址。", "");
+    }
+    var redir = handleRedirect();
+    var stored = loadStored();
+    if (redir && redir.session) stored = redir.session;
+    if (redir && redir.type === "recovery") state.recovery = true;
+    loadSettings();
+    if (!stored) { showAuth(); return; }
+    try {
+      if (stored.expires_at && nowSec() > stored.expires_at - 60) {
+        stored = await refreshSession(stored);
+        stored.user = stored.user || null;
+        persistSession(stored);
+      }
+      var user = await authFetch("/user", { token: stored.access_token });
+      stored.user = user;
+      persistSession(stored);
+      state.session = stored;
+      state.user = user;
+      if (state.recovery) { showAuth(); enterRecovery(); }
+      else { hideAuth(); setAccountUI(user); }
+    } catch (e) {
+      if (e.network && stored.user && stored.expires_at && nowSec() < stored.expires_at) {
+        state.session = stored;
+        state.user = stored.user;
+        hideAuth();
+        setAccountUI(stored.user);
+        return;
+      }
+      clearStored();
+      state.session = null;
+      state.user = null;
+      showAuth();
+      if (!redir || !redir.error) {
+        setMsg(e.status === 401 ? "登录已过期，请重新登录。" : (e.message || "登录状态校验失败"), "err");
+      }
+    }
+  }
+
+  function initAuthUI() {
+    var tabs = document.querySelectorAll(".auth-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function () {
+        if (state.recovery) return;
+        switchPanel(this.getAttribute("data-panel"));
+      });
+    }
+
+    var emailForm = $("authEmailForm");
+    if (emailForm) {
+      emailForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var email = ($("authEmail").value || "").trim();
+        var pw = $("authPassword").value || "";
+        if (!email || !pw) { setMsg("请填写邮箱和密码", "err"); return; }
+        if (state.mode === "signup" && pw.length < 6) { setMsg("密码至少需要 6 位", "err"); return; }
+        if (state.mode === "signup") {
+          var pw2 = $("authPassword2").value || "";
+          if (pw !== pw2) { setMsg("两次输入的密码不一致", "err"); return; }
+        }
+        var btn = $("authEmailSubmit");
+        var old = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = state.mode === "signup" ? "注册中…" : "登录中…";
+        try {
+          if (state.mode === "signup") {
+            var data = await authFetch("/signup", { method: "POST", body: { email: email, password: pw, data: { name: email.split("@")[0] } } });
+            if (data && data.access_token) {
+              await finishLogin(data, data.user);
+            } else {
+              setMsg("注册成功！确认邮件已发送，请到邮箱点击确认链接后再回来登录（没收到就查垃圾箱）。", "ok");
+            }
+          } else {
+            var data2 = await authFetch("/token?grant_type=password", { method: "POST", body: { email: email, password: pw } });
+            await finishLogin(data2, data2.user);
+          }
+        } catch (e) {
+          setMsg(e.message || "操作失败", "err");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = old;
+        }
+      });
+    }
+
+    if ($("authModeBtn")) {
+      $("authModeBtn").addEventListener("click", function () { setMode(state.mode !== "signup"); });
+    }
+
+    if ($("authForgotBtn")) {
+      $("authForgotBtn").addEventListener("click", async function () {
+        var email = ($("authEmail").value || "").trim();
+        if (!email) { setMsg("先在邮箱栏填上你的邮箱", "err"); return; }
+        try {
+          await authFetch("/recover?redirect_to=" + encodeURIComponent(redirectBase()), { method: "POST", body: { email: email } });
+          setMsg("如果该邮箱已注册，会收到一封重置密码邮件（没收到请查垃圾箱）。", "ok");
+        } catch (e) {
+          setMsg(e.message || "发送失败", "err");
+        }
+      });
+    }
+
+    var phoneForm = $("authPhoneForm");
+    if (phoneForm) {
+      phoneForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var phone = normalizePhone($("authPhone").value);
+        var code = ($("authCode").value || "").trim();
+        if (!phone || !code) { setMsg("请填写手机号和验证码", "err"); return; }
+        if (!state.provider.phone) { setMsg("手机号登录还没开通，需要先配置短信服务商。", "err"); return; }
+        $("authPhone").value = phone;
+        try {
+          var data = await authFetch("/verify", { method: "POST", body: { type: "sms", phone: phone, token: code } });
+          await finishLogin(data, data.user);
+        } catch (e) {
+          setMsg(e.message || "验证失败", "err");
+        }
+      });
+      if ($("authSendCode")) {
+        $("authSendCode").addEventListener("click", async function () {
+          var phone = normalizePhone($("authPhone").value);
+          if (!phone) { setMsg("请先填写手机号（如 +86 138 0000 0000）", "err"); return; }
+          if (!state.provider.phone) { setMsg("手机号登录还没开通，需要先配置短信服务商。", "err"); return; }
+          $("authPhone").value = phone;
+          try {
+            await authFetch("/otp", { method: "POST", body: { phone: phone, create_user: true } });
+            startCodeCountdown();
+            setMsg("验证码已发送，请查收短信。", "ok");
+          } catch (e) {
+            setMsg(e.message || "发送失败", "err");
+          }
+        });
+      }
+    }
+
+    if ($("authRecoveryForm")) {
+      $("authRecoveryForm").addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var a = $("authNewPw").value || "";
+        var b = $("authNewPw2").value || "";
+        if (a.length < 6) { setMsg("新密码至少需要 6 位", "err"); return; }
+        if (a !== b) { setMsg("两次输入的密码不一致", "err"); return; }
+        if (!state.session) { setMsg("重置会话已失效，请重新走一次忘记密码流程。", "err"); return; }
+        try {
+          await authFetch("/user", { method: "PUT", token: state.session.access_token, body: { password: a } });
+          state.recovery = false;
+          hideAuth();
+          setAccountUI(state.user);
+          alert("密码已更新，已自动登录。");
+        } catch (e) {
+          setMsg(e.message || "更新失败", "err");
+        }
+      });
+    }
+
+    if ($("authGoogle")) {
+      $("authGoogle").addEventListener("click", function () {
+        if (location.protocol === "file:") { setMsg("Google 登录需要线上网址，不能从本地文件跳转。", "err"); return; }
+        if (!state.provider.google) { setMsg("Google 登录还没开通：需要先在 Supabase 的 Authentication → Providers 里开启 Google 并填写 OAuth 客户端信息。", "err"); return; }
+        location.href = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(redirectBase());
+      });
+    }
+    if ($("authWechat")) {
+      $("authWechat").addEventListener("click", function () {
+        if (location.protocol === "file:") { setMsg("微信登录需要线上网址，不能从本地文件跳转。", "err"); return; }
+        if (!WECHAT_ENABLED) { setMsg("微信登录还没开通：微信开放平台网站应用需要企业主体和已备案域名，配置后我再启用这个按钮。", "err"); return; }
+        location.href = SUPABASE_URL + "/functions/v1/" + WECHAT_FUNCTION + "?redirect_to=" + encodeURIComponent(redirectBase());
+      });
+    }
+    if ($("acctLogout")) {
+      $("acctLogout").addEventListener("click", async function () {
+        if (state.session && state.session.access_token) {
+          try { await fetch(authUrl("/logout"), { method: "POST", headers: headers(state.session.access_token) }); } catch (e) {}
+        }
+        clearStored();
+        state.session = null;
+        state.user = null;
+        location.reload();
+      });
+    }
+  }
+
+  window.__seAuth = {
+    getSession: function () { return state.session; },
+    getUser: function () { return state.user; }
+  };
+
+  initAuthUI();
+  boot();
+  setInterval(async function () {
+    if (!state.session || !state.session.refresh_token) return;
+    if (state.session.expires_at && nowSec() > state.session.expires_at - 120) {
+      try {
+        var ns = await refreshSession(state.session);
+        persistSession(ns);
+        state.session = ns;
+      } catch (e) {}
+    }
+  }, 60000);
+})();
+
+</script>
 </body>
 </html>
