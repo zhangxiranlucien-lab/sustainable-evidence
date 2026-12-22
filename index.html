@@ -502,13 +502,19 @@ body.entered #btnHome{display:block}
 
 
 /* ===== PERF + FADE ===== */
-.btn-fade{animation:btnFade .55s ease both;will-change:opacity}
-@keyframes btnFade{0%{opacity:1}45%{opacity:.15}100%{opacity:1}}
+/* ===== PAPER TEAR TRANSITION ===== */
+.tear-transition{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;visibility:hidden}
+.tear-transition.run{visibility:visible}
+.tear-sheet{position:absolute;top:-5vh;left:-15vw;width:130vw;height:110vh;background-color:#f3eddd;background-image:linear-gradient(90deg,rgba(255,255,255,.95) 0,rgba(255,255,255,.95) 1.6%,rgba(255,255,255,0) 1.6%),radial-gradient(circle at 22% 18%,rgba(255,255,255,.55),transparent 34%),repeating-linear-gradient(118deg,rgba(21,19,17,.035) 0 1px,transparent 1px 7px),repeating-linear-gradient(72deg,rgba(21,19,17,.022) 0 1px,transparent 1px 11px);clip-path:polygon(4.2% 0%, 100% 0%, 96.63% 3.85%, 95.28% 7.69%, 95.27% 11.54%, 95.68% 15.38%, 97.01% 19.23%, 96.3% 23.08%, 95.98% 26.92%, 96.74% 30.77%, 96.37% 34.62%, 95.94% 38.46%, 97.32% 42.31%, 97.06% 46.15%, 95.78% 50.0%, 96.71% 53.85%, 96.57% 57.69%, 97.55% 61.54%, 97.14% 65.38%, 95.91% 69.23%, 97.84% 73.08%, 95.43% 76.92%, 96.27% 80.77%, 97.22% 84.62%, 95.53% 88.46%, 96.47% 92.31%, 95.21% 96.15%, 96.5% 100.0%, 4.2% 100%, 4.48% 96.67%, 3.11% 93.33%, 5.27% 90.0%, 3.55% 86.67%, 2.9% 83.33%, 2.99% 80.0%, 3.48% 76.67%, 5.42% 73.33%, 2.66% 70.0%, 5.82% 66.67%, 3.85% 63.33%, 4.46% 60.0%, 5.72% 56.67%, 4.63% 53.33%, 3.26% 50.0%, 2.92% 46.67%, 5.31% 43.33%, 3.94% 40.0%, 2.81% 36.67%, 2.74% 33.33%, 3.97% 30.0%, 2.63% 26.67%, 4.23% 23.33%, 2.7% 20.0%, 3.74% 16.67%, 4.32% 13.33%, 2.75% 10.0%, 4.71% 6.67%, 3.01% 3.33%);transform:translate3d(112vw,0,0);filter:drop-shadow(-16px 0 20px rgba(21,19,17,.24)) drop-shadow(-2px 0 0 #fff);will-change:transform}
+.tear-transition.run .tear-sheet{animation:tearWipe .82s cubic-bezier(.58,.04,.25,1) both}
+@keyframes tearWipe{0%{transform:translate3d(112vw,0,0)}46%{transform:translate3d(-13vw,0,0)}56%{transform:translate3d(-13vw,0,0)}100%{transform:translate3d(-128vw,0,0)}}
+@media print{.tear-transition{display:none!important}}
 .fade-in{animation:uiFadeIn .5s ease both}
 @keyframes uiFadeIn{from{opacity:0}to{opacity:1}}
 body.cover-open .marquee .track,body.auth-pending .marquee .track,.marquee .track.marquee-paused{animation-play-state:paused}
 .about-panel{opacity:0;transition:transform .55s cubic-bezier(.65,0,.25,1),opacity .32s ease,visibility .55s}
 .about-panel.open{opacity:1}
+
 
 /* AUTH_CSS_START */
 /* ============ AUTH (login gate) ============ */
@@ -1797,20 +1803,24 @@ body.auth-ok .acct-chip{display:flex}
 })();
 </script>
 <style>@media (max-width:980px){.cover-screen{padding:16px}.cs-wrap{width:100%;padding:0 18px}.cs-kicker{margin-bottom:20px}.cs-title{font-size:clamp(30px,7.2vw,58px);margin-top:4px}.cs-sub{font-size:14.5px;max-width:100%}.cs-actions{gap:12px}.cs-btn{flex:1 1 100%;justify-content:center}.cs-green,.cs-kraft{display:none}.cs-wrap,.cs-title,.cs-sub{max-width:100%;min-width:0}.cs-title{font-size:clamp(27px,6.8vw,44px);white-space:normal}.cs-title span{white-space:normal}.cs-sub{overflow-wrap:break-word}.cs-wrap{box-sizing:border-box}}</style>
+<div class="tear-transition" id="tear-transition" aria-hidden="true"><div class="tear-sheet"></div></div>
 <script>
 (function(){
-  var sel = "button, .btn, .cs-btn, .cs-link, .auth-btn, .auth-tab, .acct-chip, [role='button']";
-  function fade(e){
+  var sel = "button, .btn, .cs-btn, .cs-link, .acct-chip, [role='button']";
+  var layer = document.getElementById("tear-transition");
+  if(!layer) return;
+  var pointerAt = 0, timer = null;
+  function fire(e){
     var el = e.target && e.target.closest ? e.target.closest(sel) : null;
     if(!el || el.disabled) return;
-    if(el.classList.contains("btn-fade")) return;
-    el.classList.remove("btn-fade");
-    void el.offsetWidth;
-    el.classList.add("btn-fade");
-    setTimeout(function(){ el.classList.remove("btn-fade"); }, 600);
+    layer.classList.remove("run");
+    void layer.offsetWidth;
+    layer.classList.add("run");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ layer.classList.remove("run"); }, 950);
   }
-  document.addEventListener("pointerdown", fade, true);
-  document.addEventListener("click", fade, true);
+  document.addEventListener("pointerdown", function(e){ if(e.button !== undefined && e.button !== 0) return; pointerAt = performance.now(); fire(e); }, true);
+  document.addEventListener("click", function(e){ if(e.button !== undefined && e.button !== 0) return; if(performance.now() - pointerAt < 900) return; fire(e); }, true);
 })();
 </script>
 <script>
@@ -2050,12 +2060,6 @@ body.auth-ok .acct-chip{display:flex}
     if ($("authEmailForm")) $("authEmailForm").hidden = name !== "email";
     if ($("authPhoneForm")) $("authPhoneForm").hidden = name !== "phone";
     if ($("authRecoveryForm")) $("authRecoveryForm").hidden = true;
-    var shown = name === "email" ? $("authEmailForm") : (name === "phone" ? $("authPhoneForm") : null);
-    if (shown) {
-      shown.classList.remove("fade-in");
-      void shown.offsetWidth;
-      shown.classList.add("fade-in");
-    }
     setMsg("");
   }
 
