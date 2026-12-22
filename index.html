@@ -503,11 +503,20 @@ body.entered #btnHome{display:block}
 
 /* ===== PERF + FADE ===== */
 /* ===== PAPER TEAR TRANSITION ===== */
-.tear-transition{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;visibility:hidden}
+.tear-transition{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;visibility:hidden;contain:strict;--tp:polygon(0% 0%, 100% 0%, 100.00% 90.16%, 97.06% 90.19%, 94.12% 92.96%, 91.18% 93.40%, 88.24% 93.44%, 85.29% 95.06%, 82.35% 94.88%, 79.41% 92.33%, 76.47% 91.57%, 73.53% 91.61%, 70.59% 90.90%, 67.65% 90.86%, 64.71% 95.36%, 61.76% 95.48%, 58.82% 94.17%, 55.88% 94.48%, 52.94% 94.26%, 50.00% 89.78%, 47.06% 89.65%, 44.12% 92.59%, 41.18% 92.67%, 38.24% 92.71%, 35.29% 95.76%, 32.35% 95.11%, 29.41% 92.07%, 26.47% 91.67%, 23.53% 91.63%, 20.59% 90.45%, 17.65% 89.77%, 14.71% 92.89%, 11.76% 95.17%, 8.82% 93.89%, 5.88% 94.63%, 2.94% 93.81%, 0.00% 92.17%);--bp:polygon(0.00% 6.45%, 2.94% 8.10%, 5.88% 8.92%, 8.82% 8.18%, 11.76% 9.45%, 14.71% 7.18%, 17.65% 4.06%, 20.59% 4.74%, 23.53% 5.91%, 26.47% 5.96%, 29.41% 6.36%, 32.35% 9.40%, 35.29% 10.05%, 38.24% 6.99%, 41.18% 6.95%, 44.12% 6.87%, 47.06% 3.93%, 50.00% 4.06%, 52.94% 8.55%, 55.88% 8.76%, 58.82% 8.46%, 61.76% 9.77%, 64.71% 9.65%, 67.65% 5.15%, 70.59% 5.18%, 73.53% 5.89%, 76.47% 5.85%, 79.41% 6.61%, 82.35% 9.17%, 85.29% 9.35%, 88.24% 7.73%, 91.18% 7.69%, 94.12% 7.25%, 97.06% 4.48%, 100.00% 4.44%, 100% 100%, 0% 100%)}
 .tear-transition.run{visibility:visible}
-.tear-sheet{position:absolute;top:-5vh;left:-15vw;width:130vw;height:110vh;background-color:#f3eddd;background-image:linear-gradient(90deg,rgba(255,255,255,.95) 0,rgba(255,255,255,.95) 1.6%,rgba(255,255,255,0) 1.6%),radial-gradient(circle at 22% 18%,rgba(255,255,255,.55),transparent 34%),repeating-linear-gradient(118deg,rgba(21,19,17,.035) 0 1px,transparent 1px 7px),repeating-linear-gradient(72deg,rgba(21,19,17,.022) 0 1px,transparent 1px 11px);clip-path:polygon(4.2% 0%, 100% 0%, 96.63% 3.85%, 95.28% 7.69%, 95.27% 11.54%, 95.68% 15.38%, 97.01% 19.23%, 96.3% 23.08%, 95.98% 26.92%, 96.74% 30.77%, 96.37% 34.62%, 95.94% 38.46%, 97.32% 42.31%, 97.06% 46.15%, 95.78% 50.0%, 96.71% 53.85%, 96.57% 57.69%, 97.55% 61.54%, 97.14% 65.38%, 95.91% 69.23%, 97.84% 73.08%, 95.43% 76.92%, 96.27% 80.77%, 97.22% 84.62%, 95.53% 88.46%, 96.47% 92.31%, 95.21% 96.15%, 96.5% 100.0%, 4.2% 100%, 4.48% 96.67%, 3.11% 93.33%, 5.27% 90.0%, 3.55% 86.67%, 2.9% 83.33%, 2.99% 80.0%, 3.48% 76.67%, 5.42% 73.33%, 2.66% 70.0%, 5.82% 66.67%, 3.85% 63.33%, 4.46% 60.0%, 5.72% 56.67%, 4.63% 53.33%, 3.26% 50.0%, 2.92% 46.67%, 5.31% 43.33%, 3.94% 40.0%, 2.81% 36.67%, 2.74% 33.33%, 3.97% 30.0%, 2.63% 26.67%, 4.23% 23.33%, 2.7% 20.0%, 3.74% 16.67%, 4.32% 13.33%, 2.75% 10.0%, 4.71% 6.67%, 3.01% 3.33%);transform:translate3d(112vw,0,0);filter:drop-shadow(-16px 0 20px rgba(21,19,17,.24)) drop-shadow(-2px 0 0 #fff);will-change:transform}
-.tear-transition.run .tear-sheet{animation:tearWipe .82s cubic-bezier(.58,.04,.25,1) both}
-@keyframes tearWipe{0%{transform:translate3d(112vw,0,0)}46%{transform:translate3d(-13vw,0,0)}56%{transform:translate3d(-13vw,0,0)}100%{transform:translate3d(-128vw,0,0)}}
+.tear-half{position:absolute;left:-3vw;width:106vw;height:56vh;will-change:transform;backface-visibility:hidden}
+.tear-bottom{bottom:0;transform:translate3d(0,0,0)}
+.tear-top{top:0;transform:translate3d(0,0,0)}
+.tear-bottom-paper,.tear-bottom-shade{position:absolute;inset:0;clip-path:var(--bp)}
+.tear-top-paper,.tear-top-shade{position:absolute;inset:0;clip-path:var(--tp)}
+.tear-bottom-shade{background:rgba(21,19,17,.16);transform:translate3d(0,-1.2vh,0)}
+.tear-top-shade{background:rgba(21,19,17,.16);transform:translate3d(0,1.2vh,0)}
+.tear-bottom-paper,.tear-top-paper{background-color:#f3eddd;background-image:linear-gradient(90deg,rgba(255,255,255,.9) 0,rgba(255,255,255,.9) 1.3%,rgba(255,255,255,0) 1.3%),radial-gradient(circle at 22% 18%,rgba(255,255,255,.55),transparent 36%),repeating-linear-gradient(118deg,rgba(21,19,17,.035) 0 1px,transparent 1px 7px),repeating-linear-gradient(72deg,rgba(21,19,17,.022) 0 1px,transparent 1px 11px)}
+.tear-transition.run .tear-top{animation:tearUp 1.05s cubic-bezier(.34,.02,.2,1) both}
+.tear-transition.run .tear-bottom{animation:tearDown 1.05s cubic-bezier(.34,.02,.2,1) both}
+@keyframes tearUp{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-60vh,0)}}
+@keyframes tearDown{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,60vh,0)}}
 @media print{.tear-transition{display:none!important}}
 .fade-in{animation:uiFadeIn .5s ease both}
 @keyframes uiFadeIn{from{opacity:0}to{opacity:1}}
@@ -1803,7 +1812,7 @@ body.auth-ok .acct-chip{display:flex}
 })();
 </script>
 <style>@media (max-width:980px){.cover-screen{padding:16px}.cs-wrap{width:100%;padding:0 18px}.cs-kicker{margin-bottom:20px}.cs-title{font-size:clamp(30px,7.2vw,58px);margin-top:4px}.cs-sub{font-size:14.5px;max-width:100%}.cs-actions{gap:12px}.cs-btn{flex:1 1 100%;justify-content:center}.cs-green,.cs-kraft{display:none}.cs-wrap,.cs-title,.cs-sub{max-width:100%;min-width:0}.cs-title{font-size:clamp(27px,6.8vw,44px);white-space:normal}.cs-title span{white-space:normal}.cs-sub{overflow-wrap:break-word}.cs-wrap{box-sizing:border-box}}</style>
-<div class="tear-transition" id="tear-transition" aria-hidden="true"><div class="tear-sheet"></div></div>
+<div class="tear-transition" id="tear-transition" aria-hidden="true"><div class="tear-half tear-bottom"><div class="tear-bottom-shade"></div><div class="tear-bottom-paper"></div></div><div class="tear-half tear-top"><div class="tear-top-shade"></div><div class="tear-top-paper"></div></div></div>
 <script>
 (function(){
   var sel = "button, .btn, .cs-btn, .cs-link, .acct-chip, [role='button']";
@@ -1813,11 +1822,10 @@ body.auth-ok .acct-chip{display:flex}
   function fire(e){
     var el = e.target && e.target.closest ? e.target.closest(sel) : null;
     if(!el || el.disabled) return;
-    layer.classList.remove("run");
-    void layer.offsetWidth;
+    if(layer.classList.contains("run")) return;
     layer.classList.add("run");
     clearTimeout(timer);
-    timer = setTimeout(function(){ layer.classList.remove("run"); }, 950);
+    timer = setTimeout(function(){ layer.classList.remove("run"); }, 1120);
   }
   document.addEventListener("pointerdown", function(e){ if(e.button !== undefined && e.button !== 0) return; pointerAt = performance.now(); fire(e); }, true);
   document.addEventListener("click", function(e){ if(e.button !== undefined && e.button !== 0) return; if(performance.now() - pointerAt < 900) return; fire(e); }, true);
