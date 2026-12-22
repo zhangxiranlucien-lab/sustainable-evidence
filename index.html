@@ -580,14 +580,13 @@ body.auth-ok .acct-chip{display:flex}
 /* AUTH_CSS_END */
 
 /* ===== PERF + FADE ===== */
-.btn-fade{animation:btnFade .26s ease}
-@keyframes btnFade{0%{opacity:1}30%{opacity:.55}100%{opacity:1}}
-.fade-in{animation:uiFadeIn .34s ease both}
+.btn-fade{animation:btnFade .38s ease both}
+@keyframes btnFade{0%{opacity:1}35%{opacity:.35}100%{opacity:1}}
+.fade-in{animation:uiFadeIn .5s ease both}
 @keyframes uiFadeIn{from{opacity:0}to{opacity:1}}
 body.cover-open .marquee .track,body.auth-pending .marquee .track{animation-play-state:paused}
 .about-panel{opacity:0;transition:transform .55s cubic-bezier(.65,0,.25,1),opacity .32s ease,visibility .55s}
 .about-panel.open{opacity:1}
-@media (prefers-reduced-motion: reduce){.btn-fade,.fade-in{animation:none!important}}
 </style>
 </head>
 <body class="auth-pending cover-open">
@@ -2273,7 +2272,7 @@ body.cover-open .marquee .track,body.auth-pending .marquee .track{animation-play
     el.classList.remove("btn-fade");
     void el.offsetWidth;
     el.classList.add("btn-fade");
-    setTimeout(function(){ el.classList.remove("btn-fade"); }, 320);
+    setTimeout(function(){ el.classList.remove("btn-fade"); }, 450);
   }, true);
 })();
 </script>
