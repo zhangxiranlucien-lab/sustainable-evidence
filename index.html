@@ -843,9 +843,9 @@ body.auth-ok .acct-chip{display:flex}
       <div class="chap"><span class="num">06</span><div><h2>平台功能与后续规划</h2><span class="en">&nbsp;</span></div><span class="rule"></span><span class="tag">现在与下一步</span></div>
       <div class="modgrid">
         <div class="modcard"><span class="modchip ok">已实现</span><h4>资料上传与整理</h4><div class="modbody"><b>现在</b> 上传文件、自动识别指标、整理证据材料<br><b>下一步</b> 识别 PDF/图片、批量导入表格、对接 ERP/PLM、按角色填写</div></div>
-        <div class="modcard"><span class="modchip ok">已实现</span><h4>证据与检查</h4><div class="modbody"><b>现在</b> 检查编号格式、证据分级 A/B/C/D<br><b>下一步</b> 联网核对官方数据库、回查检测报告、专家复核、供应链逐级取证</div></div>
+        <div class="modcard"><span class="modchip ok">已实现</span><h4>证据与检查</h4><div class="modbody"><b>现在</b> 检查编号格式、证据分级 A/B/C/D<br><b>下一步</b> 联网核对官方数据库、回查检测报告、独立复核、供应链逐级取证</div></div>
         <div class="modcard"><span class="modchip ok">已实现</span><h4>法规对照</h4><div class="modbody"><b>现在</b> 六项法规、生效时间、自动推导<br><b>下一步</b> 各国落地规则、产品档案字段、订阅更新与版本发布</div></div>
-        <div class="modcard"><span class="modchip ok">已实现</span><h4>评分与校准</h4><div class="modbody"><b>现在</b> 五项评分、证据折算、1—4 级成熟度<br><b>下一步</b> 分品类权重模板、专家校准、行业基准、可解释报告</div></div>
+        <div class="modcard"><span class="modchip ok">已实现</span><h4>评分与校准</h4><div class="modbody"><b>现在</b> 五项评分、证据折算、1—4 级成熟度<br><b>下一步</b> 分品类权重模板、方法复核、行业基准、可解释报告</div></div>
         <div class="modcard"><span class="modchip ok">已实现</span><h4>报告与协作</h4><div class="modbody"><b>现在</b> PDF 评估报告、产品档案 JSON 导出<br><b>下一步</b> 账号与项目、供应商任务、审批流程、品牌定制、多语言</div></div>
         <div class="modcard"><span class="modchip plan">计划中</span><h4>收费与安全</h4><div class="modbody"><b>下一步</b> 订阅收费、数据加密与分级、操作日志、数据协议、免责条款、安全认证</div></div>
       </div>
@@ -952,14 +952,14 @@ body.auth-ok .acct-chip{display:flex}
   var DIMS = [
     {key:"material",     name:"材料", sub:"成分 / 产地 / 证书", w:1.15, expo:1.0},
     {key:"production",   name:"生产", sub:"工厂/用水/废水", w:1.10, expo:1.0},
-    {key:"use",          name:"使用", sub:"耐穿/维修/回收", w:0.85, expo:0.6},
-    {key:"communication",name:"传播", sub:"宣传语 / 数字 / 背书", w:1.00, expo:0.8},
-    {key:"compliance",   name:"合规", sub:"注册 / 产品档案 / 宣传语", w:1.35, expo:1.2}
+    {key:"use",          name:"使用", sub:"耐穿/维修/回收", w:0.90, expo:0.6},
+    {key:"communication",name:"传播", sub:"宣传语 / 数字 / 背书", w:1.00, expo:0.85},
+    {key:"compliance",   name:"合规", sub:"注册 / 产品档案 / 宣传语", w:1.15, expo:1.15}
   ];
 
   var REGS = [
     {key:"espr",   name:"欧盟生态设计法规（ESPR）",    sub:"产品全生命周期要求",        when:"已生效，分阶段执行",             w:1.0},
-    {key:"dpp",    name:"产品数字档案（DPP）",          sub:"产品信息电子档案",          when:"预计 2027Q4 立法，约 2029 适用", w:0.8},
+    {key:"dpp",    name:"产品数字档案（DPP）",          sub:"产品信息电子档案",          when:"预计 2027Q4 立法，约 2029 适用", w:0.7},
     {key:"ecgtd",  name:"欧盟反漂绿规则（ECGTD）",      sub:"禁止空泛环保说法，商家负责举证", when:"2026-09-27 起适用",              w:1.0},
     {key:"epr",    name:"生产者回收责任（EPR）",        sub:"法国 Refashion 注册",       when:"在法国销售即适用",               w:0.9},
     {key:"destroy",name:"未售纺织品销毁禁令",          sub:"生态设计法规第 6 条",        when:"大型企业 2026-07-19",           w:0.9},
@@ -1190,7 +1190,7 @@ body.auth-ok .acct-chip{display:flex}
         '<div><p class="mono">五个方面的权重（越大越重要）</p><table class="tbl"><thead><tr><th>方面</th><th>权重</th><th>重要度</th></tr></thead><tbody>'+dimRows+'</tbody></table></div>'+
         '<div><p class="mono">六项法规的权重</p><table class="tbl"><thead><tr><th>法规</th><th>权重</th><th>适用时间</th></tr></thead><tbody>'+regRows+'</tbody></table></div>'+
         '<div><p class="mono">证据可信度</p><table class="tbl"><thead><tr><th>等级</th><th>系数</th><th>含义</th></tr></thead><tbody>'+gradeRows+'</tbody></table></div>'+
-        '<div><p class="mono">说明</p><p>以上权重是作者先设定的初值，之后会请 3—5 位服装、外贸、合规与学界专家校准。本页面只做自我检查，不能代替官方合规认证。</p></div>'+
+        '<div><p class="mono">说明</p><p>以上权重由作者依据法规适用性、对产品的直接影响和证据可获得性设定，并通过等权对照、敏感性分析和随机权重检验说明稳健性。本页面只做自我检查，不能代替官方合规认证。</p></div>'+
       '</div>';
   }
 
