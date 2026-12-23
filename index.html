@@ -1839,8 +1839,11 @@ body.auth-ok .acct-chip{display:flex}
     if(!el || el.disabled) return;
     if(el.closest("#auth-screen")) return;
     if(el.closest(".actions")) return;
-    if(window.__tear3d){ if(window.__tear3d.isPlaying && window.__tear3d.isPlaying()) return; if(window.__tear3d.play && window.__tear3d.play()) return; }
-    if(layer.classList.contains("run")) return;
+    if(window.__tear3d && window.__tear3d.play){ if(window.__tear3d.play()) return; }
+    if(layer.classList.contains("run")){
+      layer.classList.remove("run");
+      void layer.offsetWidth;
+    }
     layer.classList.add("run");
     clearTimeout(timer);
     timer = setTimeout(function(){ layer.classList.remove("run"); }, 1880);
@@ -2708,7 +2711,8 @@ body.auth-ok .acct-chip{display:flex}
     else { finish(); }
   }
   function play(){
-    if(animating || !texReady) return false;
+    if(!texReady) return false;
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
     setupSize();
     animating = true;
     t0 = performance.now();
