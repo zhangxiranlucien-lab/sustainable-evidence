@@ -49,9 +49,9 @@ body{
 }
 .hero h1{
   font-family:var(--sans);font-size:clamp(42px,6.4vw,86px);line-height:.94;letter-spacing:-.02em;
-  margin:24px 0 18px;text-transform:uppercase;
+  margin:40px 0 18px;text-transform:uppercase;
 }
-.hero h1 .w1{display:inline-block;background:var(--ink);color:var(--paper);padding:2px 14px 6px;transform:rotate(-1.4deg);box-shadow:7px 7px 0 var(--pink)}
+.hero h1 .w1{display:inline-block;background:var(--ink);color:var(--paper);padding:10px 14px 6px;transform:rotate(-1.4deg);box-shadow:7px 7px 0 var(--pink)}
 .hero h1 .w2{display:inline-block;margin-top:10px;color:var(--ink);text-shadow:5px 5px 0 rgba(21,19,17,.10)}
 .hero h1 .w2 em{font-style:normal;background:var(--pink);color:#fff;padding:0 14px 4px;display:inline-block;transform:rotate(1deg);box-shadow:5px 5px 0 var(--ink)}
 .marquee{
@@ -422,7 +422,7 @@ body.cover-open{overflow:hidden;height:100vh}
 .cs-wrap{position:relative;z-index:2;width:min(1180px,92vw);display:grid;grid-template-columns:1.08fr .92fr;gap:46px;align-items:center}
 .cs-kicker{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;border:2px solid var(--ink);padding:5px 10px;background:#fff;transform:rotate(-.5deg)}
 .cs-title{font-family:var(--sans);font-size:clamp(40px,5.4vw,76px);line-height:.98;letter-spacing:-.02em;margin:20px 0 22px}
-.cs-title .blk{display:inline-block;background:var(--ink);color:#fff;padding:2px 14px;transform:rotate(-1deg);box-shadow:9px 9px 0 var(--pink)}
+.cs-title .blk{display:inline-block;background:var(--ink);color:#fff;padding:10px 14px 2px;transform:rotate(-1deg);box-shadow:9px 9px 0 var(--pink)}
 .cs-title em{font-style:normal;background:var(--pink);color:#fff;padding:0 12px;box-shadow:7px 7px 0 var(--ink)}
 .cs-sub{max-width:560px;font-size:15px;line-height:1.9;color:#3f3a31;margin:0;background:rgba(251,246,233,.86);padding:12px 14px;border-left:4px solid var(--ink)}
 .cs-actions{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
@@ -476,6 +476,7 @@ body.cover-open{overflow:hidden;height:100vh}
 /* ============ 进入动画 ============ */
 @keyframes appRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 body.entered .hero,body.entered .wrap{animation:appRise .7s .08s both}
+body.instant-enter .hero,body.instant-enter .wrap{animation:none!important}
 #btnHome{position:fixed;left:18px;bottom:18px;z-index:80;font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:8px 12px;border:2px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;display:none}
 body.entered #btnHome{display:block}
 @media print{body.entered #btnHome{display:none!important}}
@@ -607,6 +608,7 @@ body.auth-ok .acct-chip{display:flex}
 
 /* AUTH_CSS_END */
 </style>
+<style id="form-bold">body,body *{font-weight:700!important}body input::placeholder,body textarea::placeholder{font-weight:700!important}body option,body optgroup{font-weight:700!important}body .auth-title,body .auth-h2{font-weight:900!important}</style>
 </head>
 <body class="auth-pending cover-open">
 <!-- AUTH_UI_START -->
@@ -671,8 +673,7 @@ body.auth-ok .acct-chip{display:flex}
       <button class="auth-oauth google" id="authGoogle" type="button"><span class="ic">G</span><span>使用 Google 登录</span><span class="prov-tag" id="authGoogleTag" hidden>待开通</span></button>
       <button class="auth-oauth wechat" id="authWechat" type="button"><span class="ic">微</span><span>微信扫码登录</span><span class="prov-tag" id="authWechatTag" hidden>待开通</span></button>
       <p class="auth-msg" id="authMsg" role="status" aria-live="polite"></p>
-      <p class="auth-note">登录即表示你同意本平台的使用说明。本工具用于演示与自检，不构成法律或合规认证意见。</p>
-    </div>
+          </div>
   </div>
 </div>
 <!-- AUTH_UI_END -->
@@ -690,9 +691,9 @@ body.auth-ok .acct-chip{display:flex}
   <div class="cs-kraft" aria-hidden="true"></div>
   <div class="cs-wrap">
     <div class="cs-left">
-      <div class="cs-kicker">欧盟标准 · 可持续评估平台</div>
+      
       <h1 class="cs-title"><span class="blk">欧盟标准 ·</span><br><span class="blk"><em>可持续</em>评估平台</span></h1>
-      <p class="cs-sub">上传环保报告、认证证书、原料产地、加工工艺、废水和废料数据，系统自动整理、检查分级，对照欧盟法规打分，生成一份可以直接照着改的评估报告。</p>
+      
       <div class="cs-actions">
         <button class="cs-btn primary" id="btnEnter" type="button">进入平台<span>→</span></button>
         <button class="cs-btn" id="btnAbout" type="button">功能介绍与平台介绍</button>
@@ -714,7 +715,7 @@ body.auth-ok .acct-chip{display:flex}
       <div>
         <div class="cs-kicker">平台介绍</div>
         <h2>功能与平台介绍</h2>
-        <p>一个帮助中国时尚品牌自查欧盟法规要求的小工具。它不能代替正式审计，只帮你看清三件事：证据够不够、宣传语能不能用、故事讲给谁听。</p>
+        <p>一个帮助中国时尚品牌自查欧盟法规要求的小工具，帮你看清三件事：证据够不够、宣传语能不能用、故事讲给谁听。</p>
       </div>
       <button class="about-x" id="btnAboutBack" type="button" aria-label="返回首页">✕</button>
     </div>
@@ -743,10 +744,10 @@ body.auth-ok .acct-chip{display:flex}
   <div class="paint-kraft" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-main">
-      <div class="kicker">欧盟标准 · 可持续评估平台</div>
+      
       <h1><span class="w1">欧盟标准 ·</span><br><span class="w2"><em>可持续</em>评估平台</span></h1>
       <div class="marquee" aria-hidden="true"><div class="track">RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ RE-USE ✂ RE-CYCLE ✂ RE-WEAR ✂ RE-PEAT ✂ </div></div>
-      <p class="sub">上传环保报告、认证证书、原料产地、加工工艺、废水和废料数据，系统自动整理、检查分级，对照欧盟法规打分，生成一份可以直接照着改的评估报告。</p>
+      
     </div>
     <aside class="hero-side" aria-hidden="true"><div class="photo-cut pc1"><img src="assets/img_d0c2895f.jpg" alt="可持续时尚拼贴"></div>
       <div class="tape-l"></div>
@@ -871,7 +872,7 @@ body.auth-ok .acct-chip{display:flex}
         <div class="modcard"><span class="modchip ok">已实现</span><h4>法规对照</h4><div class="modbody"><b>现在</b> 六项法规、生效时间、自动推导<br><b>下一步</b> 各国落地规则、产品档案字段、订阅更新与版本发布</div></div>
         <div class="modcard"><span class="modchip ok">已实现</span><h4>评分与校准</h4><div class="modbody"><b>现在</b> 五项评分、证据折算、1—4 级成熟度<br><b>下一步</b> 分品类权重模板、方法复核、行业基准、可解释报告</div></div>
         <div class="modcard"><span class="modchip ok">已实现</span><h4>报告与协作</h4><div class="modbody"><b>现在</b> PDF 评估报告、产品档案 JSON 导出<br><b>下一步</b> 账号与项目、供应商任务、审批流程、品牌定制、多语言</div></div>
-        <div class="modcard"><span class="modchip plan">计划中</span><h4>收费与安全</h4><div class="modbody"><b>下一步</b> 订阅收费、数据加密与分级、操作日志、数据协议、免责条款、安全认证</div></div>
+        <div class="modcard"><span class="modchip plan">计划中</span><h4>收费与安全</h4><div class="modbody"><b>下一步</b> 订阅收费、数据加密与分级、操作日志、数据协议、安全认证</div></div>
       </div>
     </section>
 
@@ -882,16 +883,15 @@ body.auth-ok .acct-chip{display:flex}
 
     <div class="actions">
       <button type="button" class="btn primary" id="btnRun">生成评估报告</button>
-      <button type="button" class="btn" id="btnDemoA">演示样例（虚构）· 之禾</button>
-      <button type="button" class="btn" id="btnDemoB">演示样例（虚构）· UMA WANG</button>
+      <button type="button" class="btn" id="btnDemoA">示例数据 · 之禾</button>
+      <button type="button" class="btn" id="btnDemoB">示例数据 · UMA WANG</button>
       <button type="button" class="btn ghost" id="btnReset">清空</button>
       <button type="button" class="btn ghost" id="btnPdf">导出 PDF</button>
       <button type="button" class="btn ghost" id="btnDpp">导出数据文件（JSON）</button>
     </div>
   </form>
 
-  <div class="demo-warn hidden" id="demoWarn" style="background:#FFF3F8;border:1px dashed #E8217E;color:#9C164F;font-weight:700;padding:10px 14px;margin:14px 0;font-size:14px;line-height:1.6">演示样例中的品牌信息仅部分来自公开资料，认证编号、能耗水耗、宣传语与分数等均为虚构占位，仅用于展示操作流程，不代表任何品牌的真实数据或评估结论。</div>
-
+  
   <section id="report" class="hidden">
     <div class="cover">
       <div class="cover-kicker">可持续评估平台 · 2026</div>
@@ -911,7 +911,7 @@ body.auth-ok .acct-chip{display:flex}
       <div class="scorebox"><div class="k">顾客匹配度</div><div class="v" id="vFit">0</div><div class="m">按顾客在意程度加权</div></div>
       <div class="scorebox"><div class="k">综合得分</div><div class="v" id="vSph">0</div><div class="m">0.35 法规 + 0.35 定位 + 0.30 顾客</div></div>
     </div>
-    <p class="modelnote">资料完整度（辅助项）：<span id="vCompleteness">0</span>% · 模型：可持续定位评估模型 · 结果仅用于教学演示，不能代替正式合规认证</p>
+    <p class="modelnote">资料完整度（辅助项）：<span id="vCompleteness">0</span>% · 模型：可持续定位评估模型</p>
 
     <div class="rep-sec">
       <h3>评分说明 · 可持续定位评估模型</h3>
@@ -1214,7 +1214,7 @@ body.auth-ok .acct-chip{display:flex}
         '<div><p class="mono">五个方面的权重（越大越重要）</p><table class="tbl"><thead><tr><th>方面</th><th>权重</th><th>重要度</th></tr></thead><tbody>'+dimRows+'</tbody></table></div>'+
         '<div><p class="mono">六项法规的权重</p><table class="tbl"><thead><tr><th>法规</th><th>权重</th><th>适用时间</th></tr></thead><tbody>'+regRows+'</tbody></table></div>'+
         '<div><p class="mono">证据可信度</p><table class="tbl"><thead><tr><th>等级</th><th>系数</th><th>含义</th></tr></thead><tbody>'+gradeRows+'</tbody></table></div>'+
-        '<div><p class="mono">说明</p><p>以上权重由作者依据法规适用性、对产品的直接影响和证据可获得性设定，并通过等权对照、敏感性分析和随机权重检验说明稳健性。本页面只做自我检查，不能代替官方合规认证。</p></div>'+
+        '<div><p class="mono">说明</p><p>以上权重由作者依据法规适用性、对产品的直接影响和证据可获得性设定，并通过等权对照、敏感性分析和随机权重检验说明稳健性。</p></div>'+
       '</div>';
   }
 
@@ -1310,7 +1310,7 @@ body.auth-ok .acct-chip{display:flex}
       '.rcol li{margin-bottom:1.6mm}'+
       '@media print{.page{break-after:page}.page:last-child{break-after:auto}}';
     var p1 = '<div class="page">'+
-      '<div class="top"><span class="mast">欧盟标准 · 可持续评估平台</span><span class="tag">'+(d.demo?"演示样例 · 虚构数据":"可持续定位评估报告")+'</span></div>'+
+      '<div class="top"><span class="mast">欧盟标准 · 可持续评估平台</span><span class="tag">'+'可持续定位评估报告'+'</span></div>'+
       '<div class="rule"></div>'+
       '<div class="hero"><div class="kicker">评估对象</div><h1>'+escPdf(d.brand)+'</h1>'+
       '<div class="meta">'+escPdf(d.cat)+' · '+escPdf(d.sku)+'<br>报告期：'+escPdf(d.period)+' · 目标市场：'+escPdf(d.market)+' · 评估日期：'+escPdf(d.date)+'</div></div>'+
@@ -1320,7 +1320,7 @@ body.auth-ok .acct-chip{display:flex}
       '<div class="verdict">'+verdict+'</div>'+
       '<div class="sec"><span class="no">01</span><h2>优先改进的三件事</h2><span class="line"></span></div>'+
       '<ol class="prio">'+prioRows+'</ol>'+
-      '<div class="foot">本报告由原型工具即时生成，数据来自填写内容与公开信息，仅用于教学演示与自我检查，不构成法律意见或合规认证。审核签字：________　日期：________</div></div>';
+      '<div class="foot">本报告由原型工具即时生成，数据来自填写内容与公开信息。审核签字：________　日期：________</div></div>';
     var p2 = '<div class="page">'+
       '<div class="pghead"><span class="b">'+escPdf(d.brand)+' · 可持续定位评估</span><span>欧盟标准 · 可持续评估平台</span></div>'+
       '<div class="sec"><span class="no">02</span><h2>五个方面：证据与顾客需求</h2><span class="line"></span></div>'+
@@ -1330,7 +1330,7 @@ body.auth-ok .acct-chip{display:flex}
       '<table><thead><tr><th>法规</th><th>适用时间</th><th>状态</th></tr></thead><tbody>'+regRows+'</tbody></table>'+
       '<div class="sec" style="margin-top:7mm"><span class="no">04</span><h2>12 个月改进路线图</h2><span class="line"></span></div>'+
       '<div class="road">'+roadCol("0—3 个月 · 先补急项", d.road.a)+roadCol("3—6 个月 · 补证据", d.road.b)+roadCol("6—12 个月 · 讲好故事", d.road.c)+'</div>'+
-      '<div class="foot">证据等级：A 证书 / B 检测 / C 自述 / D 存疑 / P 扣分。评分仅为自我检查参考，不代替正式合规认证。</div></div>';
+      '<div class="foot">证据等级：A 证书 / B 检测 / C 自述 / D 存疑 / P 扣分。</div></div>';
     return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>评估报告 · '+escPdf(d.brand)+'</title><style>'+css+'</style></head><body>'+p1+p2+'</body></html>';
   }
 
@@ -1514,7 +1514,6 @@ body.auth-ok .acct-chip{display:flex}
 
   function demoA(){
     state.demo = true;
-    if(q("demoWarn")) q("demoWarn").classList.remove("hidden");
     q("brandName").value = "ICICLE 之禾";
     q("brandCat").value = "女装 / 男装";
     q("sku").value = "2026 春夏羊毛系列";
@@ -1549,7 +1548,6 @@ body.auth-ok .acct-chip{display:flex}
 
   function demoB(){
     state.demo = true;
-    if(q("demoWarn")) q("demoWarn").classList.remove("hidden");
     q("brandName").value = "UMA WANG";
     q("brandCat").value = "女装 / 男装";
     q("sku").value = "2026 秋冬系列";
@@ -1596,7 +1594,6 @@ body.auth-ok .acct-chip{display:flex}
     updateCertChips();
     setCust({sens:6, price:6, legit:5});
     state.demo = false;
-    if(q("demoWarn")) q("demoWarn").classList.add("hidden");
   }
 
 
@@ -1696,8 +1693,8 @@ body.auth-ok .acct-chip{display:flex}
     q("btnClaims").addEventListener("click", genClaims);
     q("btnDpp").addEventListener("click", exportDpp);
     q("btnRun").addEventListener("click", function(){ addLog("生成评估报告"); });
-    q("btnDemoA").addEventListener("click", function(){ addLog("载入演示样例（虚构数据）：ICICLE 之禾"); });
-    q("btnDemoB").addEventListener("click", function(){ addLog("载入演示样例（虚构数据）：UMA WANG"); });
+    q("btnDemoA").addEventListener("click", function(){ addLog("载入示例数据：ICICLE 之禾"); });
+    q("btnDemoB").addEventListener("click", function(){ addLog("载入示例数据：UMA WANG"); });
     q("btnReset").addEventListener("click", function(){ addLog("清空表单"); q("claimOut").classList.add("hidden"); });
     q("btnPdf").addEventListener("click", function(){ addLog("尝试导出 PDF"); });
     addLog("页面已打开（演示模式，数据只在本机）");
@@ -1782,10 +1779,17 @@ body.auth-ok .acct-chip{display:flex}
 
   function enterApp() {
     if (body.classList.contains("entered")) return;
+    if (window.__tear3d && window.__tear3d.ready) {
+      body.classList.add("instant-enter");
+      finishEnter();
+      return;
+    }
     cover.classList.add("exit");
     cover.addEventListener("transitionend", finishEnter, { once: true });
     setTimeout(finishEnter, 1200);
   }
+
+  window.__enterApp = enterApp;
 
   function openAbout() {
     about.classList.add("open");
@@ -1800,7 +1804,7 @@ body.auth-ok .acct-chip{display:flex}
   function backToCover() {
     cover.style.display = "flex";
     cover.classList.remove("exit");
-    body.classList.remove("entered", "cover-open");
+    body.classList.remove("entered", "cover-open", "instant-enter");
     void cover.offsetWidth;
     body.classList.add("cover-open");
     window.scrollTo(0, 0);
@@ -1833,6 +1837,7 @@ body.auth-ok .acct-chip{display:flex}
   function fire(e){
     var el = e.target && e.target.closest ? e.target.closest(sel) : null;
     if(!el || el.disabled) return;
+    if(el.closest("#auth-screen")) return;
     if(el.closest(".actions")) return;
     if(window.__tear3d){ if(window.__tear3d.isPlaying && window.__tear3d.isPlaying()) return; if(window.__tear3d.play && window.__tear3d.play()) return; }
     if(layer.classList.contains("run")) return;
@@ -2033,9 +2038,23 @@ body.auth-ok .acct-chip{display:flex}
     persistSession(s);
     state.session = s;
     state.user = s.user || null;
-    hideAuth();
     setAccountUI(state.user);
     setMsg("");
+    var authEl = document.getElementById("auth-screen");
+    if (authEl) {
+      authEl.style.transition = "opacity .48s ease";
+      authEl.style.pointerEvents = "none";
+      void authEl.offsetWidth;
+      authEl.style.opacity = "0";
+      setTimeout(function () {
+        hideAuth();
+        authEl.style.transition = "";
+        authEl.style.pointerEvents = "";
+        authEl.style.opacity = "";
+      }, 520);
+    } else {
+      hideAuth();
+    }
   }
 
   function enterRecovery() {
@@ -2314,10 +2333,11 @@ body.auth-ok .acct-chip{display:flex}
 
 </script>
 <!--TEAR3D--><img id="tear-paper-tex" src="assets/paper_tear.jpg" alt="" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none"><script id="tear3d-script">
-/* Realistic WebGL torn-paper transition (v6).
-   Geometry provides the 3D curl; a high-resolution tear-line texture provides
-   crisp, irregular serration and a fibrous white core without comb-like hairs.
-   Requires <img id="tear-paper-tex" src="assets/paper_tear.jpg"> in the page. */
+/* Realistic WebGL torn-paper transition (v12).
+   The sheet is opened at the left edge: the upper half splits upward and the
+   lower half splits downward while the tear travels left to right. The next
+   screen is already underneath and is revealed from left to right. Paper
+   texture is still the previous paper_tear.jpg. */
 (function(){
   var api = { ready:false, isPlaying:function(){ return animating; }, play:function(){ return play(); } };
   window.__tear3d = api;
@@ -2326,7 +2346,7 @@ body.auth-ok .acct-chip{display:flex}
   var canvas = document.createElement("canvas");
   canvas.id = "tear3d-canvas";
   canvas.setAttribute("aria-hidden","true");
-  canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;display:none;filter:drop-shadow(0 16px 18px rgba(28,23,17,.34)) drop-shadow(0 2px 3px rgba(28,23,17,.24));";
+  canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;display:none;";
   document.body.appendChild(canvas);
 
   var gl = canvas.getContext("webgl", {alpha:true, antialias:true, premultipliedAlpha:true, powerPreference:"high-performance"})
@@ -2334,41 +2354,60 @@ body.auth-ok .acct-chip{display:flex}
   var img = document.getElementById("tear-paper-tex");
   if(!gl || !img){ window.__tearErr = !gl ? "no-gl" : "no-img"; return; }
 
-  var src = "attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUV; attribute float aS;"
-    + "uniform vec2 uRes; varying vec3 vNor; varying vec2 vUV; varying float vS;"
+  var src = "attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUV; attribute vec2 aEdge;"
+    + "uniform vec2 uRes; varying vec3 vNor; varying vec2 vUV; varying vec2 vEdge;"
     + "void main(){"
     + " float D=max(uRes.x,uRes.y)*1.35;"
     + " float zc=clamp(aPos.z,-80.0,300.0);"
     + " float f=D/(D-zc);"
     + " vec2 ndc=vec2(aPos.x/uRes.x*2.0-1.0, 1.0-aPos.y/uRes.y*2.0);"
     + " gl_Position=vec4(ndc.x*f, ndc.y*f, 0.5-zc/1400.0, 1.0);"
-    + " vNor=aNor; vUV=aUV; vS=aS;"
+    + " vNor=aNor; vUV=aUV; vEdge=aEdge;"
     + "}";
-  var frag = "precision highp float; varying vec3 vNor; varying vec2 vUV; varying float vS;"
-    + "uniform sampler2D uTex; uniform sampler2D uLine; uniform float uSide; uniform float uOpen;"
+  var frag = "precision highp float; varying vec3 vNor; varying vec2 vUV; varying vec2 vEdge;"
+    + "uniform sampler2D uTex;"
     + "void main(){"
-    + " vec4 lr=texture2D(uLine, vec2(vUV.x,0.5));"
-    + " float lineY=lr.r + lr.g/256.0;"
-    + " float d=vUV.y-lineY;"
-    + " float ov=0.0024; float aa=0.0016;"
-    + " float alpha=(uSide<0.5) ? (1.0-smoothstep(ov,ov+aa,d)) : smoothstep(-ov-aa,-ov,d);"
-    + " if(alpha<0.002) discard;"
     + " vec3 N=normalize(vNor);"
-    + " vec3 L=normalize(vec3(-0.28,-0.38,0.88));"
-    + " vec3 V=vec3(0.0,0.0,1.0);"
-    + " vec3 Hn=normalize(L+V);"
+    + " vec3 L=normalize(vec3(-0.32,-0.42,0.85));"
+    + " vec3 Hn=normalize(L+vec3(0.0,0.0,1.0));"
     + " vec3 tex=texture2D(uTex,vUV).rgb;"
     + " float diff=max(dot(N,L),0.0);"
     + " vec3 col=tex*(0.80+0.28*diff);"
-    + " float spec=pow(max(dot(N,Hn),0.0),32.0);"
-    + " col+=vec3(1.0,0.97,0.9)*spec*0.07;"
-    + " float de=d-(uSide<0.5 ? ov : -ov);"
-    + " float ed=abs(de);"
-    + " float rim=exp(-ed/0.0016);"
-    + " float rimN=0.58+0.24*sin(vUV.x*1510.0)+0.18*tex.r;"
-    + " col=mix(col,vec3(0.985,0.975,0.945),rim*rimN*uOpen);"
-    + " col*=1.0-0.10*exp(-ed/0.006)*uOpen;"
-    + " gl_FragColor=vec4(clamp(col,0.0,1.0)*alpha,alpha);"
+    + " float spec=pow(max(dot(N,Hn),0.0),36.0);"
+    + " col+=vec3(1.0,0.97,0.90)*spec*0.06;"
+    + " float open=vEdge.y;"
+    + " float lay=0.70+0.35*tex.r+0.12*sin(vUV.x*670.0+tex.g*31.0);"
+    + " float rim=exp(-vEdge.x/0.0036);"
+    + " float rimN=0.60+0.20*sin(vUV.x*1500.0)+0.16*tex.r+0.08*sin(vUV.x*3700.0+vUV.y*1700.0);"
+    + " col=mix(col,vec3(0.985,0.975,0.945),clamp(rim*rimN*open,0.0,1.0));"
+    + " float ply=exp(-pow((vEdge.x-0.0105*lay)/0.0058,2.0));"
+    + " col=mix(col,vec3(0.735,0.700,0.625),clamp(ply*open*(0.28*rimN+0.08),0.0,1.0));"
+    + " col*=1.0-0.13*exp(-vEdge.x/0.030)*open;"
+    + " col*=1.0-0.06*exp(-pow((vEdge.x-0.023)/0.016,2.0))*open;"
+    + " gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);"
+    + "}";
+
+  var srcShadow = "attribute vec2 aP; varying vec2 vUV;"
+    + "void main(){ vUV=vec2(aP.x*0.5+0.5, 0.5-aP.y*0.5); gl_Position=vec4(aP,0.0,1.0); }";
+  var fragShadow = "precision highp float; varying vec2 vUV;"
+    + "uniform sampler2D uTear; uniform float uFront; uniform float uTriW;"
+    + "void main(){"
+    + " vec2 tr=texture2D(uTear, vec2(vUV.x,0.5)).rg;"
+    + " float ty=tr.r+tr.g/256.0;"
+    + " float rel=clamp((uFront-vUV.x)/uTriW,0.0,1.0);"
+    + " float eT=ty*(1.0-1.06*rel);"
+    + " float eB=ty+(1.0-ty)*1.06*rel;"
+    + " float visT=smoothstep(0.0,0.10,eT);"
+    + " float visB=1.0-smoothstep(0.90,1.0,eB);"
+    + " float a=0.0;"
+    + " if(rel>0.001){"
+    + "  a=0.34*rel*visT*exp(-pow((vUV.y-eT)/0.038,2.0));"
+    + "  a+=0.28*rel*visB*exp(-pow((vUV.y-eB)/0.038,2.0));"
+    + "  a+=0.15*rel*visT*exp(-pow((vUV.y-eT-0.010)/0.012,2.0));"
+    + "  a+=0.12*rel*visB*exp(-pow((vUV.y-eB+0.010)/0.012,2.0));"
+    + "  a+=0.08*rel*min(visT,visB)*smoothstep(eT-0.015,eT+0.030,vUV.y)*(1.0-smoothstep(eB-0.030,eB+0.015,vUV.y));"
+    + " }"
+    + " gl_FragColor=vec4(vec3(0.030,0.027,0.022)*a,a);"
     + "}";
 
   function compile(type, text){
@@ -2377,30 +2416,34 @@ body.auth-ok .acct-chip{display:flex}
     if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)){ window.__tearErr = "compile:" + gl.getShaderInfoLog(s); return null; }
     return s;
   }
-  var vs = compile(gl.VERTEX_SHADER, src), fs = compile(gl.FRAGMENT_SHADER, frag);
-  if(!vs || !fs) return;
-  var prog = gl.createProgram();
-  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ window.__tearErr = "link:" + gl.getProgramInfoLog(prog); return; }
-  gl.useProgram(prog);
+  function makeProgram(vsText, fsText){
+    var vs = compile(gl.VERTEX_SHADER, vsText), fs = compile(gl.FRAGMENT_SHADER, fsText);
+    if(!vs || !fs) return null;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ window.__tearErr = "link:" + gl.getProgramInfoLog(prog); return null; }
+    return prog;
+  }
+  var prog = makeProgram(src, frag);
+  var progShadow = makeProgram(srcShadow, fragShadow);
+  if(!prog || !progShadow) return;
 
-  var locPos = gl.getAttribLocation(prog, "aPos");
-  var locNor = gl.getAttribLocation(prog, "aNor");
-  var locUV  = gl.getAttribLocation(prog, "aUV");
-  var locS   = gl.getAttribLocation(prog, "aS");
-  var uRes   = gl.getUniformLocation(prog, "uRes");
-  var uTex   = gl.getUniformLocation(prog, "uTex");
-  var uLine  = gl.getUniformLocation(prog, "uLine");
-  var uSide  = gl.getUniformLocation(prog, "uSide");
-  var uOpen  = gl.getUniformLocation(prog, "uOpen");
-  gl.uniform1i(uTex, 0);
-  gl.uniform1i(uLine, 1);
+  var aPos = gl.getAttribLocation(prog, "aPos");
+  var aNor = gl.getAttribLocation(prog, "aNor");
+  var aUV  = gl.getAttribLocation(prog, "aUV");
+  var aEdge = gl.getAttribLocation(prog, "aEdge");
+  var uRes = gl.getUniformLocation(prog, "uRes");
+  var uTex = gl.getUniformLocation(prog, "uTex");
+  var aP = gl.getAttribLocation(progShadow, "aP");
+  var uTearS = gl.getUniformLocation(progShadow, "uTear");
+  var uFrontS = gl.getUniformLocation(progShadow, "uFront");
+  var uTriWS = gl.getUniformLocation(progShadow, "uTriW");
 
-  var COL = 128, ROW = 24, perRow = COL + 1, per = perRow * (ROW + 1);
-  var STRIDE = 9;
+  var COL = 200, ROW = 12, perRow = COL + 1, per = perRow * (ROW + 1);
+  var STRIDE = 10;
   var idx = new Uint16Array(COL * ROW * 6), oi = 0;
-  for(var r=0; r<ROW; r++) for(var c=0; c<COL; c++){
-    var p0 = r*perRow + c, p1 = p0 + 1, p2 = p0 + perRow, p3 = p2 + 1;
+  for(var r0=0; r0<ROW; r0++) for(var c0=0; c0<COL; c0++){
+    var p0 = r0*perRow + c0, p1 = p0 + 1, p2 = p0 + perRow, p3 = p2 + 1;
     idx[oi++] = p0; idx[oi++] = p2; idx[oi++] = p1;
     idx[oi++] = p1; idx[oi++] = p2; idx[oi++] = p3;
   }
@@ -2408,13 +2451,17 @@ body.auth-ok .acct-chip{display:flex}
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
 
-  function makeSheet(){
+  function makeMesh(){
     var vbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
     gl.bufferData(gl.ARRAY_BUFFER, per * STRIDE * 4, gl.DYNAMIC_DRAW);
-    return { vbo: vbo, arr: new Float32Array(per * STRIDE) };
+    return { vbo:vbo, arr:new Float32Array(per * STRIDE) };
   }
-  var sheets = [makeSheet(), makeSheet()];
+  var topMesh = makeMesh(), botMesh = makeMesh();
+
+  var quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,-1, 1,1, -1,1]), gl.STATIC_DRAW);
 
   var tex = gl.createTexture();
   var texReady = false;
@@ -2425,112 +2472,108 @@ body.auth-ok .acct-chip{display:flex}
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
-  var lineTex = gl.createTexture();
-  var LW = 2048;
-  var lineData = new Uint8Array(LW * 4);
+  var tearTex = gl.createTexture();
+  var TW = 2048;
+  var tearVals = new Float32Array(TW);
+  var tearData = new Uint8Array(TW * 4);
   gl.activeTexture(gl.TEXTURE1);
-  gl.bindTexture(gl.TEXTURE_2D, lineTex);
+  gl.bindTexture(gl.TEXTURE_2D, tearTex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   gl.activeTexture(gl.TEXTURE0);
 
-  var W=1, H=1, dpr=1, tear = new Float32Array(perRow);
+  var W = 1, H = 1, dpr = 1;
+  var seed = 0x51ed270b;
+  function rnd(){ seed = (seed*1664525 + 1013904223) >>> 0; return seed / 4294967296; }
   function smooth(a, b, x){ var t=(x-a)/(b-a); t=t<0?0:t>1?1:t; return t*t*(3-2*t); }
-  function rad(d){ return d*Math.PI/180; }
 
-  function tearBaseAt(u){
-    var x = u * W;
-    var y = H * (0.50
-      + 0.030*Math.sin(x/W*6.1+0.4)
-      + 0.016*Math.sin(x/W*13.2+2.1)
-      + 0.008*Math.sin(x/W*22.3+0.9)
-      + 0.005*Math.sin(x/W*33.7+2.6));
-    return Math.max(H*0.34, Math.min(H*0.66, y));
-  }
-
-  var seed = 0x9e3779b9;
-  function rnd(){ seed = (seed*1664525 + 1013904223)>>>0; return seed/4294967296; }
-
-  function addJag(vals, minSeg, maxSeg, minAmp, maxAmp){
-    var nodes = [[0, (rnd()*2-1)*(minAmp + (maxAmp-minAmp)*rnd())]];
+  function addTearJag(minSeg, maxSeg, minAmp, maxAmp){
+    var nodes = [[0, (rnd()*2-1)*(minAmp+(maxAmp-minAmp)*rnd())]];
     var x = 0;
-    while(x < W){
+    while(x < 1){
       var seg = minSeg + (maxSeg-minSeg)*rnd();
-      x = Math.min(W, x + seg);
+      x = Math.min(1, x + seg);
       var amp = minAmp + (maxAmp-minAmp)*rnd();
       nodes.push([x, (rnd()<0.5?-1:1)*amp]);
     }
     var k = 0;
-    for(var j=0; j<LW; j++){
-      var px = j/(LW-1)*W;
+    for(var i=0; i<TW; i++){
+      var px = i/(TW-1);
       while(k < nodes.length-2 && px > nodes[k+1][0]) k++;
       var a = nodes[k], b = nodes[k+1];
       var t = (px - a[0]) / Math.max(1e-6, b[0]-a[0]);
-      vals[j] += a[1] + (b[1]-a[1])*t;
+      tearVals[i] += a[1] + (b[1]-a[1])*t;
     }
   }
 
-  function buildLine(){
-    var vals = new Float32Array(LW);
-    for(var i=0;i<LW;i++) vals[i] = tearBaseAt(i/(LW-1));
-    // torn-paper serration: irregular linear teeth at several scales. Sharp at
-    // the join of each segment, never comb-like, and only a few px tall at the
-    // finest scale.
-    addJag(vals, 38, 110, 2.0, 7.0);
-    addJag(vals, 11, 28, 1.2, 4.2);
-    addJag(vals, 3.5, 9.5, 0.7, 2.6);
-    addJag(vals, 1.4, 3.4, 0.35, 1.2);
-    // occasional deeper nicks (asymmetric, V-shaped bites)
-    var notches = Math.max(7, Math.round(W/150));
-    for(var n=0; n<notches; n++){
-      var cx = (0.04 + 0.92*rnd())*W;
-      var ww = 2.5 + rnd()*8.5;
-      var dp = 4 + rnd()*11;
-      var sg = rnd() < 0.68 ? -1 : 1;
-      for(var j2=0; j2<LW; j2++){
-        var pxx = j2/(LW-1)*W;
-        var ad = Math.abs(pxx-cx);
-        if(ad < ww) vals[j2] += sg * dp * (1 - ad/ww);
+  function buildTear(){
+    for(var i=0; i<TW; i++){
+      var px = i/(TW-1);
+      tearVals[i] = 0.50
+        + 0.045*Math.sin(px*3.9+0.3)
+        + 0.020*Math.sin(px*8.1+1.7)
+        + 0.009*Math.sin(px*17.0+0.5);
+    }
+    addTearJag(0.030, 0.085, 0.010, 0.032);
+    addTearJag(0.008, 0.022, 0.005, 0.014);
+    addTearJag(0.0020, 0.0060, 0.0015, 0.0050);
+    for(var n=0; n<12; n++){
+      var cx = 0.04 + 0.92*rnd();
+      var wx = 0.0025 + 0.0100*rnd();
+      var dp = 0.010 + 0.030*rnd();
+      var sg = rnd() < 0.60 ? -1 : 1;
+      for(var j=0; j<TW; j++){
+        var px2 = j/(TW-1), ad = Math.abs(px2-cx);
+        if(ad < wx) tearVals[j] += sg * dp * (1 - ad/wx);
       }
     }
-    for(var j3=0; j3<LW; j3++){
-      vals[j3] += (rnd()*2-1)*0.35;
-      var base = tearBaseAt(j3/(LW-1));
-      vals[j3] = Math.max(base - H*0.070, Math.min(base + H*0.070, vals[j3]));
-      var v = Math.max(0, Math.min(1, vals[j3]/H));
+    for(var j2=0; j2<TW; j2++){
+      var v = Math.max(0.30, Math.min(0.72, tearVals[j2]));
+      tearVals[j2] = v;
       var enc = Math.round(v*65535);
-      lineData[j3*4] = (enc>>8)&255;
-      lineData[j3*4+1] = enc&255;
-      lineData[j3*4+2] = 0;
-      lineData[j3*4+3] = 255;
+      tearData[j2*4] = (enc>>8)&255;
+      tearData[j2*4+1] = enc&255;
+      tearData[j2*4+2] = 0;
+      tearData[j2*4+3] = 255;
     }
     gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, lineTex);
+    gl.bindTexture(gl.TEXTURE_2D, tearTex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, LW, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, lineData);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, TW, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, tearData);
     gl.activeTexture(gl.TEXTURE0);
+  }
+
+  function tearAt(px){
+    var f = px*(TW-1), i = Math.floor(f), t = f-i;
+    var j = i+1 < TW ? i+1 : TW-1;
+    return tearVals[i]*(1-t) + tearVals[j]*t;
+  }
+  function frontAt(p){ return -0.05 + 1.75*p; }
+  function triWidthAt(p){ return 0.20 + 0.50*p; }
+  function relAt(px, p){
+    var w = triWidthAt(p), f = frontAt(p);
+    var v = (f - px) / w;
+    return v < 0 ? 0 : v > 1 ? 1 : v;
   }
 
   function setupSize(){
     W = window.innerWidth || document.documentElement.clientWidth || 1280;
     H = window.innerHeight || document.documentElement.clientHeight || 800;
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.max(2, Math.round(W * dpr));
-    canvas.height = Math.max(2, Math.round(H * dpr));
+    canvas.width = Math.max(2, Math.round(W*dpr));
+    canvas.height = Math.max(2, Math.round(H*dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.useProgram(prog);
-    gl.uniform2f(uRes, W, H);
-    for(var c=0; c<perRow; c++) tear[c] = tearBaseAt(c/COL);
-    buildLine();
+    buildTear();
   }
 
   function uploadImage(){
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }catch(e){ window.__tearErr = "tex:" + (e && e.message); return; }
+    try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }
+    catch(e){ window.__tearErr = "tex:" + (e && e.message); return; }
     texReady = true; api.ready = true;
   }
   if(img.complete && img.naturalWidth) uploadImage();
@@ -2540,72 +2583,9 @@ body.auth-ok .acct-chip{display:flex}
   setupSize();
   window.addEventListener("resize", function(){ if(!animating) setupSize(); });
 
-  // 不设停格：用一个连续的速度起伏来做“顿挫感”——整体 1.25 秒完成，
-  // p'(x)=1+0.24π·cos(4πx) 始终为正，因此不会真正停下；速度在快-慢之间
-  // 平滑摆动（约 0.75 倍到 1.75 倍），既流畅又有撕扯的节奏。
-  var P_AMP = 0.06, P_CYCLES = 2;
-  function mapP(x){
-    return x + P_AMP * Math.sin(2 * Math.PI * P_CYCLES * x);
-  }
+  function mapP(x){ return x*x*(3-2*x); }
 
-  function updateSheet(topIdx, p){
-    var top = topIdx === 0;
-    var arr = sheets[topIdx].arr;
-    var MARGIN = H*0.076;
-    // The tear propagates left -> right.  Only the part already behind the
-    // front peels; nothing rotates or swings as a rigid sheet.
-    var rip = -0.15 + 1.30*smooth(0.035, 0.65, p);
-    var pull = smooth(0.12, 0.88, p);
-    var R = H * (top ? 0.16 : 0.15);
-    if(R < 40) R = 40;
-    var sepK = H * 0.105 * smooth(0.10, 0.60, p);
-    var travelK = H * 0.55 * smooth(0.30, 1.0, p);
-    var cx = W*0.5, cy = H*0.5;
-
-    for(var r=0; r<=ROW; r++){
-      var sv = r / ROW;
-      for(var c=0; c<=COL; c++){
-        var u = c / COL;
-        var ty = tear[c];
-        var amt = 1.0 - smooth(rip - 0.14, rip + 0.012, u);
-        amt *= pull;
-        var theta = rad(top ? 72 : 66) * amt;
-        var arc = R * theta;
-        var sep = sepK * amt;
-        var travel = travelK * amt;
-        // Material coordinate s = distance from the tear line (negative in the
-        // small hidden overlap strip beyond the tear).  The sheet is flat at
-        // theta = 0; bending is applied around the tear line, not added to an
-        // already-offset copy of the sheet.
-        var s = top ? (-MARGIN + sv*(ty + MARGIN))
-                    : (-MARGIN + sv*(H - ty + MARGIN));
-        var yflat = top ? (ty - s) : (ty + s);
-        var dyc, dzc;
-        if(theta < 1e-6){
-          dyc = -s;
-          dzc = 0;
-        }else if(s <= arc){
-          var ang = s / R;
-          dyc = -R * Math.sin(ang);
-          dzc = R * (1 - Math.cos(ang));
-        }else{
-          dyc = -R * Math.sin(theta) - (s - arc) * Math.cos(theta);
-          dzc = R * (1 - Math.cos(theta)) + (s - arc) * Math.sin(theta);
-        }
-        if(!top) dyc = -dyc;
-        var x = u*W;
-        var y = ty + dyc + (top ? -1 : 1) * (sep + travel);
-        var z = dzc;
-        var i0 = (r*perRow + c) * STRIDE;
-        arr[i0] = x;
-        arr[i0+1] = y;
-        arr[i0+2] = z;
-        arr[i0+6] = u;
-        arr[i0+7] = yflat / H;
-        arr[i0+8] = sv;
-      }
-    }
-    // compute normals from deformed grid
+  function buildNormals(arr){
     for(var r2=0; r2<=ROW; r2++){
       var ru = r2>0 ? r2-1 : 0, rd = r2<ROW ? r2+1 : ROW;
       for(var c2=0; c2<=COL; c2++){
@@ -2617,23 +2597,94 @@ body.auth-ok .acct-chip{display:flex}
         var vx=arr[id]-arr[ie], vy=arr[id+1]-arr[ie+1], vz=arr[id+2]-arr[ie+2];
         var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
         var ln=Math.sqrt(nx*nx+ny*ny+nz*nz) || 1;
+        if(nz < 0){ nx=-nx; ny=-ny; nz=-nz; }
         arr[i+3]=nx/ln; arr[i+4]=ny/ln; arr[i+5]=nz/ln;
       }
     }
-    gl.bindBuffer(gl.ARRAY_BUFFER, sheets[topIdx].vbo);
-    gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr);
   }
 
-  function drawSheet(i){
-    var sh = sheets[i];
-    gl.uniform1f(uSide, i);
-    gl.bindBuffer(gl.ARRAY_BUFFER, sh.vbo);
-    gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, STRIDE*4, 0);
-    gl.vertexAttribPointer(locNor, 3, gl.FLOAT, false, STRIDE*4, 12);
-    gl.vertexAttribPointer(locUV, 2, gl.FLOAT, false, STRIDE*4, 24);
-    gl.vertexAttribPointer(locS, 1, gl.FLOAT, false, STRIDE*4, 32);
+  function updateMeshes(p){
+    var topArr = topMesh.arr, botArr = botMesh.arr;
+    for(var c=0; c<=COL; c++){
+      var px = c/COL, x = px*W;
+      var ty = tearAt(px) * H;
+      var rel = relAt(px, p);
+      // A moving triangle: behind the base the whole column is gone, ahead it
+      // stays closed. Straight (linear) edges, no curved flaps.
+      var shiftT = ty * 1.06 * rel;
+      var shiftB = (H - ty) * 1.06 * rel;
+      for(var r=0; r<=ROW; r++){
+        var t = r/ROW;
+        var y = ty * t;
+        var s = ty - y;
+        var y2 = y - shiftT;
+        var i0 = (r*perRow + c) * STRIDE;
+        topArr[i0]=x; topArr[i0+1]=y2; topArr[i0+2]=0;
+        topArr[i0+6]=px; topArr[i0+7]=y/H;
+        topArr[i0+8]=s/H; topArr[i0+9]=rel;
+      }
+      for(var r3=0; r3<=ROW; r3++){
+        var t3 = r3/ROW;
+        var yb = ty + (H-ty)*t3;
+        var sb = yb - ty;
+        var yb2 = yb + shiftB;
+        var i1 = (r3*perRow + c) * STRIDE;
+        botArr[i1]=x; botArr[i1+1]=yb2; botArr[i1+2]=0;
+        botArr[i1+6]=px; botArr[i1+7]=yb/H;
+        botArr[i1+8]=sb/H; botArr[i1+9]=rel;
+      }
+    }
+    buildNormals(topArr);
+    buildNormals(botArr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, topMesh.vbo);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, topArr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, botMesh.vbo);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, botArr);
+  }
+
+  function drawShadow(p){
+    gl.useProgram(progShadow);
+    gl.uniform1f(uFrontS, frontAt(p));
+    gl.uniform1f(uTriWS, triWidthAt(p));
+    gl.uniform1i(uTearS, 1);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, tearTex);
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.enableVertexAttribArray(aP);
+    gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.disable(gl.BLEND);
+    gl.enable(gl.DEPTH_TEST);
+  }
+
+  function drawMesh(mesh){
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+    gl.enableVertexAttribArray(aPos);
+    gl.enableVertexAttribArray(aNor);
+    gl.enableVertexAttribArray(aUV);
+    gl.enableVertexAttribArray(aEdge);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, STRIDE*4, 0);
+    gl.vertexAttribPointer(aNor, 3, gl.FLOAT, false, STRIDE*4, 12);
+    gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, STRIDE*4, 24);
+    gl.vertexAttribPointer(aEdge, 2, gl.FLOAT, false, STRIDE*4, 32);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
     gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function drawPaper(){
+    gl.useProgram(prog);
+    gl.uniform2f(uRes, W, H);
+    gl.uniform1i(uTex, 0);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.disable(gl.BLEND);
+    drawMesh(topMesh);
+    drawMesh(botMesh);
   }
 
   var animating = false, t0 = 0, raf = 0, DUR = 1250;
@@ -2645,25 +2696,16 @@ body.auth-ok .acct-chip{display:flex}
   function render(now){
     var x = (now - t0) / DUR;
     if(x < 0) x = 0;
-    if(x >= 1){ x = 1; }
+    if(x >= 1) x = 1;
     var p = mapP(x);
-    updateSheet(0, p); updateSheet(1, p);
+    updateMeshes(p);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0,0,0,0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.useProgram(prog);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, lineTex);
-    gl.uniform1f(uOpen, smooth(0.12, 0.88, p));
-    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
-    gl.disable(gl.BLEND);
-    gl.enableVertexAttribArray(locPos); gl.enableVertexAttribArray(locNor);
-    gl.enableVertexAttribArray(locUV); gl.enableVertexAttribArray(locS);
-    drawSheet(0); drawSheet(1);
+    drawShadow(p);
+    drawPaper();
     if(x < 1){ raf = requestAnimationFrame(render); }
-    else { setTimeout(finish, 40); }
+    else { finish(); }
   }
   function play(){
     if(animating || !texReady) return false;
